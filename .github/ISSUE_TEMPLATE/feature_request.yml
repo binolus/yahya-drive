@@ -1,0 +1,23 @@
+name: Request a feature
+description: Suggest an improvement or new Windows feature for Yahya Drive.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem or need does this solve?
+      description: Briefly describe what you're trying to do or what feels missing.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed feature
+      description: Describe how you'd like it to work.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional context
+      description: Examples from other apps, mockups, or anything else helpful.

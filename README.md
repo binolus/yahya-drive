@@ -4,6 +4,10 @@
 
 Use your Telegram account as a drive with no storage limit. Files stay in a private channel in your own Telegram account, and the manifest format (`tgdrive2`, `tgfile2`, etc.) remains 100% compatible with official Telegrive apps across devices (including Android).
 
+## Download
+
+Grab the latest portable `YahyaDrive.exe` from [GitHub Releases](https://github.com/binolus/yahya-drive/releases) — no installer required. Put it in its own folder and run it.
+
 ## What's different in Yahya Drive
 
 - **Single portable Windows executable (`YahyaDrive.exe`)**: self-extracting C++ launcher (`launcher/`) that unpacks its runtime once per version and keeps all app data (`data/`, `cache/`, `downloads/`, `runtime/`) beside the executable instead of `%APPDATA%`.
@@ -33,6 +37,14 @@ Yahya Drive stores all local files beside `YahyaDrive.exe` (`data/`, `cache/`, `
    ```powershell
    powershell -ExecutionPolicy Bypass -File launcher\pack.ps1
    ```
+
+## Feedback, bugs & contributing
+
+Found a bug, a Windows edge case, or have an idea for a feature?
+
+- **Report a bug:** open an issue using the [Bug Report template](https://github.com/binolus/yahya-drive/issues/new?template=bug_report.yml) with your Yahya Drive version, Windows version, and steps to reproduce. *(Please do not include phone numbers, Telegram codes, or API keys.)*
+- **Request a feature:** suggest it via the [Feature Request template](https://github.com/binolus/yahya-drive/issues/new?template=feature_request.yml).
+- **Contribute code:** fork this repository, create a branch for your change, and open a Pull Request. For issues shared with upstream Android/iOS/macOS clients, consider reporting them to [daveragos/telegrive](https://github.com/daveragos/telegrive/issues) as well.
 
 ## Upstream & License
 

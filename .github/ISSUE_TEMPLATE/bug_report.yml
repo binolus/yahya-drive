@@ -1,60 +1,48 @@
-name: Report a problem
-description: Something in Telegrive doesn't work as it should.
+name: Report a bug
+description: Something in Yahya Drive doesn't work as expected.
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time. Please leave out phone numbers, codes,
-        and anything else from your Telegram account you wouldn't post in
-        public.
+        Thanks for reporting! Please omit phone numbers, login codes, API hashes,
+        or any private info from your Telegram account.
   - type: textarea
     id: what-happened
     attributes:
       label: What happened
-      description: What you saw, and what you expected to see instead.
+      description: Describe what went wrong and what you expected to happen instead.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: Steps to reproduce
-      description: From opening the app, what to tap to make it happen.
+      description: Exact steps to trigger the issue.
       placeholder: |
-        1. Open Files
-        2. Long-press a folder and choose Move
-        3. …
+        1. Open YahyaDrive.exe
+        2. Go to Settings > Mount drive
+        3. ...
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: Telegrive version
-      description: Settings › About › Version.
+      label: Yahya Drive version
+      description: Settings › About › Version (or the GitHub Release tag).
       placeholder: 1.0.0
     validations:
       required: true
   - type: input
-    id: android
+    id: windows
     attributes:
-      label: Android or iOS version
-      description: >
-        On Android, Settings › About phone › Android version. On iPhone,
-        Settings › General › About › iOS Version, and the helper app you
-        installed Telegrive with.
-      placeholder: Android 15
-    validations:
-      required: true
-  - type: input
-    id: device
-    attributes:
-      label: Phone
-      description: The phone's make and model.
-      placeholder: Pixel 8, iPhone 14
+      label: Windows version
+      description: Run `winver` or check Settings › System › About.
+      placeholder: Windows 11 24H2 (x64)
     validations:
       required: true
   - type: textarea
     id: more
     attributes:
-      label: Anything else
-      description: Screenshots, a screen recording, or how often it happens.
+      label: Extra context
+      description: Screenshots, error messages, storage type (internal SSD / USB flash drive), or how often it happens.
