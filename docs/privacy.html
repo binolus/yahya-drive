@@ -3,29 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Privacy · Telegrive</title>
-  <meta name="description" content="What Telegrive keeps, where your files go, and what nobody else sees. In short: Telegrive has no server, no analytics and no ads.">
-  <link rel="canonical" href="https://daveragos.github.io/telegrive/privacy.html">
+  <title>Privacy · Yahya Drive</title>
+  <meta name="description" content="How Yahya Drive handles your Telegram account, files, and portable Windows storage. No third-party servers, no tracking, no ads.">
+  <link rel="canonical" href="https://binolus.github.io/yahya-drive/privacy.html">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#111317">
   <link rel="stylesheet" href="styles.css">
   <script>
-    // Theme and platform, set before the first paint.
     (function () {
       var d = document.documentElement, t = null;
-      try { t = localStorage.getItem('telegrive-theme'); } catch (e) {}
+      try { t = localStorage.getItem('yahya-drive-theme'); } catch (e) {}
       if (t !== 'light' && t !== 'dark') {
         t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       }
       d.setAttribute('data-theme', t);
-      var ua = navigator.userAgent;
-      var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      d.setAttribute('data-platform', /Android/i.test(ua) ? 'android' : ios ? 'ios' : 'desktop');
-      // Which computer: a Mac gets its own download, Windows and Linux a word on when.
-      d.setAttribute('data-os', ios || /Android|CrOS/i.test(ua) ? '' : /Mac OS X|Macintosh/i.test(ua) ? 'mac'
-        : /Windows/i.test(ua) ? 'windows' : /Linux|X11/i.test(ua) ? 'linux' : '');
     })();
   </script>
   <script src="site.js" defer></script>
@@ -35,79 +28,70 @@
 
   <header class="nav" data-nav>
     <div class="container nav-inner">
-      <a class="brand" href="./" aria-label="Telegrive home">
-        <img src="assets/brand/mark-96.png" alt="" width="26" height="26">
-        <span>Telegrive</span>
+      <a class="brand" href="./" aria-label="Yahya Drive home">
+        <img src="assets/brand/mark-96.png" alt="" width="28" height="28">
+        <span>Yahya Drive</span>
       </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./#windows">Windows Features</a>
+        <a href="./#install">Quick Start</a>
+        <a href="./#security">Security</a>
+        <a href="./#faq">FAQ</a>
+      </nav>
       <div class="nav-actions">
-        <button class="icon-btn theme-toggle" type="button" data-theme-cycle aria-label="Change theme">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
           <svg class="i t-light" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg>
           <svg class="i t-dark" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>
         </button>
-        <a class="btn btn-primary btn-sm" href="./#install">Download</a>
+        <a class="btn btn-primary btn-sm" data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.0.0/YahyaDrive.exe">Download</a>
       </div>
     </div>
   </header>
 
   <main id="main" class="container doc">
-    <a class="back" href="./"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-arrow"/></svg>Telegrive home</a>
-    <h1>Privacy</h1>
-    <p class="summary">Telegrive has no server, no analytics and no ads. Your files go from your phone to your own Telegram account and nowhere else.</p>
-    <p class="updated">Updated 16 October 2026</p>
+    <a class="back-link" href="./">
+      <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-back"/></svg>
+      Back to Yahya Drive
+    </a>
 
-    <h2>Where your files go</h2>
-    <p>Telegrive stores your drive in a private channel on your Telegram account. Every file, folder and album you add becomes a message in that channel, sent from your phone straight to Telegram. Telegram's <a href="https://telegram.org/privacy">privacy policy</a> covers what Telegram does with them. Like any Telegram cloud chat, the channel isn't end-to-end encrypted.</p>
-    <p>Photos and videos go up as the original files, so the date and place stored in them go too.</p>
+    <h1>Privacy &amp; Local Data</h1>
+    <p class="summary">Yahya Drive has no backend server, no analytics, and no ads. Your files go directly between your Windows PC and your own Telegram account.</p>
 
-    <h2>What stays on your phone</h2>
+    <h2>Where your files live</h2>
+    <p>Every file you upload is stored inside a private Telegram channel in your own Telegram account. Yahya Drive connects directly to Telegram's infrastructure using Telegram's official TDLib library. Neither Binolus nor upstream Telegrive runs any relay, proxy, or storage server.</p>
+
+    <h2>What is stored on your Windows PC</h2>
+    <p>Because Yahya Drive runs in portable mode, all local files are created beside <code>YahyaDrive.exe</code> rather than in <code>%APPDATA%</code>:</p>
     <ul>
-      <li>An index of your drive, so browsing and search work instantly and offline.</li>
-      <li>Thumbnails, files you've opened, and files you've chosen to keep offline.</li>
-      <li>Your settings, and which photos have been backed up.</li>
-      <li>Telegram's own data for your session, kept by Telegram's library, encrypted with a key in the phone's secure storage.</li>
-      <li>Your account's name and id, to show Home before Telegram answers. Never your phone number.</li>
-    </ul>
-    <p>Signing out deletes the drive's index, offline copies and Telegram's data from the phone. App settings, such as the theme and app lock, stay. Your files stay in Telegram.</p>
-
-    <h2>What the developer receives</h2>
-    <p>Nothing. Telegrive sends no analytics, crash reports or usage data to its developer or anyone else. If you report a problem on GitHub, what you write there is public, so leave out anything personal.</p>
-
-    <h2>Google Play services</h2>
-    <p>On Android, reading the words in scanned pages and pictures, and the document scanner, use Google's ML Kit through Google Play services. They run on the phone and your pictures aren't uploaded, though Google may collect information about how the feature performs, under <a href="https://developers.google.com/ml-kit/terms">ML Kit's terms</a>.</p>
-
-    <h2>What the app asks for</h2>
-    <ul>
-      <li><b>Photos and videos</b>, to back them up, and the place they were taken, so the originals keep it.</li>
-      <li><b>Notifications</b>, to show transfers and backup while they run.</li>
-      <li><b>Face ID or fingerprint</b>, only if you turn on app lock.</li>
+      <li><strong>Encrypted with Windows DPAPI:</strong> <code>data\tdlib\db\</code> holds your TDLib session and cache encrypted with a 256-bit key. The key itself is stored in <code>data\flutter_secure_storage.dat</code> and wrapped by Windows DPAPI (bound to your local Windows user account). Copying the folder to another PC does not expose your active Telegram session.</li>
+      <li><strong>Stored unencrypted on disk:</strong> <code>data\telegrive.sqlite</code> (your local folder/filename index), <code>data\shared_preferences.json</code>, <code>cache\</code> (thumbnails and temporary chunks), and <code>downloads\</code> (files you chose to download). If you carry Yahya Drive on a USB flash drive, protect the drive with BitLocker or another disk encryption tool.</li>
     </ul>
 
-    <h2>This website</h2>
-    <p>This site sets no cookies and has no tracking. To show the latest version, it asks GitHub for the newest release, so GitHub sees that request under its <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p>
-    <p>If you send a tip, the link takes you to <a href="https://jami.bio/daveragoose">Jami</a>, which takes the payment under its own terms and privacy policy. This site passes nothing about you to Jami.</p>
+    <h2>Network connections</h2>
+    <ul>
+      <li><strong>The desktop app:</strong> talks only to Telegram's MTProto servers through TDLib, and listens locally on <code>127.0.0.1</code> only when you enable WebDAV drive mounting.</li>
+      <li><strong>This website:</strong> uses no cookies and no tracking scripts. It makes a single client-side request to GitHub's public API (<code>api.github.com/repos/binolus/yahya-drive/releases/latest</code>) to point download buttons to the latest release.</li>
+    </ul>
 
-    <h2>Questions</h2>
-    <p>Email <a href="mailto:daveyeinde@gmail.com">daveyeinde@gmail.com</a>. If this page changes, the date at the top changes with it.</p>
+    <h2>Removing your data</h2>
+    <p>To erase local data on your PC, quit Yahya Drive from the system tray and delete the folder containing <code>YahyaDrive.exe</code>. To revoke the session from Telegram itself, open Telegram Settings → Devices and terminate the Yahya Drive session.</p>
   </main>
 
   <footer class="footer">
     <div class="container">
       <div class="footer-top">
-        <a class="brand" href="./" aria-label="Telegrive home">
-          <img src="assets/brand/mark-96.png" alt="" width="26" height="26">
-          <span>Telegrive</span>
+        <a class="brand" href="./" aria-label="Yahya Drive home">
+          <img src="assets/brand/mark-96.png" alt="" width="24" height="24">
+          <span>Yahya Drive</span>
         </a>
         <nav class="footer-links" aria-label="Footer">
-          <a href="./#install">Download for Android</a>
-          <a href="iphone.html">Install on iPhone</a>
-          <a href="https://jami.bio/daveragoose">Send a tip</a>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="https://github.com/daveragos/telegrive">Source code</a>
-          <a href="https://github.com/daveragos/telegrive/releases">Releases</a>
-          <a href="https://github.com/daveragos/telegrive/issues">Report an issue</a>
+          <a href="./">Home</a>
+          <a href="https://github.com/binolus/yahya-drive/releases">Releases</a>
+          <a href="https://github.com/binolus/yahya-drive">Source code</a>
+          <a href="https://github.com/binolus/yahya-drive/issues">Issues</a>
         </nav>
       </div>
-      <p class="fine">Telegrive is an independent app. It is not made by, affiliated with, or endorsed by Telegram. © <span data-year>2026</span> Dawit Beyene. Telegrive is free software under the GNU General Public License, version 3.</p>
+      <p class="fine">Yahya Drive is an independent portable Windows fork of Telegrive by Binolus, based on Telegrive © <span data-year>2026</span> Dawit Beyene. Licensed under GNU GPL v3.0.</p>
     </div>
   </footer>
 </body>

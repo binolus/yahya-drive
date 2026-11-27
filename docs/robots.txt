@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://daveragos.github.io/telegrive/sitemap.xml
+Sitemap: https://binolus.github.io/yahya-drive/sitemap.xml

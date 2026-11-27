@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Telegrive · Your files, kept in your own Telegram</title>
-  <meta name="description" content="Telegrive is a free, open-source app for Android, iPhone and Mac that turns your Telegram account into a drive with no storage limit, with full-quality photo backup, folders and search. No ads, no tracking, no Telegrive servers.">
-  <link rel="canonical" href="https://daveragos.github.io/telegrive/">
+  <title>Yahya Drive · Portable Telegram Drive for Windows</title>
+  <meta name="description" content="Yahya Drive is a portable Windows x64 fork of Telegrive. Single executable, WebDAV mount in File Explorer, silent system tray startup, and unlimited storage in your own Telegram account.">
+  <link rel="canonical" href="https://binolus.github.io/yahya-drive/">
   <meta name="theme-color" content="#111317">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Telegrive">
-  <meta property="og:title" content="Telegrive: your files, kept in your own Telegram">
-  <meta property="og:description" content="A drive with no storage limit and full-quality photo backup, inside your own Telegram account. Free and open source, for Android, iPhone and Mac.">
-  <meta property="og:url" content="https://daveragos.github.io/telegrive/">
-  <meta property="og:image" content="https://daveragos.github.io/telegrive/assets/og.png">
+  <meta property="og:site_name" content="Yahya Drive">
+  <meta property="og:title" content="Yahya Drive · Portable Telegram Drive for Windows">
+  <meta property="og:description" content="Turn your Telegram account into a portable Windows drive. Single YahyaDrive.exe, WebDAV mount in File Explorer, silent system tray, and open source under GPL-3.0.">
+  <meta property="og:url" content="https://binolus.github.io/yahya-drive/">
+  <meta property="og:image" content="https://binolus.github.io/yahya-drive/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Telegrive: your files, kept in your own Telegram. A phone showing the Telegrive Home screen.">
+  <meta property="og:image:alt" content="Yahya Drive — Your Telegram account, mounted as a portable Windows drive.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Telegrive: your files, kept in your own Telegram">
-  <meta name="twitter:description" content="A drive with no storage limit and full-quality photo backup, inside your own Telegram account. Free and open source, for Android, iPhone and Mac.">
-  <meta name="twitter:image" content="https://daveragos.github.io/telegrive/assets/og.png">
+  <meta name="twitter:title" content="Yahya Drive · Portable Telegram Drive for Windows">
+  <meta name="twitter:description" content="Single portable Windows x64 executable with WebDAV File Explorer mount and silent system tray startup.">
+  <meta name="twitter:image" content="https://binolus.github.io/yahya-drive/assets/og.png">
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/icon-192.png">
@@ -30,20 +30,13 @@
   <link rel="stylesheet" href="styles.css">
 
   <script>
-    // Theme and platform, set before the first paint.
     (function () {
       var d = document.documentElement, t = null;
-      try { t = localStorage.getItem('telegrive-theme'); } catch (e) {}
+      try { t = localStorage.getItem('yahya-drive-theme'); } catch (e) {}
       if (t !== 'light' && t !== 'dark') {
         t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       }
       d.setAttribute('data-theme', t);
-      var ua = navigator.userAgent;
-      var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      d.setAttribute('data-platform', /Android/i.test(ua) ? 'android' : ios ? 'ios' : 'desktop');
-      // Which computer: a Mac gets its own download, Windows and Linux a word on when.
-      d.setAttribute('data-os', ios || /Android|CrOS/i.test(ua) ? '' : /Mac OS X|Macintosh/i.test(ua) ? 'mac'
-        : /Windows/i.test(ua) ? 'windows' : /Linux|X11/i.test(ua) ? 'linux' : '');
     })();
   </script>
 
@@ -51,17 +44,16 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Telegrive",
-    "description": "An app for Android, iPhone and Mac that turns your Telegram account into a drive, with photo backup, folders and search.",
+    "name": "Yahya Drive",
+    "description": "Portable Windows x64 fork of Telegrive that turns your Telegram account into a drive with WebDAV File Explorer mounting and local portable storage.",
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Android 7.0 or newer, iOS 15 or newer, macOS 12 or newer",
-    "url": "https://daveragos.github.io/telegrive/",
-    "downloadUrl": "https://github.com/daveragos/telegrive/releases/latest",
-    "screenshot": "https://daveragos.github.io/telegrive/assets/shots/home-all-good.webp",
+    "operatingSystem": "Windows 10, Windows 11 (x64)",
+    "url": "https://binolus.github.io/yahya-drive/",
+    "downloadUrl": "https://github.com/binolus/yahya-drive/releases/latest",
     "license": "https://www.gnu.org/licenses/gpl-3.0.html",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "author": { "@type": "Person", "name": "Dawit Beyene" }
+    "author": { "@type": "Person", "name": "Binolus" }
   }
   </script>
   <script src="site.js" defer></script>
@@ -71,459 +63,319 @@
 
   <header class="nav" data-nav>
     <div class="container nav-inner">
-      <a class="brand" href="./" aria-label="Telegrive home">
-        <img src="assets/brand/mark-96.png" alt="" width="26" height="26">
-        <span>Telegrive</span>
+      <a class="brand" href="./" aria-label="Yahya Drive home">
+        <img src="assets/brand/mark-96.png" alt="" width="28" height="28">
+        <span>Yahya Drive</span>
       </a>
-      <nav class="nav-links" aria-label="Sections">
-        <a href="#features">Features</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#install">Install</a>
-        <a href="iphone.html">iPhone</a>
-        <a href="mac.html">Mac</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#windows">Windows Features</a>
+        <a href="#install">Quick Start</a>
+        <a href="#security">Security</a>
         <a href="#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn theme-toggle" type="button" data-theme-cycle aria-label="Change theme">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
           <svg class="i t-light" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg>
           <svg class="i t-dark" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>
         </button>
-        <a class="btn btn-primary btn-sm" data-download data-dl="arm64" href="https://github.com/daveragos/telegrive/releases/download/v1.2.2/telegrive-1.2.2-arm64-v8a.apk">Download</a>
+        <a class="btn btn-primary btn-sm" data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.0.0/YahyaDrive.exe">Download</a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1>Your files, kept in your own Telegram.</h1>
-          <p class="lead">Telegrive turns the Telegram account you already have into a drive with no storage limit. Folders, search and full-quality photo backup, in a private channel only you can see.</p>
+          <div class="eyebrow">Portable Windows x64 · Fork of Telegrive</div>
+          <h1>Your Telegram account, mounted as a portable Windows drive.</h1>
+          <p class="lead">One standalone <code>YahyaDrive.exe</code> with no installer and no <code>%APPDATA%</code> clutter. Store files of any size in your own private Telegram channel, mount them in File Explorer via WebDAV, and stay 100% compatible with Telegrive on phone and Mac.</p>
           <div class="cta-row">
-            <a class="btn btn-primary btn-lg cta-android" data-download data-dl="arm64" href="https://github.com/daveragos/telegrive/releases/download/v1.2.2/telegrive-1.2.2-arm64-v8a.apk">
+            <a class="btn btn-primary btn-lg" data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.0.0/YahyaDrive.exe">
               <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg>
-              Download for Android
+              <span>Download YahyaDrive.exe</span>
             </a>
-            <a class="btn btn-ghost btn-lg cta-iphone" href="iphone.html">
-              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-phone"/></svg>
-              Install on iPhone
-            </a>
-            <a class="btn btn-primary btn-lg cta-mac" data-dl="dmg" href="https://github.com/daveragos/telegrive/releases/download/v1.2.2/telegrive-1.2.2-macos.dmg">
-              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg>
-              Download for Mac
-            </a>
-            <a class="btn btn-ghost btn-lg cta-mac" href="mac.html">
-              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-laptop"/></svg>
-              How to install it
+            <a class="btn btn-ghost btn-lg" href="https://github.com/binolus/yahya-drive">
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-github"/></svg>
+              <span>View on GitHub</span>
             </a>
           </div>
-          <p class="cta-meta">Free and open source · Android&nbsp;7.0 or&nbsp;newer · iOS&nbsp;15 or&nbsp;newer · macOS&nbsp;12 or&nbsp;newer · <a data-release-link href="https://github.com/daveragos/telegrive/releases/tag/v1.2.2">Version <span data-version>1.2.2</span></a></p>
-          <p class="platform-note">
-            <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-phone"/></svg>
-            <span>On an iPhone? Telegrive isn't in the App Store, but you can still install it. <a href="iphone.html">Here's how</a>.</span>
+          <p class="cta-meta">
+            Windows 10 &amp; 11 (x64) · <span data-size="exe">50.3&nbsp;MB</span> · GPL-3.0 ·
+            <a data-release-link href="https://github.com/binolus/yahya-drive/releases/tag/v1.0.0">Version <span data-version>1.0.0</span></a>
+            · <a href="https://github.com/binolus/yahya-drive/blob/main/CHANGELOG.md">Changelog</a>
           </p>
-          <p class="desktop-note">
-            <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-laptop"/></svg>
-            <span>Telegrive for Windows and Linux is on its way. Until then, it runs on Android, iPhone and <a href="mac.html">Mac</a>.</span>
-          </p>
-          <div class="qr-card">
-            <div class="qr" data-qr role="img" aria-label="QR code that opens this page"></div>
-            <p><strong>For your phone</strong><br>Scan this with it<br>to get Telegrive there.</p>
-          </div>
         </div>
 
-        <figure class="hero-visual">
-          <div class="phone">
-            <div class="screen light">
-              <div class="shot-status" aria-hidden="true">
-                <span>9:41</span>
-                <i class="camera"></i>
-                <span class="sb-icons">
-                  <svg viewBox="0 0 18 12"><path d="M1 8h2.5v4H1zM5.5 5.5H8V12H5.5zM10 3h2.5v9H10zM14.5 0H17v12h-2.5z"/></svg>
-                  <svg viewBox="0 0 16 12"><path d="M8 12 0 3.6A11.6 11.6 0 0 1 8 0a11.6 11.6 0 0 1 8 3.6z"/></svg>
-                  <svg viewBox="0 0 25 12"><rect x=".75" y=".75" width="20.5" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="2.5" width="14" height="7" rx="1.5"/><rect x="22.5" y="4" width="2" height="4" rx="1"/></svg>
-                </span>
+        <figure class="hero-visual" aria-label="Preview of Yahya Drive on Windows and its portable folder layout">
+          <div class="win-frame">
+            <div class="win-titlebar">
+              <span class="win-title">
+                <img src="assets/brand/mark-96.png" alt="" width="16" height="16">
+                Yahya Drive
+              </span>
+              <span class="win-controls" aria-hidden="true"><span>─</span><span>□</span><span>×</span></span>
+            </div>
+            <div class="win-body">
+              <aside class="win-sidebar" aria-hidden="true">
+                <div class="win-nav-item"><svg class="i"><use href="assets/icons.svg#i-done"/></svg>Home</div>
+                <div class="win-nav-item active"><svg class="i"><use href="assets/icons.svg#i-folder"/></svg>Files</div>
+                <div class="win-nav-item"><svg class="i"><use href="assets/icons.svg#i-photos"/></svg>Photos</div>
+                <div class="win-nav-item"><svg class="i"><use href="assets/icons.svg#i-upload"/></svg>Transfers</div>
+                <div class="win-drive-pill">
+                  <b>WebDAV Ready</b>
+                  <span>Mounted in Explorer</span>
+                </div>
+              </aside>
+              <div class="win-content">
+                <div class="win-toolbar">
+                  <span class="win-breadcrumb">My Drive</span>
+                  <span class="win-pill-tag">Synced</span>
+                </div>
+                <ul class="win-list">
+                  <li class="win-row">
+                    <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-folder"/></svg>
+                    <span class="win-name">Camera Backup</span>
+                    <span class="win-sub">4,218 items</span>
+                  </li>
+                  <li class="win-row">
+                    <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-folder"/></svg>
+                    <span class="win-name">Work Documents</span>
+                    <span class="win-sub">38 items</span>
+                  </li>
+                  <li class="win-row">
+                    <svg class="i muted-i" aria-hidden="true"><use href="assets/icons.svg#i-zip"/></svg>
+                    <span class="win-name">Project_Archive_2026.zip</span>
+                    <span class="win-sub">4.8 GB · 10 parts</span>
+                  </li>
+                  <li class="win-row">
+                    <svg class="i muted-i" aria-hidden="true"><use href="assets/icons.svg#i-movie"/></svg>
+                    <span class="win-name">Event_Master_4K.mp4</span>
+                    <span class="win-sub">2.9 GB · 6 parts</span>
+                  </li>
+                  <li class="win-row">
+                    <svg class="i muted-i" aria-hidden="true"><use href="assets/icons.svg#i-pdf"/></svg>
+                    <span class="win-name">Invoice_Q4.pdf</span>
+                    <span class="win-sub">640 KB</span>
+                  </li>
+                </ul>
+                <div class="win-status">
+                  <span>Private channel · tgdrive2</span>
+                  <span>Portable mode</span>
+                </div>
               </div>
-              <img class="shot" src="assets/shots/home-all-good.webp" width="540" height="1170" alt="Telegrive's Home screen: backed up and in sync, with 6.5 GB stored in 8 files, listed by kind as videos, archives, apps, images, audio and documents.">
             </div>
           </div>
-          <div class="mac-window">
-            <div class="mac-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img class="shot" src="assets/shots/desktop-files.webp" width="1200" height="750" loading="lazy" alt="Telegrive on a Mac: Files as a table of folders, photos, documents, music and videos beside the sidebar, with two uploads and a download under way.">
+
+          <div class="portable-strip">
+            <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-folder"/></svg>
+            <div class="portable-tree">
+              <span class="exe">YahyaDrive.exe</span>
+              <span>data\</span>
+              <span>cache\</span>
+              <span>downloads\</span>
+              <span>runtime\</span>
+            </div>
           </div>
         </figure>
       </div>
     </section>
 
-    <!-- Trust strip -->
     <div class="trust">
       <ul class="container">
-        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-shield"/></svg><span><strong>No ads.</strong> No tracking.</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-cloud-off"/></svg><span><strong>No Telegrive servers.</strong></span></li>
-        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-split"/></svg><span><strong>Files of any size</strong></span></li>
-        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-code"/></svg><span><strong>Open source</strong> on GitHub</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-laptop"/></svg><span><strong>Single portable .exe</strong> — no installer</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-cloud-off"/></svg><span><strong>No third-party servers</strong> — direct TDLib</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-split"/></svg><span><strong>No 2 GB limit</strong> — auto-split chunks</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-code"/></svg><span><strong>Open source</strong> — GNU GPL v3</span></li>
       </ul>
     </div>
 
-    <!-- Before / after -->
-    <section class="section" id="how">
+    <section class="section" id="windows">
       <div class="container">
-        <div class="section-head center reveal">
-          <h2 class="h2">Telegram keeps everything. So make it easy to find.</h2>
-          <p class="lead">Files sent to Saved Messages pile up in one long chat, and anything over 2 GB won't send at all. Telegrive keeps them in a private channel with folders, search and a photo timeline, at any size.</p>
+        <div class="section-head">
+          <h2>Built specifically for Windows desktop workflows</h2>
+          <p>Upstream <a href="https://github.com/daveragos/telegrive">Telegrive</a> focuses on Android, iOS, and macOS. Yahya Drive adapts the codebase for daily use on Windows without breaking cross-device compatibility.</p>
         </div>
 
-        <div class="compare">
-          <div class="card reveal" aria-label="Files in Saved Messages">
-            <div class="compare-label"><b>Files in Saved Messages</b><span>One long chat</span></div>
-            <div class="chatrow"><span class="slot k-image"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-image"/></svg></span><div class="chatrow-main"><b>IMG_2041.HEIC</b><span>3.1 MB · Tuesday</span></div></div>
-            <div class="chatrow"><span class="slot k-pdf"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-pdf"/></svg></span><div class="chatrow-main"><b>Lease agreement.pdf</b><span>412 KB · Sep 28</span></div></div>
-            <div class="chatrow"><span class="slot k-audio"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-music"/></svg></span><div class="chatrow-main"><b>voice_12.ogg</b><span>0:42 · Sep 21</span></div></div>
-            <div class="chatrow"><span class="slot k-doc"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-doc"/></svg></span><div class="chatrow-main"><b>Budget 2026.xlsx</b><span>85.9 KB · Sep 14</span></div></div>
-            <div class="chatrow"><span class="slot k-video"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-movie"/></svg></span><div class="chatrow-main"><b>Wedding ceremony.mp4</b><span>6.2 GB · couldn't be sent</span></div><span class="badge warn">Too big</span></div>
-          </div>
-
-          <span class="compare-arrow" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#i-arrow"/></svg></span>
-
-          <div class="card reveal" aria-label="The same files in Telegrive">
-            <div class="compare-label"><b>Telegrive</b><span>Folders, search, any size</span></div>
-            <div class="search-mini"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg><span>lease</span></div>
-            <div class="chatrow"><span class="slot"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-folder"/></svg></span><div class="chatrow-main"><b>Camera</b><span>4,847 photos and videos</span></div></div>
-            <div class="chatrow"><span class="slot"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-folder"/></svg></span><div class="chatrow-main"><b>Home</b><span>Lease agreement.pdf and 8 more</span></div></div>
-            <div class="chatrow"><span class="slot"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-folder"/></svg></span><div class="chatrow-main"><b>Work</b><span>Budget 2026.xlsx and 2 more</span></div></div>
-            <div class="chatrow"><span class="slot k-video"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-movie"/></svg></span><div class="chatrow-main"><b>Wedding ceremony.mp4</b><span>6.2 GB · stored as 13 parts</span></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Features -->
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 class="h2">A real drive, on top of your Telegram.</h2>
-          <p class="lead">Telegrive is a full file manager and photo backup, not just a list of uploads. Everything you add goes to your channel, and everything in your channel shows up here.</p>
-        </div>
-
-        <div class="bento">
-          <article class="card feature b-wide reveal">
-            <h3>Your camera roll, backed up in full quality</h3>
-            <p>Turn photo backup on once. Photos and videos go up as the original files, and new ones follow on their own while the phone charges, even with the app closed.</p>
-            <div class="feature-visual mini-list" aria-hidden="true">
-              <div class="mini-row"><svg class="i ok"><use href="assets/icons.svg#i-done"/></svg><div class="grow"><b>Backup is up to date</b><span>4,847 items · checked 6:39 AM</span></div></div>
-              <div class="mini-row"><svg class="i ok" style="color:var(--muted)"><use href="assets/icons.svg#i-free"/></svg><div class="grow"><b>Free up space on this phone</b><span>169 MB of photos from before Sep 9 are backed up</span></div></div>
+        <div class="feature-grid">
+          <article class="card feature-wide">
+            <div class="feature-card">
+              <span class="feature-kicker">
+                <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-folder"/></svg>
+                Self-extracting C++ launcher
+              </span>
+              <h3>One file to drop anywhere</h3>
+              <p>Place <code>YahyaDrive.exe</code> in any folder on your PC or portable SSD. On first launch per version, the lightweight Win32 launcher unpacks its runtime beside the executable and keeps <code>data\</code>, <code>cache\</code>, and <code>downloads\</code> right next to it — never scattering files across <code>%APPDATA%</code>.</p>
+            </div>
+            <div class="code-panel" aria-label="Portable folder contents">
+              <div class="hl">D:\Apps\Yahya Drive\</div>
+              <div>├── <span class="hl">YahyaDrive.exe</span>   (launcher + payload)</div>
+              <div>├── data\            (TDLib DB, index, prefs)</div>
+              <div>├── cache\           (thumbnails &amp; temp cache)</div>
+              <div>├── downloads\       (saved local files)</div>
+              <div>└── runtime\         <span class="ok">(auto-unpacked once)</span></div>
             </div>
           </article>
 
-          <article class="card feature b-third reveal">
-            <h3>Files of any size</h3>
-            <p>Anything over Telegram's 2 GB a message goes up in parts and comes back whole when you open it.</p>
-            <div class="feature-visual" aria-hidden="true">
-              <div class="parts"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <p class="parts-meta">The Ten Commandments 4K.mp4 · 4.8 GB in 10 parts</p>
-            </div>
+          <article class="card feature-card">
+            <span class="feature-kicker">
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-laptop"/></svg>
+              Windows WebDAV fix
+            </span>
+            <h3>Mounts cleanly in File Explorer</h3>
+            <p>Formats WebDAV <code>D:creationdate</code> timestamps in strict ISO-8601 UTC without fractional seconds so Windows <code>Microsoft-WebDAV-MiniRedir</code> (<code>net use</code>) connects reliably without triggering <code>System error 67</code>.</p>
           </article>
 
-          <article class="card feature b-shot reveal">
-            <h3>A real file manager</h3>
-            <p>Folders, stars and albums, a trash that keeps things for 30 days, and Undo after every change. Files forwarded into your channel wait to be filed.</p>
-            <img class="feature-shot on-dark" src="assets/shots/files-list-dark.webp" width="540" height="1170" loading="lazy" alt="The Files tab: three forwarded files waiting to be filed, the Documents, Photos and Work folders, and a spreadsheet.">
-            <img class="feature-shot on-light" src="assets/shots/files-list.webp" width="540" height="1170" loading="lazy" alt="The Files tab: three forwarded files waiting to be filed, the Documents, Photos and Work folders, and a spreadsheet.">
+          <article class="card feature-card">
+            <span class="feature-kicker">
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>
+              Silent login startup
+            </span>
+            <h3>True start-to-system-tray</h3>
+            <p>Enables <code>Open at login</code> with <code>--hidden</code> so Yahya Drive starts silently in the notification area with zero window flash. Launching <code>YahyaDrive.exe</code> a second time wakes the running window immediately.</p>
           </article>
 
-          <article class="card feature b-half reveal">
-            <h3>Search inside documents</h3>
-            <p>Find files by name, by date, and by the words inside PDFs, text files and scanned pages.</p>
-            <div class="feature-visual" aria-hidden="true">
-              <div class="search-mini"><svg class="i"><use href="assets/icons.svg#i-search"/></svg><span>invoice march 2024</span></div>
-              <div class="mini-list">
-                <div class="mini-row"><span class="slot k-pdf"><svg class="i"><use href="assets/icons.svg#i-pdf"/></svg></span><div class="grow"><b>Invoice March hotel.pdf</b><span>371 KB · Mar 28, 2024 · Work</span></div></div>
-                <div class="mini-row"><span class="slot k-pdf"><svg class="i"><use href="assets/icons.svg#i-pdf"/></svg></span><div class="grow"><b>Invoice March.pdf</b><span>1.1 MB · Mar 14, 2024 · Work › Invoices</span></div></div>
-              </div>
-            </div>
+          <article class="card feature-card">
+            <span class="feature-kicker">
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-folder-move"/></svg>
+              Native Win32 Shell FFI
+            </span>
+            <h3>Smooth File Explorer actions</h3>
+            <p>Uses Win32 <code>ShellExecuteW</code> and <code>SHOpenFolderAndSelectItems</code> directly via FFI to open downloaded files and highlight them in File Explorer without flashing console windows or mishandling spaces in filenames.</p>
           </article>
 
-          <article class="card feature b-half reveal">
-            <h3>Watch and listen without downloading</h3>
-            <p>Videos and music start as they load, at the speed you choose, and pick up where you stopped. PDFs open page by page.</p>
-            <div class="feature-visual player-mini" aria-hidden="true">
-              <div class="mini-row"><span class="slot k-audio"><svg class="i"><use href="assets/icons.svg#i-music"/></svg></span><div class="grow"><b>Tizita (live).mp3</b><span>Music · 1.5×</span></div></div>
-              <div class="bar"><i></i></div>
-              <div class="times"><span>2:18</span><span>6:04</span></div>
-            </div>
-          </article>
-
-          <article class="card feature b-half reveal">
-            <h3>Part of your phone</h3>
-            <p>Share files in from any app, scan a document into a folder, send files to any Telegram chat without uploading again, and attach drive files in other apps.</p>
-            <div class="feature-visual compose-tools" aria-hidden="true">
-              <span>Share in</span><span>Scan</span><span>Send to a chat</span><span>Attach anywhere</span><span>App lock</span><span>Works offline</span>
-            </div>
-          </article>
-
-          <article class="card feature b-half reveal">
-            <h3>Check my drive</h3>
-            <p>One screen that says whether anything needs your attention, with a fix beside each thing.</p>
-            <div class="feature-visual mini-list" aria-hidden="true">
-              <div class="mini-row"><svg class="i ok"><use href="assets/icons.svg#i-check-circle"/></svg><div class="grow"><b>The channel is private and yours</b><span>No auto-delete timer</span></div></div>
-              <div class="mini-row"><svg class="i ok"><use href="assets/icons.svg#i-check-circle"/></svg><div class="grow"><b>Every backed-up photo is still there</b><span>Matched after the last full read</span></div></div>
-            </div>
-          </article>
-
-          <article class="card feature b-half reveal">
-            <h3>On your Mac too</h3>
-            <p>Your drive as a disk in Finder, folders on your Mac that go up by themselves, and files dragged onto the window. It keeps running in the menu bar while files transfer.</p>
-            <div class="feature-visual compose-tools" aria-hidden="true">
-              <span>Drive in Finder</span><span>Folder sync</span><span>Drag and drop</span><span>Menu bar</span><span>Touch ID</span><span>Keyboard shortcuts</span>
-            </div>
-          </article>
-
-          <article class="card feature b-half reveal">
-            <h3>Private folders and files</h3>
-            <p>Keep a folder or a single photo out of Photos, or put a folder or a file in Private, where it opens only with your fingerprint, face or Touch ID. Every device you sign in to follows.</p>
-            <div class="feature-visual mini-list" aria-hidden="true">
-              <div class="mini-row"><svg class="i ok"><use href="assets/icons.svg#i-lock"/></svg><div class="grow"><b>Private</b><span>2 folders · opens with your fingerprint</span></div></div>
-              <div class="mini-row"><svg class="i ok" style="color:var(--muted)"><use href="assets/icons.svg#i-hidden"/></svg><div class="grow"><b>Scans</b><span>Hidden from Photos, still in Files</span></div></div>
-            </div>
+          <article class="card feature-card">
+            <span class="feature-kicker">
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-sync"/></svg>
+              Cross-device format
+            </span>
+            <h3>100% compatible with Telegrive</h3>
+            <p>Preserves the exact Telegram manifest schema (<code>tgdrive2</code>, <code>tgfile2</code>, split chunks, and folders). Upload on Windows with Yahya Drive and open the same files immediately in official Telegrive on Android, iOS, or macOS.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Themes -->
-    <section class="section" id="themes">
-      <div class="container">
-        <div class="section-head center reveal">
-          <h2 class="h2">Light or dark.</h2>
-          <p class="lead">The same two themes as in the app. Pick one and this page switches too.</p>
-        </div>
-        <div class="themes reveal" role="radiogroup" aria-label="Theme">
-          <button class="theme-tile" type="button" role="radio" aria-checked="false" data-theme-pick="light"><span class="radio" aria-hidden="true"></span>Light</button>
-          <button class="theme-tile" type="button" role="radio" aria-checked="false" data-theme-pick="dark"><span class="radio" aria-hidden="true"></span>Dark</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Privacy -->
-    <section class="section" id="privacy">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 class="h2">There is no Telegrive server.</h2>
-          <p class="lead">Telegrive connects straight from your phone to Telegram, using Telegram's own client library. Your files go to your own channel, and nothing goes to the developer or to anyone else.</p>
-        </div>
-
-        <div class="points">
-          <div class="point reveal">
-            <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-cloud-off"/></svg>Talks only to Telegram</h3>
-            <p>No backend and no middleman. Your sign-in and your files go from your phone to Telegram, and nowhere else.</p>
-          </div>
-          <div class="point reveal">
-            <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-lock"/></svg>Stays on your device</h3>
-            <p>What Telegrive keeps is on your phone or Mac, encrypted with a key from its keystore or keychain, behind your fingerprint, face or Touch ID if you like. Signing out clears it.</p>
-          </div>
-          <div class="point reveal">
-            <h3><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-shield"/></svg>No ads, no tracking</h3>
-            <p>No analytics, no advertising, and no crash reporter phoning home. Telegrive doesn't even show you as online to your contacts.</p>
-          </div>
-        </div>
-
-        <div class="guest reveal">
-          <div>
-            <h3>Your files live in Telegram, not in the app.</h3>
-            <p>Telegrive keeps one private channel on your account, archived out of your chat list, and every file and folder is a message in it. Uninstall the app, lose your phone, or open Telegram on a laptop: your files are still there.</p>
-            <p>The channel is private and only you are in it, but like any Telegram cloud chat it isn't end-to-end encrypted, so turning on two-step verification protects it better.</p>
-            <p><a href="privacy.html">Read the privacy policy</a></p>
-          </div>
-          <div aria-hidden="true">
-            <article class="post">
-              <i class="av" style="--c:#2356e0">T</i>
-              <div class="post-main">
-                <div class="post-head"><b>Telegrive</b><span class="h">private channel</span><span class="t">· 2m</span></div>
-                <div class="attach"><span class="disc"><svg class="i"><use href="assets/icons.svg#i-doc"/></svg></span><div><b>Dawit Beyene CV.pdf</b><span>240 KB</span></div></div>
-                <p class="ptext"><span class="name">Dawit Beyene CV.pdf</span><br><span class="tag">#Work</span></p>
-                <div class="details">
-                  <small>Telegrive details</small>
-                  <button class="spoiler" type="button" aria-pressed="false" aria-label="Details line, hidden. Show it"><span>tgfile2;id=4e7a91c2-0b3d-4f6e-8a15-2c9d7e6b1f03;name=Dawit Beyene CV.pdf;folder=5c0e…;type=application/pdf;size=245760</span></button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Install -->
     <section class="section" id="install">
       <div class="container">
-        <div class="section-head reveal">
-          <h2 class="h2">Up and running in a minute.</h2>
-          <p class="lead">Telegrive installs straight from this page rather than from an app store. It takes about a minute, and you only do it once. These steps are for Android; the <a href="iphone.html">iPhone guide</a> and the <a href="mac.html">Mac guide</a> cover the others.</p>
+        <div class="section-head">
+          <h2>Up and running in three steps</h2>
+          <p>No admin privileges, no registry installers, and no external server setup required.</p>
         </div>
 
         <ol class="steps">
-          <li class="step reveal">
-            <div class="step-visual" aria-hidden="true">
-              <div class="file-chip">
-                <img src="assets/brand/app-icon.png" alt="">
-                <div><b data-filename="arm64">telegrive-1.2.2-arm64-v8a.apk</b><span data-size="arm64">59 MB</span><div class="progress"><i></i></div></div>
-                <svg class="i done"><use href="assets/icons.svg#i-check-circle"/></svg>
-              </div>
-            </div>
-            <h3><span class="step-num">1</span>Download Telegrive</h3>
-            <p>Tap the button on your Android phone. It's one file, and the right one for almost every phone from the last several years.</p>
-            <a class="btn btn-primary" data-download data-dl="arm64" href="https://github.com/daveragos/telegrive/releases/download/v1.2.2/telegrive-1.2.2-arm64-v8a.apk">
-              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg>
-              Download for Android
-            </a>
-            <details class="variants">
-              <summary>Other versions <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-expand"/></svg></summary>
-              <ul>
-                <li><a data-download data-dl="v7a" href="https://github.com/daveragos/telegrive/releases/download/v1.2.2/telegrive-1.2.2-armeabi-v7a.apk">32-bit (armeabi-v7a)</a>, <span data-size="v7a">49 MB</span>. For older phones.</li>
-                <li><a data-download data-dl="x86" href="https://github.com/daveragos/telegrive/releases/download/v1.2.2/telegrive-1.2.2-x86_64.apk">x86_64</a>, <span data-size="x86">63 MB</span>. For emulators, some tablets and Chromebooks.</li>
-                <li><a data-dl="sums" href="https://github.com/daveragos/telegrive/releases/download/v1.2.2/SHA256SUMS.txt">SHA256SUMS.txt</a>, to check a download.</li>
-                <li><a data-release-link href="https://github.com/daveragos/telegrive/releases/tag/v1.2.2">Release notes</a> and <a href="https://github.com/daveragos/telegrive/releases">earlier versions</a>.</li>
-              </ul>
-            </details>
+          <li class="card step">
+            <span class="step-num">1</span>
+            <h3>Put the .exe in its own folder</h3>
+            <p>Download <a data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.0.0/YahyaDrive.exe">YahyaDrive.exe</a> and move it into a dedicated folder (for example <code>D:\Apps\Yahya Drive\</code>) so its portable folders stay tidy.</p>
           </li>
-
-          <li class="step reveal">
-            <div class="step-visual" aria-hidden="true">
-              <div class="sys-dialog">
-                <img src="assets/brand/app-icon.png" alt="">
-                <b>Telegrive</b>
-                <p>Do you want to install this app?</p>
-                <div class="row"><span>Cancel</span><span class="go">Install</span></div>
-              </div>
-            </div>
-            <h3><span class="step-num">2</span>Open it and tap Install</h3>
-            <p>Open the file from your notifications or Downloads. The first time, Android asks you to allow installs from your browser or file manager. Allow it, go back, and tap Install.</p>
+          <li class="card step">
+            <span class="step-num">2</span>
+            <h3>Sign in with Telegram</h3>
+            <p>Run <code>YahyaDrive.exe</code> and sign in using your phone number or QR code. Yahya Drive connects directly to Telegram via TDLib and creates a private channel visible only to you.</p>
           </li>
-
-          <li class="step reveal">
-            <div class="step-visual" aria-hidden="true">
-              <div class="auth-mini">
-                <img src="assets/brand/app-icon.png" alt="">
-                <b>Your files, kept in your own Telegram.</b>
-                <div class="a-btn a-fill">Sign in with Telegram</div>
-                <div class="a-btn a-text">Sign in with a QR code instead</div>
-              </div>
-            </div>
-            <h3><span class="step-num">3</span>Sign in with Telegram</h3>
-            <p>Use your phone number, or scan a QR code with Telegram on another device. Telegrive sets up its channel and offers to back up your photos.</p>
+          <li class="card step">
+            <span class="step-num">3</span>
+            <h3>Upload or mount as a drive</h3>
+            <p>Drag and drop files directly into the window, or enable <strong>Settings › Mount drive</strong> to browse and copy files from Windows File Explorer.</p>
           </li>
         </ol>
 
-        <p class="update-note reveal"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg><span><b>Updating later?</b> Download the new version from this page and install it over the old one. You stay signed in, and your drive stays as it is.</span></p>
-        <p class="update-note reveal"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-phone"/></svg><span><b>On an iPhone?</b> Telegrive installs differently there, with a free helper app. <a href="iphone.html">Follow the iPhone guide</a>.</span></p>
-        <p class="update-note reveal"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-laptop"/></svg><span><b>On a Mac?</b> Telegrive runs there too, with folder sync and your drive in Finder. <a href="mac.html">Follow the Mac guide</a>.</span></p>
-        <p class="update-note reveal"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-sync"/></svg><span><b>Moving to a new phone?</b> Install Telegrive there and sign in the same way. Your whole drive comes back, folders and all.</span></p>
+        <details class="note-box">
+          <summary>Windows SmartScreen says "Windows protected your PC" — why?</summary>
+          <p>Because Yahya Drive is a free, independent open-source build without a paid EV code-signing certificate, Microsoft Defender SmartScreen may show a warning on newly released versions. Click <strong>More info</strong> → <strong>Run anyway</strong>, or verify and compile the entire project yourself from the <a href="https://github.com/binolus/yahya-drive">public source code on GitHub</a>.</p>
+        </details>
       </div>
     </section>
 
-    <!-- FAQ -->
+    <section class="section" id="security">
+      <div class="container">
+        <div class="section-head">
+          <h2>Portable data &amp; security transparency</h2>
+          <p>Because portable mode keeps everything beside <code>YahyaDrive.exe</code>, here is exactly what is encrypted on disk and what is not.</p>
+        </div>
+
+        <div class="security-grid">
+          <article class="card sec-card">
+            <span class="sec-badge enc">Encrypted · Windows DPAPI</span>
+            <h3>Telegram session &amp; TDLib database</h3>
+            <p>Your active Telegram session and local TDLib database are encrypted with a 256-bit key protected by <strong>Windows DPAPI</strong> (bound to your local Windows user account).</p>
+            <ul>
+              <li><code>data\tdlib\db\</code> — encrypted local Telegram cache &amp; session</li>
+              <li><code>data\flutter_secure_storage.dat</code> — DPAPI-wrapped encryption key</li>
+              <li>If the folder is copied to another PC, the session cannot be decrypted there — you simply sign in again on the new machine.</li>
+            </ul>
+          </article>
+
+          <article class="card sec-card">
+            <span class="sec-badge plain">Stored unencrypted locally</span>
+            <h3>File index, settings &amp; downloads</h3>
+            <p>Local metadata and downloaded files live next to the executable as plain files so portable mode stays fast and easy to back up.</p>
+            <ul>
+              <li><code>data\telegrive.sqlite</code> — local folder &amp; filename index</li>
+              <li><code>data\shared_preferences.json</code> — app preferences</li>
+              <li><code>cache\</code> &amp; <code>downloads\</code> — cached thumbnails and downloaded files</li>
+              <li>If you carry Yahya Drive on a USB flash drive, use BitLocker or an encrypted volume.</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="cta-meta" style="margin-top: 20px;">Want the full breakdown? Read the <a href="privacy.html">Privacy &amp; Data Policy</a>.</p>
+      </div>
+    </section>
+
     <section class="section" id="faq">
       <div class="container">
-        <div class="section-head center reveal">
-          <h2 class="h2">Questions, answered.</h2>
+        <div class="section-head">
+          <h2>Frequently asked questions</h2>
         </div>
-        <div class="faq reveal">
-          <details>
-            <summary>Is Telegrive free?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-expand"/></svg></summary>
-            <div class="answer"><p>Yes. There are no ads, no subscriptions and no in-app purchases. Telegrive is open source, and if it's useful to you, you can <a href="https://jami.bio/daveragoose">send a tip</a>.</p></div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How do I update Yahya Drive without losing my files or login?</summary>
+            <p>Right-click the Yahya Drive icon in the Windows system tray and choose <strong>Quit</strong>. Replace the old <code>YahyaDrive.exe</code> with the new release and launch it again. Your <code>data\</code>, <code>downloads\</code>, and Telegram session remain untouched while the new runtime unpacks automatically.</p>
           </details>
-          <details>
-            <summary>Is the storage really unlimited?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-expand"/></svg></summary>
-            <div class="answer"><p>Telegram doesn't cap how much you keep in your chats and channels, and Telegrive keeps your drive in one of them. A single file can be as big as you like; ones over Telegram's limit for one message, 2 GB or 4 GB with Premium, are split into parts.</p></div>
+
+          <details class="faq-item">
+            <summary>Can I access the same drive on Android, iPhone, or macOS?</summary>
+            <p>Yes. Yahya Drive keeps the upstream <code>tgdrive2</code> and <code>tgfile2</code> manifest format untouched. Sign in with the same Telegram account in official <a href="https://daveragos.github.io/telegrive/">Telegrive</a> on Android, iPhone, or Mac and your folders and files stay in sync.</p>
           </details>
-          <details>
-            <summary>Is Telegrive made by Telegram?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-expand"/></svg></summary>
-            <div class="answer"><p>No. Telegrive is an independent app made by one developer. It is not made by, affiliated with, or endorsed by Telegram.</p><p>It talks to Telegram through TDLib, Telegram's own open-source client library, so your account works in Telegrive the way it does in any other Telegram app.</p></div>
+
+          <details class="faq-item">
+            <summary>What happens if I upload a file larger than 2 GB?</summary>
+            <p>Yahya Drive automatically splits large files into chunks under Telegram's per-message limit, uploads them to your private channel, and reassembles them transparently when you download or stream them back.</p>
           </details>
-          <details>
-            <summary>Who can see my files?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-expand"/></svg></summary>
-            <div class="answer"><p>You, on any device signed in to your Telegram account. The channel is private with only you in it. Telegram stores it like any cloud chat, which isn't end-to-end encrypted. The developer never sees your files, because they never leave your phone and Telegram.</p></div>
+
+          <details class="faq-item">
+            <summary>Does Yahya Drive run any backend server or collect telemetry?</summary>
+            <p>No. There is no Yahya Drive server, no analytics, and no ads. The app talks directly to Telegram's servers through TDLib. This website only queries GitHub's public Releases API to keep the download link up to date.</p>
           </details>
-          <details>
-            <summary>Is it safe to sign in?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-expand"/></svg></summary>
-            <div class="answer"><p>Your sign-in goes from your phone straight to Telegram. Telegrive has no server, so there is nowhere else for it to go.</p><p>Like any Telegram app, Telegrive appears in Telegram under Settings → Devices, where you can end its session at any time. And all of its code is <a href="https://github.com/daveragos/telegrive">public</a>, so anyone can check what it does.</p></div>
-          </details>
-          <details>
-            <summary>What if I uninstall the app or change phones?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-expand"/></svg></summary>
-            <div class="answer"><p>Your files stay in Telegram. Install Telegrive on the new phone, sign in the same way, and your whole drive comes back. Just don't delete the channel itself, or a message in it: that deletes those files.</p></div>
-          </details>
-          <details>
-            <summary>Why does my phone warn me about the download?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-expand"/></svg></summary>
-            <div class="answer"><p>Android shows the same warning for every app installed from outside an app store. It's expected, and you only see it the first time.</p><p>Every Telegrive release is built from the public source code and published with <a data-dl="sums" href="https://github.com/daveragos/telegrive/releases/download/v1.2.2/SHA256SUMS.txt">checksums</a>, so you can confirm the file you downloaded is the one that was released.</p></div>
-          </details>
-          <details>
-            <summary>Is there an iPhone version?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-expand"/></svg></summary>
-            <div class="answer"><p>Yes, for iOS 15 or newer, though not in the App Store. You install it with a free helper app such as Sideloadly, and refresh it once a week. Uploads and downloads you start keep going with the phone locked, on iOS 26 or newer. Photo backup runs while the app is open there, and the Google Photos import and sharing in from other apps aren't on iPhone yet. The <a href="iphone.html">iPhone guide</a> walks you through it.</p></div>
-          </details>
-          <details>
-            <summary>Is there a version for Mac, Windows or Linux?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-expand"/></svg></summary>
-            <div class="answer"><p>Yes for Mac, with macOS 12 or newer on Apple silicon or Intel. It isn't in the Mac App Store, so the first time you open it your Mac asks first; the <a href="mac.html">Mac guide</a> shows what to click. It signs in with a QR code from Telegram on your phone, shows your drive in Finder, and syncs folders from your Mac.</p><p>Windows and Linux versions are on their way.</p></div>
-          </details>
-          <details>
-            <summary>Which file should I download?<svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-expand"/></svg></summary>
-            <div class="answer"><p>If you're not sure, use the main Download button. It gets the arm64-v8a version, which is right for almost every phone from the last several years.</p><p>Older 32-bit phones need armeabi-v7a, and emulators and some Chromebooks need x86_64. Both are under <a href="#install">Other versions</a>.</p></div>
+
+          <details class="faq-item">
+            <summary>Why is my Windows WebDAV transfer limited to 50 MB for a single file?</summary>
+            <p>Windows' built-in WebClient service caps WebDAV file transfers at 50 MB by default (<code>FileSizeLimitInBytes</code> in the Windows registry). For large files, drag and drop directly into the Yahya Drive window, or raise Windows' WebClient limit to 4 GB.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Support -->
-    <section class="section" id="support">
+    <section class="section">
       <div class="container">
-        <div class="section-head reveal">
-          <h2 class="h2">Made by one person, in the open.</h2>
-          <p class="lead">Telegrive is free software under the GNU General Public License. If you'd like to help it grow, here's how.</p>
-        </div>
-        <div class="points">
-          <div class="point reveal">
-            <h3>Support the work</h3>
-            <p>Telegrive has no ads and sells nothing. Tips from the people who use it keep it going, and you can send one in birr on Jami.</p>
-            <a class="btn btn-primary" href="https://jami.bio/daveragoose">Send a tip</a>
+        <div class="card feedback-box">
+          <div>
+            <h2>Found a Windows bug or have a feature idea?</h2>
+            <p>Yahya Drive is maintained openly on GitHub. Bug reports, Windows edge cases, feature suggestions, and pull requests are welcome.</p>
           </div>
-          <div class="point reveal">
-            <h3>Report, suggest, contribute</h3>
-            <p>Found a bug or have an idea? Open an issue. Every line of Telegrive is on GitHub, and pull requests are welcome.</p>
-            <div class="share-row">
-              <a class="btn btn-ghost" href="https://github.com/daveragos/telegrive"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-github"/></svg>View on GitHub</a>
-              <a class="btn btn-ghost" href="https://github.com/daveragos/telegrive/issues"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-bug"/></svg>Report a bug</a>
-            </div>
+          <div class="feedback-actions">
+            <a class="btn btn-primary" href="https://github.com/binolus/yahya-drive/issues/new?template=bug_report.yml">
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-bug"/></svg>
+              <span>Report a bug</span>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/binolus/yahya-drive/issues/new?template=feature_request.yml">
+              <span>Request a feature</span>
+            </a>
           </div>
-          <div class="point reveal">
-            <h3>Tell a friend</h3>
-            <p>Know someone whose phone is always full? Send them this page.</p>
-            <div class="share-row">
-              <a class="btn btn-ghost" data-share-x href="https://x.com/intent/post?text=Telegrive%20turns%20your%20Telegram%20account%20into%20a%20drive%2C%20with%20photo%20backup.&amp;url=https%3A%2F%2Fdaveragos.github.io%2Ftelegrive%2F" target="_blank" rel="noopener"><svg class="i i-x" aria-hidden="true"><use href="assets/icons.svg#i-x"/></svg>Share on X</a>
-              <button class="btn btn-ghost" type="button" data-copy-link><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-copy"/></svg><span>Copy link</span></button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Final call -->
-    <section class="section final">
-      <div class="container reveal">
-        <img class="mark" src="assets/brand/app-icon.png" alt="" width="96" height="96" loading="lazy">
-        <h2 class="h2">Your files, in your own Telegram.</h2>
-        <p class="lead">Free for Android, iPhone and Mac. Takes a minute to set up, and your drive is ready.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary btn-lg cta-android" data-download data-dl="arm64" href="https://github.com/daveragos/telegrive/releases/download/v1.2.2/telegrive-1.2.2-arm64-v8a.apk">
-            <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg>
-            Download for Android
-          </a>
-          <a class="btn btn-ghost btn-lg cta-iphone" href="iphone.html">
-            <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-phone"/></svg>
-            Install on iPhone
-          </a>
-          <a class="btn btn-primary btn-lg cta-mac" data-dl="dmg" href="https://github.com/daveragos/telegrive/releases/download/v1.2.2/telegrive-1.2.2-macos.dmg">
-            <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg>
-            Download for Mac
-          </a>
         </div>
       </div>
     </section>
@@ -532,49 +384,24 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-top">
-        <a class="brand" href="./" aria-label="Telegrive home">
-          <img src="assets/brand/mark-96.png" alt="" width="26" height="26">
-          <span>Telegrive</span>
+        <a class="brand" href="./" aria-label="Yahya Drive home">
+          <img src="assets/brand/mark-96.png" alt="" width="24" height="24">
+          <span>Yahya Drive</span>
         </a>
         <nav class="footer-links" aria-label="Footer">
-          <a href="#install">Download</a>
-          <a href="iphone.html">Install on iPhone</a>
-          <a href="mac.html">Install on Mac</a>
-          <a href="https://jami.bio/daveragoose">Send a tip</a>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="https://github.com/daveragos/telegrive">Source code</a>
-          <a href="https://github.com/daveragos/telegrive/releases">Releases</a>
-          <a href="https://github.com/daveragos/telegrive/issues">Report an issue</a>
+          <a data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.0.0/YahyaDrive.exe">Download</a>
+          <a href="https://github.com/binolus/yahya-drive/releases">Releases</a>
+          <a href="https://github.com/binolus/yahya-drive/blob/main/CHANGELOG.md">Changelog</a>
+          <a href="https://github.com/binolus/yahya-drive">Source code</a>
+          <a href="https://github.com/binolus/yahya-drive/issues">Issues</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="https://github.com/daveragos/telegrive">Upstream Telegrive</a>
         </nav>
       </div>
-      <p class="fine">Telegrive is an independent app. It is not made by, affiliated with, or endorsed by Telegram. © <span data-year>2026</span> Dawit Beyene. Telegrive is free software under the GNU General Public License, version 3.</p>
+      <p class="fine">
+        Yahya Drive is an independent portable Windows fork of <a href="https://github.com/daveragos/telegrive">Telegrive</a> maintained by Binolus, based on Telegrive © <span data-year>2026</span> Dawit Beyene. Not made by, affiliated with, or endorsed by Telegram. Licensed under the <a href="https://github.com/binolus/yahya-drive/blob/main/LICENSE">GNU General Public License v3.0</a>.
+      </p>
     </div>
   </footer>
-
-  <dialog class="sheet" id="download-sheet" aria-labelledby="sheet-title">
-    <div class="sheet-handle" aria-hidden="true"></div>
-    <div class="sheet-head">
-      <div>
-        <h2 id="sheet-title" data-sheet-title>Your download has started</h2>
-        <p class="sheet-file"><span data-sheet-file>telegrive-1.2.2-arm64-v8a.apk</span> · <span data-sheet-size>59 MB</span></p>
-      </div>
-      <button class="icon-btn" type="button" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-close"/></svg></button>
-    </div>
-    <div class="sheet-ios">
-      <p>That download is for Android phones. On iPhone, Telegrive installs with a free helper app instead, and the guide shows you how.</p>
-      <a class="btn btn-primary" href="iphone.html">Install on iPhone</a>
-    </div>
-    <div class="sheet-qr">
-      <div class="qr" data-qr role="img" aria-label="QR code that opens this page"></div>
-      <p><b>On a computer?</b> To install Telegrive on your phone, scan this code with it and download there.</p>
-    </div>
-    <ol>
-      <li><p><b>Open the file</b> <span>from your notifications or your Downloads folder. If your browser asks whether to keep it, keep it.</span></p></li>
-      <li><p><b>Allow installs if asked.</b> <span>Android asks once to let your browser or file manager install apps. Allow it, go back, and tap Install.</span></p></li>
-      <li><p><b>Open Telegrive</b> <span>and sign in with your Telegram phone number. It sets up your channel and offers to back up your photos.</span></p></li>
-    </ol>
-    <button class="btn btn-primary btn-lg" type="button" data-close>Got it</button>
-    <a class="again" data-sheet-again href="https://github.com/daveragos/telegrive/releases/download/v1.2.2/telegrive-1.2.2-arm64-v8a.apk">Download didn't start? Try again</a>
-  </dialog>
 </body>
 </html>

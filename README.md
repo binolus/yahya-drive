@@ -6,7 +6,7 @@ Use your Telegram account as a drive with no storage limit. Files stay in a priv
 
 ## Download
 
-Grab the latest portable `YahyaDrive.exe` from [GitHub Releases](https://github.com/binolus/yahya-drive/releases) — no installer required. Put it in its own folder and run it.
+Grab the latest portable `YahyaDrive.exe` from the [Yahya Drive website](https://binolus.github.io/yahya-drive/) or [GitHub Releases](https://github.com/binolus/yahya-drive/releases) — no installer required. Put it in its own folder and run it.
 
 ## What's different in Yahya Drive
 
