@@ -14,6 +14,13 @@ Use your Telegram account as a drive with no storage limit. Files stay in a priv
 
 See [CHANGELOG.md](CHANGELOG.md) for the full list of changes from upstream Telegrive.
 
+## Portable data & security
+
+Yahya Drive stores all local files beside `YahyaDrive.exe` (`data/`, `cache/`, `downloads/`, `runtime/`):
+
+- **TDLib session & database (`data/tdlib/db/`)**: encrypted with a 256-bit key stored in `data/flutter_secure_storage.dat` protected by **Windows DPAPI** (bound to the current Windows user account). If copied to another PC or USB flash drive, the Telegram session cannot be decrypted on a different machine — you will need to sign in again there.
+- **Local index, preferences & files (`data/telegrive.sqlite`, `shared_preferences.json`, `cache/`, `downloads/`)**: stored unencrypted on disk. Keep the folder on an encrypted drive (such as BitLocker) if you carry it on removable media.
+
 ## Building from source (Windows x64)
 
 1. Copy `lib/core/config/telegram_api.example.dart` to `lib/core/config/telegram_api.dart` and fill in your Telegram `apiId` and `apiHash` from [my.telegram.org](https://my.telegram.org).
