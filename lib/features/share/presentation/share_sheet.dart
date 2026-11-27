@@ -290,8 +290,8 @@ class _ShareSheetState extends ConsumerState<_ShareSheet> {
             else ...[
               Text(
                 files.length == 1
-                    ? 'Save to Telegrive'
-                    : 'Save ${Formatters.count(files.length, 'file')} to Telegrive',
+                    ? 'Save to Yahya Drive'
+                    : 'Save ${Formatters.count(files.length, 'file')} to Yahya Drive',
                 style: context.text.titleMedium,
               ),
               const SizedBox(height: 2),

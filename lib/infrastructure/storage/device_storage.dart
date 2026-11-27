@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:photo_manager/photo_manager.dart';
 
 import '../../core/platform/app_platform.dart';
+import '../../core/platform/portable_paths.dart';
 import 'disk_space.dart';
 
 /// The device's own storage, where downloads to it are kept.
@@ -21,7 +22,7 @@ import 'disk_space.dart';
 /// Photos and videos can go to the gallery instead, on a phone.
 class DeviceStorage {
   static const _channel = MethodChannel('telegrive/device_storage');
-  static const _folder = 'Telegrive';
+  static const _folder = 'Yahya Drive';
 
   /// The folder downloads go to on a computer, as chosen in Settings, or
   /// null for Downloads › Telegrive. Set from preferences as the app
@@ -30,10 +31,11 @@ class DeviceStorage {
 
   /// Where saved files are, in words a person can follow to find them.
   static String get location {
-    if (Platform.isIOS) return 'Files › On My iPhone › Telegrive';
-    if (!AppPlatform.isDesktop) return 'Download › Telegrive';
+    if (Platform.isIOS) return 'Files › On My iPhone › Yahya Drive';
+    if (!AppPlatform.isDesktop) return 'Download › Yahya Drive';
     final chosen = desktopFolder;
-    if (chosen == null) return 'Downloads › Telegrive';
+    if (chosen == null && PortablePaths.enabled) return PortablePaths.downloads;
+    if (chosen == null) return 'Downloads › $_folder';
     final home = Platform.environment['HOME'] ?? Platform.environment['USERPROFILE'];
     return home != null && p.isWithin(home, chosen)
         ? p.split(p.relative(chosen, from: home)).join(' › ')
@@ -43,6 +45,7 @@ class DeviceStorage {
   /// The folder downloads go to on a computer.
   static Future<Directory> desktopRoot() async {
     if (desktopFolder case final chosen?) return Directory(chosen);
+    if (PortablePaths.enabled) return Directory(PortablePaths.downloads);
     final downloads = await getDownloadsDirectory() ?? await getApplicationDocumentsDirectory();
     return Directory(p.join(downloads.path, _folder));
   }

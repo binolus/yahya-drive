@@ -59,7 +59,7 @@ String davMultistatus(Iterable<DavResource> resources) {
                       if (r.collection) xml.element('D:collection');
                     });
                     xml.element('D:getlastmodified', nest: HttpDate.format(r.modified.toUtc()));
-                    xml.element('D:creationdate', nest: r.created.toUtc().toIso8601String());
+                    xml.element('D:creationdate', nest: _isoUtc(r.created));
                     if (!r.collection) {
                       xml.element('D:getcontentlength', nest: '${r.size}');
                       xml.element('D:getcontenttype', nest: r.contentType ?? 'application/octet-stream');
@@ -159,4 +159,13 @@ String davProppatch(String href, String body) {
     },
   );
   return xml.buildDocument().toXmlString();
+}
+
+/// RFC 3339 UTC timestamp without fractional seconds, which Windows WebClient
+/// rejects in `D:creationdate`.
+String _isoUtc(DateTime dt) {
+  final u = dt.toUtc();
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${u.year.toString().padLeft(4, '0')}-${two(u.month)}-${two(u.day)}T'
+      '${two(u.hour)}:${two(u.minute)}:${two(u.second)}Z';
 }

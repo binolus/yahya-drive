@@ -1,0 +1,29 @@
+#include <windows.h>
+
+1 ICON "app_icon.ico"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,2,2,0
+ PRODUCTVERSION 1,2,2,0
+ FILEOS VOS__WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904e4"
+        BEGIN
+            VALUE "CompanyName", "Yahya"
+            VALUE "FileDescription", "Yahya Drive"
+            VALUE "FileVersion", "1.2.2"
+            VALUE "InternalName", "YahyaDrive"
+            VALUE "LegalCopyright", "Based on Telegrive, Copyright (C) 2026 Dawit Beyene. GNU GPL v3."
+            VALUE "OriginalFilename", "YahyaDrive.exe"
+            VALUE "ProductName", "Yahya Drive"
+            VALUE "ProductVersion", "1.2.2"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1252
+    END
+END

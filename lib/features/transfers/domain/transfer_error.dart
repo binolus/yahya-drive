@@ -20,7 +20,7 @@ String describeTransferError(Object? error) => switch (error) {
   PathNotFoundException() || FileSystemException(osError: OSError(errorCode: 2)) =>
     'The original file is no longer available.',
   FileSystemException(osError: OSError(errorCode: 13)) =>
-    'Telegrive can no longer read this file.',
+    'Yahya Drive can no longer read this file.',
   FileSystemException() => 'Couldn\'t read or write the file on ${AppPlatform.thisDevice}.',
   SocketException() || TimeoutException() || TelegramException(code: 408) =>
     'Lost the connection to Telegram. Retry when you\'re back online.',

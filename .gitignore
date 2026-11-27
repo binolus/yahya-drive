@@ -59,3 +59,14 @@ telegram_api.json
 
 # Golden-test failure diffs.
 **/failures/
+
+# Yahya Drive portable build artifacts & compiled TDLib binaries
+/windows/tdlib/
+/linux/tdlib/
+/launcher/build/
+/launcher/app_icon.ico
+/data/
+/cache/
+/downloads/
+/runtime/
+*.exe

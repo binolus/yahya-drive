@@ -19,10 +19,10 @@ class SecureStoreException implements Exception {
   final Object cause;
 
   String get message => isLinux
-      ? 'Telegrive keeps the key that protects its data in the system keyring, and '
+      ? 'Yahya Drive keeps the key that protects its data in the system keyring, and '
             'none answered. Make sure GNOME Keyring or KWallet is running and unlocked, '
             'then try again.'
-      : 'This ${AppPlatform.device}\'s secure storage isn\'t working, so Telegrive can\'t '
+      : 'This ${AppPlatform.device}\'s secure storage isn\'t working, so Yahya Drive can\'t '
             'keep the key that protects its data. Try again, or restart the '
             '${AppPlatform.device} if it keeps happening.';
 

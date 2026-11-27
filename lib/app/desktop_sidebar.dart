@@ -141,7 +141,7 @@ class DesktopSidebar extends ConsumerWidget {
                     children: [
                       const BrandMark(size: 24),
                       const SizedBox(width: Space.s),
-                      Text('Telegrive', style: context.text.titleMedium),
+                      Text('Yahya Drive', style: context.text.titleMedium),
                     ],
                   ),
                 ),

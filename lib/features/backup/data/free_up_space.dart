@@ -113,7 +113,7 @@ String describeFreeable(Freeable all, Freeable candidates, KeepWindow window, Da
       '${cutoff == null ? 'on this phone' : 'from before ${Formatters.date(cutoff, now: now)}'} '
       '${one ? 'is' : 'are'} backed up to your drive · ${Formatters.bytes(candidates.bytes)}, '
       '${one ? 'from' : 'oldest from'} $year. ${one ? 'It\'ll' : 'They\'ll'} be deleted '
-      'from this phone and stay in Telegrive, where you can download '
+      'from this phone and stay in Yahya Drive, where you can download '
       '${one ? 'it' : 'them'} again any time.';
 }
 

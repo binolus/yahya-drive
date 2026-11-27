@@ -15,6 +15,7 @@ import 'app/launch_action.dart';
 import 'app/licenses.dart';
 import 'core/platform/app_platform.dart';
 import 'core/platform/open_at_login.dart';
+import 'core/platform/portable_paths.dart';
 import 'features/backup/data/backup_worker.dart';
 import 'infrastructure/notifications/app_notifications.dart';
 import 'infrastructure/storage/device_profile.dart';
@@ -24,7 +25,9 @@ import 'infrastructure/telegram/instance_lock.dart';
 import 'infrastructure/telegram/telegram_client.dart';
 
 Future<void> main(List<String> args) async {
+  PortablePaths.install();
   WidgetsFlutterBinding.ensureInitialized();
+  PortablePaths.install();
   // Phones draw behind the status and navigation bars; computers have
   // neither, and their engines don't take the call.
   if (AppPlatform.isMobile) await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);

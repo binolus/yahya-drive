@@ -384,7 +384,7 @@ class TransferKeepAlive {
   }) {
     final inFlight = state.active;
     if (streaming && inFlight.isEmpty && !_backingUp(state, backup) && !_importing(takeout)) {
-      return ('Streaming to another app', 'Telegrive stays on while the other app plays it');
+      return ('Streaming to another app', 'Yahya Drive stays on while the other app plays it');
     }
     final percent = '${(state.activeProgress * 100).round()}%';
     if (inFlight.isNotEmpty && inFlight.every((t) => t.wait is WaitingForNetwork)) {
@@ -433,7 +433,7 @@ class TransferKeepAlive {
       if (backingUp) active.isEmpty && !importing ? 'Backing up photos' : 'backing up photos',
       if (streaming) 'streaming to another app',
     ];
-    final title = parts.isEmpty ? 'Telegrive' : parts.join(' · ');
+    final title = parts.isEmpty ? 'Yahya Drive' : parts.join(' · ');
     final text = [
       if (backingUp && backup.total > 0)
         '${Formatters.count(backup.remaining, 'item')} left'

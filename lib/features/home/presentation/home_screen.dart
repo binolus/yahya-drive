@@ -252,7 +252,7 @@ class _Header extends ConsumerWidget {
                 const BrandMark(size: 28),
                 const SizedBox(width: Space.m),
                 Expanded(
-                  child: Text('Telegrive', style: context.text.titleLarge),
+                  child: Text('Yahya Drive', style: context.text.titleLarge),
                 ),
                 IconButton(
                   onPressed: () => context.push('/transfers'),
@@ -595,7 +595,7 @@ class _NothingYet extends ConsumerWidget {
     return EmptyState(
       title: 'Your drive is empty',
       message:
-          'Upload files here, or forward any file to your Telegrive channel '
+          'Upload files here, or forward any file to your Yahya Drive channel '
           'in Telegram and it will show up.',
       compact: true,
       action: Column(

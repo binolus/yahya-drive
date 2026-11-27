@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 /// OpenSSL linked into it, which tool/build_tdlib_android.sh and
 /// tool/build_tdlib_ios.sh build from source.
 const bundledLicenses = [
-  (package: 'Telegrive', asset: 'LICENSE'),
+  (package: 'Yahya Drive', asset: 'LICENSE'),
   (package: 'IBM Plex Sans', asset: 'assets/fonts/OFL.txt'),
   (package: 'TDLib', asset: 'assets/licenses/TDLib.txt'),
   (package: 'OpenSSL', asset: 'assets/licenses/OpenSSL.txt'),

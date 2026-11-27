@@ -47,7 +47,7 @@ abstract final class PhoneAlbumUpload {
     if (!permission.hasAccess) {
       showSnack(
         context,
-        'Telegrive needs access to your photos to upload an album.',
+        'Yahya Drive needs access to your photos to upload an album.',
         actionLabel: 'Settings',
         onAction: PhotoManager.openSetting,
       );

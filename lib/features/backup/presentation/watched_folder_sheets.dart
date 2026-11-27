@@ -76,7 +76,7 @@ Future<void> showAddWatchedFolder(BuildContext context, WidgetRef ref) async {
   } catch (e) {
     debugPrint('[Folders] ${picked.name}: $e');
     await folders.release(picked.uri);
-    if (context.mounted) showSnack(context, 'Telegrive can\'t read ${picked.name}.');
+    if (context.mounted) showSnack(context, 'Yahya Drive can\'t read ${picked.name}.');
     return;
   }
   if (!context.mounted) return;
@@ -154,7 +154,7 @@ Future<void> chooseWatchedFolderAgain(
 void _pickFailed(BuildContext context, PlatformException e) => showSnack(
   context,
   e.code == 'not_persisted'
-      ? 'Android didn\'t let Telegrive keep access to that folder.'
+      ? 'Android didn\'t let Yahya Drive keep access to that folder.'
       : 'Couldn\'t open the folder picker.',
 );
 
@@ -457,7 +457,7 @@ class _WatchedFolderSheetState extends ConsumerState<_WatchedFolderSheet> {
   /// and their size.
   Widget _meta(BuildContext context, (int, int, int)? matching) {
     if (_unreadable) {
-      return Text('Telegrive can\'t read this folder.', style: context.text.bodyMedium);
+      return Text('Yahya Drive can\'t read this folder.', style: context.text.bodyMedium);
     }
     if (matching == null) {
       return Column(

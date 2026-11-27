@@ -296,7 +296,7 @@ abstract final class TransferNotifications {
   /// is what gives that time back.
   static const String timedOutTitle = 'Android paused background transfers';
   static const String timedOutBody =
-      'Open Telegrive to carry on. Android limits transfers in the background to 6 hours a day.';
+      'Open Yahya Drive to carry on. Android limits transfers in the background to 6 hours a day.';
 
   /// Says that Android paused the transfers, the photo backup and the
   /// import at its time limit. A tap opens Transfers, and opening the app

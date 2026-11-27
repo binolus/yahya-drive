@@ -140,12 +140,12 @@ class CheckupScreen extends ConsumerWidget {
 
     switch (finding) {
       case ChannelFinding():
-        final title = ref.read(driveSessionProvider)?.channelTitle ?? 'Telegrive';
+        final title = ref.read(driveSessionProvider)?.channelTitle ?? 'Yahya Drive';
         if (finding.error != null) {
           return [
             row(
               finding.severity,
-              'Telegrive can\'t open your drive channel',
+              'Yahya Drive can\'t open your drive channel',
               detail: finding.error,
             ),
           ];
@@ -430,7 +430,7 @@ class CheckupScreen extends ConsumerWidget {
               finding.severity,
               'If you stop using Telegram for ${Formatters.period(Duration(days: days))}, '
               'your account and drive are deleted',
-              detail: 'Opening Telegram or Telegrive counts as activity.',
+              detail: 'Opening Telegram or Yahya Drive counts as activity.',
               fixes: [
                 TextButton(
                   onPressed: () => showAccountTtlSheet(context, ref, days),

@@ -69,7 +69,7 @@ class _LockScreenState extends ConsumerState<_LockScreen> with WidgetsBindingObs
               const Spacer(),
               const BrandMark(size: 72),
               const SizedBox(height: Space.xxl),
-              Text('Telegrive is locked', style: context.text.titleLarge),
+              Text('Yahya Drive is locked', style: context.text.titleLarge),
               const SizedBox(height: Space.s),
               Text(
                 'Use your fingerprint, face or screen lock to open it.',

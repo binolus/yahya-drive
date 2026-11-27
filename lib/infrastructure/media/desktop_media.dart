@@ -172,7 +172,7 @@ abstract final class DesktopMedia {
     String? frameOut,
   }) async {
     const nothing = (seconds: null, frame: null);
-    final player = Player(configuration: const PlayerConfiguration(muted: true, title: 'Telegrive'));
+    final player = Player(configuration: const PlayerConfiguration(muted: true, title: 'Yahya Drive'));
     try {
       return await _probe(player, path, frameOut).timeout(_probeWait, onTimeout: () => nothing);
     } catch (e) {

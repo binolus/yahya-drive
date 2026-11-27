@@ -46,9 +46,9 @@ class WelcomeScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: Space.l),
                   Text(
-                    'Telegrive stores everything in a private channel on your '
+                    'Yahya Drive stores everything in a private channel on your '
                     'account and gives you a proper file manager and photo '
-                    'backup on top. There are no Telegrive servers, and files '
+                    'backup on top. There are no Yahya Drive servers, and files '
                     'bigger than Telegram\'s limit are split for you.',
                     style: context.text.bodyLarge?.copyWith(
                       color: colors.text2,

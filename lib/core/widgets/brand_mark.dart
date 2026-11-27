@@ -36,7 +36,7 @@ class BrandLockup extends StatelessWidget {
         BrandMark(size: markSize),
         SizedBox(width: markSize * 0.3),
         Text(
-          'Telegrive',
+          'Yahya Drive',
           style: context.text.titleLarge?.copyWith(fontSize: markSize * 0.5),
         ),
       ],

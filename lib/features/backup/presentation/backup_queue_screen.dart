@@ -114,7 +114,7 @@ class _BackupQueueScreenState extends ConsumerState<BackupQueueScreen> {
                                 padding: const EdgeInsets.fromLTRB(Space.gutter, Space.m, Space.gutter, 0),
                                 child: Text(
                                   '${Formatters.count(backedUp.length, 'item')} backed up since '
-                                  'Telegrive opened',
+                                  'Yahya Drive opened',
                                   style: context.text.bodySmall?.copyWith(fontFeatures: tabularFigures),
                                 ),
                               ),

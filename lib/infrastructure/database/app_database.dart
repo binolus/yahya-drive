@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../core/files/file_kind.dart';
+import '../../core/platform/portable_paths.dart';
 import 'tables.dart';
 
 export 'tables.dart';
@@ -134,6 +135,7 @@ class AppDatabase extends _$AppDatabase {
   /// Documents folder is shown in the Files app, as the place downloads to
   /// this phone go.
   static Future<Directory> _directory() async {
+    PortablePaths.install();
     final support = await getApplicationSupportDirectory();
     await support.create(recursive: true);
     return support;

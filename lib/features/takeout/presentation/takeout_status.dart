@@ -132,7 +132,7 @@ TakeoutStatus describeTakeout(TakeoutState state) {
     return TakeoutStatus(
       icon: Icons.error_outline_rounded,
       title: 'Waiting for parts',
-      detail: 'The ${_items(progress.left)} left are in parts Telegrive can\'t read.',
+      detail: 'The ${_items(progress.left)} left are in parts Yahya Drive can\'t read.',
       progress: fraction,
       tone: TakeoutTone.bad,
       waiting: true,

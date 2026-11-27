@@ -40,7 +40,7 @@ class _BackupPromptSheet extends ConsumerWidget {
             Text('Back up this phone\'s photos?', style: context.text.headlineSmall),
             const SizedBox(height: Space.m),
             Text(
-              'Telegrive copies your photos and videos to your drive in full '
+              'Yahya Drive copies your photos and videos to your drive in full '
               'quality, then keeps new ones backed up as you take them. It '
               'uses Wi-Fi only unless you allow mobile data.',
               style: context.text.bodyLarge?.copyWith(color: context.colors.text2),

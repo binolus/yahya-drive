@@ -80,7 +80,7 @@ abstract final class InstanceLock {
 class AlreadyOpen implements Exception {
   const AlreadyOpen();
 
-  String get message => 'Telegrive is already open on this computer. Close the other window first.';
+  String get message => 'Yahya Drive is already open on this computer. Close the other window first.';
 
   @override
   String toString() => 'AlreadyOpen';

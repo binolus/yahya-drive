@@ -98,7 +98,7 @@ abstract final class ManifestCodec {
   /// drive for Telegrive looking for it on a new phone.
   static EncodedText encodeDrive(DriveManifest manifest) {
     return CaptionLayout.build(
-      head: 'Telegrive drive',
+      head: 'Yahya Drive drive',
       notes: [_driveNote],
       details: _details(driveKind, manifest.toJson(), _driveFields),
     );
@@ -108,7 +108,7 @@ abstract final class ManifestCodec {
   /// open the drive from without reading every message first.
   static EncodedText encodeIndex(IndexRecord record) {
     return CaptionLayout.build(
-      head: 'Telegrive index',
+      head: 'Yahya Drive index',
       notes: [_indexNote],
       details: _details(indexKind, record.toJson(), _indexFields),
     );
@@ -119,7 +119,7 @@ abstract final class ManifestCodec {
       'reading every message first. Deleting it changes nothing in the drive.';
 
   static const String _driveNote =
-      'This channel is your Telegrive drive. Each file is a message here, so '
+      'This channel is your Yahya Drive drive. Each file is a message here, so '
       'deleting or editing these messages changes the drive. Tap a hashtag '
       'under a file to list everything that has it.';
 

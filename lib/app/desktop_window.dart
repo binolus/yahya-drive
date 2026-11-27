@@ -28,7 +28,7 @@ abstract final class DesktopWindow {
     await windowManager.ensureInitialized();
     final saved = readBounds(prefs.getString(_boundsKey));
     await windowManager.waitUntilReadyToShow(
-      const WindowOptions(title: 'Telegrive', minimumSize: minimumSize, size: firstSize, center: true),
+      const WindowOptions(title: 'Yahya Drive', minimumSize: minimumSize, size: firstSize, center: true),
       () async {
         try {
           if (saved != null && await _onAScreen(saved)) await windowManager.setBounds(saved);

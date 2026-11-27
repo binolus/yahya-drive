@@ -1,7 +1,9 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
+
+import 'portable_paths.dart';
 
 /// Starting Telegrive when the person logs in to the computer, its window
 /// hidden in the menu bar or tray: a LaunchAgent on a Mac, the Run key on
@@ -24,7 +26,7 @@ abstract final class OpenAtLogin {
     try {
       if (Platform.isMacOS) return await File(_agentPath).exists();
       if (Platform.isWindows) {
-        return (await Process.run('reg', ['query', _runKey, '/v', 'Telegrive'])).exitCode == 0;
+        return (await Process.run('reg', ['query', _runKey, '/v', 'Yahya Drive'])).exitCode == 0;
       }
       if (Platform.isLinux) return await File(_autostartPath).exists();
     } catch (e) {
@@ -35,7 +37,7 @@ abstract final class OpenAtLogin {
 
   /// Starts Telegrive at login, or stops doing so.
   static Future<void> set(bool on) async {
-    final app = Platform.resolvedExecutable;
+    final app = Platform.isWindows ? PortablePaths.executable : Platform.resolvedExecutable;
     if (Platform.isMacOS) {
       final agent = File(_agentPath);
       if (!on) return _delete(agent);
@@ -45,8 +47,8 @@ abstract final class OpenAtLogin {
       final result = await Process.run(
         'reg',
         on
-            ? ['add', _runKey, '/v', 'Telegrive', '/t', 'REG_SZ', '/d', '"$app" $hiddenArgument', '/f']
-            : ['delete', _runKey, '/v', 'Telegrive', '/f'],
+            ? ['add', _runKey, '/v', 'Yahya Drive', '/t', 'REG_SZ', '/d', '"$app" $hiddenArgument', '/f']
+            : ['delete', _runKey, '/v', 'Yahya Drive', '/f'],
       );
       if (on && result.exitCode != 0) throw ProcessException('reg', const [], '${result.stderr}', result.exitCode);
     } else if (Platform.isLinux) {
@@ -120,8 +122,8 @@ abstract final class OpenAtLogin {
     return '''
 [Desktop Entry]
 Type=Application
-Name=Telegrive
-Comment=Your files, kept in your own Telegram
+Name=Yahya Drive
+Comment=Your Telegram account as an unlimited drive
 Exec="$quoted" $hiddenArgument
 Terminal=false
 X-GNOME-Autostart-enabled=true

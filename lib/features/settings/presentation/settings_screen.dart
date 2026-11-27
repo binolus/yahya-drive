@@ -357,7 +357,7 @@ class SettingsScreen extends ConsumerWidget {
               if (AppPlatform.canLock) ...[
                 SwitchListTile(
                   title: const Text('App lock'),
-                  subtitle: Text('Ask for ${AppPlatform.unlockMethods} to open Telegrive'),
+                  subtitle: Text('Ask for ${AppPlatform.unlockMethods} to open Yahya Drive'),
                   value: lock.enabled,
                   onChanged: (on) async {
                     final done = await ref.read(appLockProvider.notifier).setEnabled(on);
@@ -458,7 +458,7 @@ class SettingsScreen extends ConsumerWidget {
                     prefs.keepRunning
                         ? 'In the ${AppPlatform.tray}, syncing folders and finishing transfers, '
                               'until you quit it there.'
-                        : 'Closing the window quits Telegrive.',
+                        : 'Closing the window quits Yahya Drive.',
                   ),
                   value: prefs.keepRunning,
                   onChanged: (on) async {
@@ -481,7 +481,7 @@ class SettingsScreen extends ConsumerWidget {
                     } catch (e) {
                       debugPrint('[Login] $e');
                       if (context.mounted) {
-                        showSnack(context, on ? 'Couldn\'t open Telegrive at login.' : 'Couldn\'t stop opening Telegrive at login.');
+                        showSnack(context, on ? 'Couldn\'t open Yahya Drive at login.' : 'Couldn\'t stop opening Yahya Drive at login.');
                       }
                     }
                     ref.invalidate(_openAtLoginProvider);
@@ -507,7 +507,7 @@ class SettingsScreen extends ConsumerWidget {
                     lock.enabled
                         ? 'Off while app lock is on.'
                         : picker
-                        ? 'Files on this phone open at once. Others download while Telegrive is open.'
+                        ? 'Files on this phone open at once. Others download while Yahya Drive is open.'
                         : 'Attach drive files in other apps, from Android\'s file picker.',
                   ),
                   // Off while app lock keeps the drive out of the picker, which
@@ -540,7 +540,7 @@ class SettingsScreen extends ConsumerWidget {
                 title: Text('Space on ${AppPlatform.thisDevice}'),
                 subtitle: Text(switch (cache) {
                   AsyncData(:final value) =>
-                    '${Formatters.bytes(value)} · What Telegrive keeps on ${AppPlatform.thisDevice}',
+                    '${Formatters.bytes(value)} · What Yahya Drive keeps on ${AppPlatform.thisDevice}',
                   _ => 'Measuring',
                 }),
                 trailing: Icon(Icons.chevron_right_rounded, color: colors.text3),
@@ -552,16 +552,14 @@ class SettingsScreen extends ConsumerWidget {
           const SectionHeader('About'),
           ListGroup(
             children: [
-              ListTile(
-                title: const Text('How Telegrive works'),
-                trailing: Icon(Icons.chevron_right_rounded, color: colors.text3),
-                onTap: () => _showHowItWorks(context),
+              const ListTile(
+                title: Text('Yahya Drive'),
+                subtitle: Text('Fork of Telegrive by Binolus'),
               ),
               ListTile(
-                title: const Text('Support Telegrive'),
-                subtitle: const Text('Send a tip in birr, on Jami'),
-                trailing: Icon(Icons.open_in_new_rounded, size: 20, color: colors.text3),
-                onTap: () => launchUrl(AppConfig.support, mode: LaunchMode.externalApplication),
+                title: const Text('How Yahya Drive works'),
+                trailing: Icon(Icons.chevron_right_rounded, color: colors.text3),
+                onTap: () => _showHowItWorks(context),
               ),
               ListTile(
                 title: const Text('Version'),
@@ -570,7 +568,7 @@ class SettingsScreen extends ConsumerWidget {
               ),
               ListTile(
                 title: const Text('Open-source licenses'),
-                subtitle: const Text('What Telegrive is built with'),
+                subtitle: const Text('What Yahya Drive is built with'),
                 trailing: Icon(Icons.chevron_right_rounded, color: colors.text3),
                 onTap: () => showLicensePage(
                   context: context,
@@ -586,7 +584,7 @@ class SettingsScreen extends ConsumerWidget {
               ),
               ListTile(
                 title: const Text('Source code'),
-                subtitle: const Text('On GitHub'),
+                subtitle: const Text('Upstream Telegrive on GitHub'),
                 trailing: Icon(Icons.open_in_new_rounded, size: 20, color: colors.text3),
                 onTap: () => launchUrl(AppConfig.sourceCode, mode: LaunchMode.externalApplication),
               ),
@@ -680,7 +678,7 @@ class SettingsScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('How Telegrive works', style: context.text.titleMedium),
+                Text('How Yahya Drive works', style: context.text.titleMedium),
                 const SizedBox(height: Space.l),
                 point(
                   'Your drive is a private channel',

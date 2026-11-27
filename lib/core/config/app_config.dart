@@ -5,7 +5,7 @@ import 'telegram_api.dart';
 
 /// App-wide constants.
 abstract final class AppConfig {
-  static const String appName = 'Telegrive';
+  static const String appName = 'Yahya Drive';
 
   /// The app's Telegram API credentials, built in so people only ever sign
   /// in with their phone. A build given TELEGRAM_API_ID and
@@ -25,7 +25,8 @@ abstract final class AppConfig {
   /// copyright, that there is no warranty, and the license, which the
   /// licenses page lists under Telegrive.
   static const String legalNotice =
-      '© 2026 Dawit Beyene. Telegrive is free software under the GNU General '
+      'Yahya Drive is a fork of Telegrive by Binolus.\n'
+      '© 2026 Dawit Beyene. Free software under the GNU General '
       'Public License, version 3, and comes with no warranty.';
 
   /// The app's site, with the install guides and help.
@@ -33,10 +34,6 @@ abstract final class AppConfig {
 
   /// Where the source code is.
   static final Uri sourceCode = Uri.parse('https://github.com/daveragos/telegrive');
-
-  /// Dawit's tip page on Jami, where people can send a tip in birr. The
-  /// payment happens there, never in the app.
-  static final Uri support = Uri.parse('https://jami.bio/daveragoose');
 
   /// A new issue on GitHub from .github/ISSUE_TEMPLATE/bug_report.yml, with
   /// this build's [version] filled in.

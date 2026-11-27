@@ -59,7 +59,7 @@ fi
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get install -y -qq --no-install-recommends \
-  ca-certificates curl git unzip xz-utils zip file rsync \
+  build-essential ca-certificates curl git unzip xz-utils zip file rsync \
   clang cmake ninja-build pkg-config libstdc++-12-dev \
   libgtk-3-dev liblzma-dev libsecret-1-dev libayatana-appindicator3-dev \
   libmpv-dev libepoxy-dev > /dev/null
@@ -82,27 +82,27 @@ bundle="build/linux/$arch/release/bundle"
 
 mkdir -p "/src/$out"
 
-# The folder, as telegrive/ in the archive.
+# The folder, as yahyadrive/ in the archive.
 stage="$(mktemp -d)"
-cp -a "$bundle" "$stage/telegrive"
-tar -C "$stage" -czf "/src/$out/telegrive-$version-linux-$arch.tar.gz" telegrive
+cp -a "$bundle" "$stage/yahyadrive"
+tar -C "$stage" -czf "/src/$out/yahyadrive-$version-linux-$arch.tar.gz" yahyadrive
 
 # The AppImage: the folder under usr/bin, with what it links to gathered
 # into usr/lib by linuxdeploy, and a desktop entry and icon for menus.
-appdir="$stage/Telegrive.AppDir"
+appdir="$stage/YahyaDrive.AppDir"
 mkdir -p "$appdir/usr/bin" "$appdir/usr/share/applications" "$appdir/usr/share/icons/hicolor/512x512/apps"
 cp -a "$bundle/." "$appdir/usr/bin/"
-cat > "$appdir/usr/share/applications/dev.ragoose.telegrive.desktop" <<'DESKTOP'
+cat > "$appdir/usr/share/applications/com.yahyadrive.app.desktop" <<'DESKTOP'
 [Desktop Entry]
 Type=Application
-Name=Telegrive
-Comment=Your files, kept in your own Telegram
-Exec=telegrive
-Icon=dev.ragoose.telegrive
+Name=Yahya Drive
+Comment=Your Telegram account as an unlimited drive
+Exec=yahyadrive
+Icon=com.yahyadrive.app
 Categories=Utility;FileTools;
 Terminal=false
 DESKTOP
-cp assets/brand/mark.png "$appdir/usr/share/icons/hicolor/512x512/apps/dev.ragoose.telegrive.png"
+cp assets/brand/mark.png "$appdir/usr/share/icons/hicolor/512x512/apps/com.yahyadrive.app.png"
 
 tools="$(mktemp -d)"
 curl -fsSL -o "$tools/linuxdeploy" "$LINUXDEPLOY/linuxdeploy-$machine.AppImage"
@@ -111,11 +111,11 @@ chmod +x "$tools/linuxdeploy" "$tools/appimagetool"
 # Docker has no FUSE, so both run unpacked.
 export APPIMAGE_EXTRACT_AND_RUN=1
 "$tools/linuxdeploy" --appdir "$appdir" \
-  --executable "$appdir/usr/bin/telegrive" \
+  --executable "$appdir/usr/bin/yahyadrive" \
   --library "$appdir/usr/bin/lib/libtdjson.so" \
-  --desktop-file "$appdir/usr/share/applications/dev.ragoose.telegrive.desktop" \
-  --icon-file "$appdir/usr/share/icons/hicolor/512x512/apps/dev.ragoose.telegrive.png"
-ARCH="$machine" "$tools/appimagetool" "$appdir" "/src/$out/Telegrive-$version-$arch.AppImage"
+  --desktop-file "$appdir/usr/share/applications/com.yahyadrive.app.desktop" \
+  --icon-file "$appdir/usr/share/icons/hicolor/512x512/apps/com.yahyadrive.app.png"
+ARCH="$machine" "$tools/appimagetool" "$appdir" "/src/$out/YahyaDrive-$version-$arch.AppImage"
 
 cd "/src/$out"
 sha256sum -- *"$version"*"$arch"* > "SHA256SUMS-linux-$arch.txt"

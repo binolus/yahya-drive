@@ -37,7 +37,7 @@ class ZipFileSource implements ZipSource {
   @override
   Future<void> extract(ZipEntry entry, int dataOffset, String path) async {
     if (!entry.readable) {
-      throw ZipFormatException(ZipProblem.unsupported, '${entry.path} is packed in a way Telegrive can\'t read');
+      throw ZipFormatException(ZipProblem.unsupported, '${entry.path} is packed in a way Yahya Drive can\'t read');
     }
     final partial = File('$path.part');
     final out = partial.openWrite();

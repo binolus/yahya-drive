@@ -243,7 +243,7 @@ class BackupScreen extends ConsumerWidget {
                     'Nothing is deleted from your phone.',
                 if (folders)
                   'Files from other folders go to Files › ${WatchedFoldersController.rootFolder} '
-                      'unless you pick a drive folder. Telegrive checks them when it opens '
+                      'unless you pick a drive folder. Yahya Drive checks them when it opens '
                       'and while it runs. This list stays on this phone.',
               ].join(' '),
               style: context.text.bodySmall,
@@ -331,7 +331,7 @@ class _WhileClosed extends ConsumerWidget {
                 StatusLine(
                   icon: Icons.battery_alert_outlined,
                   text: 'Battery saver may stop backup',
-                  detail: 'Set Telegrive to Unrestricted in battery settings.',
+                  detail: 'Set Yahya Drive to Unrestricted in battery settings.',
                   trailing: TextButton(
                     onPressed: () async {
                       await BatterySettings.open();
@@ -574,7 +574,7 @@ class _FolderSync extends ConsumerWidget {
             child: Text(
               'New files in these folders go up a minute after they land, to Files › '
               '${WatchedFoldersController.rootFolder} unless you pick a drive folder, '
-              'with their subfolders as they are, while Telegrive runs. A file that '
+              'with their subfolders as they are, while Yahya Drive runs. A file that '
               'changes goes up again in place of its '
               'copy, which goes to Trash. Deleting a file from this computer never '
               'deletes it from your drive. This list stays on this computer.',
@@ -646,7 +646,7 @@ class _WatchedFolderRow extends ConsumerWidget {
           icon: Icons.error_outline_rounded,
           color: colors.danger,
           text: view.row.label,
-          detail: 'Telegrive can\'t read this folder any more.',
+          detail: 'Yahya Drive can\'t read this folder any more.',
           trailing: TextButton(
             onPressed: () => chooseWatchedFolderAgain(context, ref, view),
             child: const Text('Choose again'),

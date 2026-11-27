@@ -55,7 +55,7 @@ class DesktopTray with TrayListener, WindowListener {
     trayManager.addListener(this);
     try {
       await trayManager.setIcon(_icon, isTemplate: Platform.isMacOS);
-      if (!Platform.isLinux) await trayManager.setToolTip('Telegrive');
+      if (!Platform.isLinux) await trayManager.setToolTip('Yahya Drive');
       _iconUp = true;
       await _setMenu();
     } catch (e) {
@@ -80,11 +80,11 @@ class DesktopTray with TrayListener, WindowListener {
     await trayManager.setContextMenu(
       Menu(
         items: [
-          MenuItem(key: 'open', label: 'Open Telegrive'),
+          MenuItem(key: 'open', label: 'Open Yahya Drive'),
           MenuItem.separator(),
           MenuItem(key: 'pause', label: paused ? 'Resume folder sync' : 'Pause folder sync'),
           MenuItem.separator(),
-          MenuItem(key: 'quit', label: 'Quit Telegrive'),
+          MenuItem(key: 'quit', label: 'Quit Yahya Drive'),
         ],
       ),
     );
@@ -136,9 +136,9 @@ class DesktopTray with TrayListener, WindowListener {
     return showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Keep Telegrive running?'),
+        title: const Text('Keep Yahya Drive running?'),
         content: Text(
-          'Telegrive can stay in the ${AppPlatform.tray} with its window closed, syncing your '
+          'Yahya Drive can stay in the ${AppPlatform.tray} with its window closed, syncing your '
           'folders and finishing transfers. You can change this in Settings.',
         ),
         actions: [

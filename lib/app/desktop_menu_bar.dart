@@ -209,7 +209,7 @@ class DesktopMenuBar extends ConsumerWidget {
           menus: [
             PlatformMenuItemGroup(
               members: [
-                item('Telegrive Help', () => unawaited(launchUrl(AppConfig.website))),
+                item('Yahya Drive Help', () => unawaited(launchUrl(AppConfig.website))),
                 item('Report a Problem…', () => unawaited(launchUrl(AppConfig.problemReport(version)))),
               ],
             ),

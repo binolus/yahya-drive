@@ -62,8 +62,8 @@ class DriveMountSection extends ConsumerWidget {
               title: Text('Show the drive in $where'),
               subtitle: Text(switch (mount) {
                 MountState(busy: true) => 'One moment…',
-                MountState(:final place?) => '${_describe(place)}, while Telegrive runs.',
-                _ => 'As a disk to open, save into and drag files to, while Telegrive runs.',
+                MountState(:final place?) => '${_describe(place)}, while Yahya Drive runs.',
+                _ => 'As a disk to open, save into and drag files to, while Yahya Drive runs.',
               }),
               value: mount.mounted,
               onChanged: mount.busy ? null : toggle,
@@ -75,7 +75,7 @@ class DriveMountSection extends ConsumerWidget {
                 onTap: () => FileManager.open(Platform.isWindows ? '$place\\' : place),
               ),
             SwitchListTile(
-              title: const Text('Show it whenever Telegrive starts'),
+              title: const Text('Show it whenever Yahya Drive starts'),
               value: prefs.mountAtStart,
               onChanged: (on) async {
                 await prefs.setMountAtStart(on);
@@ -114,7 +114,7 @@ class DriveMountSection extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, 0),
           child: Text(
             '$where downloads a file before opening it, so a big video plays sooner in '
-            'Telegrive, or from the address in VLC. What you save or drop in uploads like '
+            'Yahya Drive, or from the address in VLC. What you save or drop in uploads like '
             'any other file, and what you delete goes to Trash.',
             style: context.text.bodySmall,
           ),

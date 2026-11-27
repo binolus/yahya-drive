@@ -66,11 +66,11 @@ class SetupState {
 /// phone has opened before, the drive opener runs it behind Home instead,
 /// once Telegram has started, and Home says how it is going.
 class DriveSetup extends Notifier<SetupState> {
-  static const String channelTitle = 'Telegrive';
+  static const String channelTitle = 'Yahya Drive';
 
   /// The description a new drive channel gets. It is for people only.
   static const String _channelDescription =
-      'Storage for the Telegrive app. Every file here is part of your drive, '
+      'Storage for the Yahya Drive app. Every file here is part of your drive, '
       'so deleting or editing these messages changes it.';
 
   Future<void>? _running;

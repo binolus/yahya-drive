@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 import 'dart:ui' show DartPluginRegistrant;
 
 import 'package:flutter/foundation.dart';
@@ -61,11 +61,11 @@ abstract final class AppNotifications {
           android: AndroidInitializationSettings(icon),
           iOS: _darwin,
           macOS: _darwin,
-          linux: LinuxInitializationSettings(defaultActionName: 'Open Telegrive'),
+          linux: LinuxInitializationSettings(defaultActionName: 'Open Yahya Drive'),
           windows: WindowsInitializationSettings(
-            appName: 'Telegrive',
-            appUserModelId: 'Dawit.Telegrive',
-            guid: 'b3c1f0a4-6a8e-4f2e-9d3b-7e5a2c41d9f6',
+            appName: 'Yahya Drive',
+            appUserModelId: 'Yahya.YahyaDrive',
+            guid: 'a341b9d8-6a0b-4078-b43a-b5411536e117',
           ),
         ),
         onDidReceiveNotificationResponse: onResponse,

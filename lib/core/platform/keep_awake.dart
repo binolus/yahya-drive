@@ -27,7 +27,7 @@ abstract final class KeepAwake {
       } else if (Platform.isLinux) {
         _holder = await Process.start('systemd-inhibit', [
           '--what=sleep:idle',
-          '--who=Telegrive',
+          '--who=Yahya Drive',
           '--why=Transferring files',
           '--mode=block',
           'tail',

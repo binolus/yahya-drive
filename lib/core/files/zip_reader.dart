@@ -193,7 +193,7 @@ abstract final class ZipReader {
   static Future<List<Uint8List>> contents(ZipSource source, List<ZipEntry> entries) async {
     for (final entry in entries) {
       if (!entry.readable) {
-        throw ZipFormatException(ZipProblem.unsupported, '${entry.path} is packed in a way Telegrive can\'t read');
+        throw ZipFormatException(ZipProblem.unsupported, '${entry.path} is packed in a way Yahya Drive can\'t read');
       }
     }
     final offsets = await dataOffsets(source, entries);
@@ -230,7 +230,7 @@ abstract final class ZipReader {
       data = switch (entry.method) {
         ZipEntry.stored => raw,
         ZipEntry.deflated => Uint8List.fromList(ZLibDecoder(raw: true).convert(raw)),
-        _ => throw ZipFormatException(ZipProblem.unsupported, '${entry.path} is packed in a way Telegrive can\'t read'),
+        _ => throw ZipFormatException(ZipProblem.unsupported, '${entry.path} is packed in a way Yahya Drive can\'t read'),
       };
     } on FormatException {
       throw ZipFormatException(ZipProblem.damaged, '${entry.path} is damaged');

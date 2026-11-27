@@ -60,7 +60,7 @@ class TakeoutScreen extends ConsumerWidget {
       context,
       title: 'Start over?',
       message:
-          'Telegrive forgets the parts and what it imported from them, and stops '
+          'Yahya Drive forgets the parts and what it imported from them, and stops '
           'the uploads under way. Everything already in your drive stays, and the '
           'parts stay on this phone.',
       confirmLabel: 'Start over',
@@ -107,7 +107,7 @@ class _Steps extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, 0),
           child: Text(
             'Bring your Google Photos library into your drive. Google lets you download it as zip '
-            'files with Google Takeout. Telegrive reads them on this phone and sends each photo up '
+            'files with Google Takeout. Yahya Drive reads them on this phone and sends each photo up '
             'once, with its date, albums and favorites.',
             style: context.text.bodyMedium,
           ),
@@ -413,7 +413,7 @@ class _Import extends ConsumerWidget {
       if (!await controller.deletePart(part.id)) kept++;
     }
     if (kept > 0 && context.mounted) {
-      showSnack(context, 'Telegrive couldn\'t delete ${kept == 1 ? 'a part' : '$kept parts'}. Delete them in your files app.');
+      showSnack(context, 'Yahya Drive couldn\'t delete ${kept == 1 ? 'a part' : '$kept parts'}. Delete them in your files app.');
     }
   }
 }
@@ -657,7 +657,7 @@ class _PartRow extends ConsumerWidget {
       TakeoutPartProblem.incomplete => 'Didn\'t finish downloading. Download it again and add it.',
       TakeoutPartProblem.notZip => 'Not a zip file.',
       TakeoutPartProblem.damaged => 'Damaged. Download it again and add it.',
-      TakeoutPartProblem.noAccess => 'Telegrive can\'t read it any more.',
+      TakeoutPartProblem.noAccess => 'Yahya Drive can\'t read it any more.',
       null when part.deletedAt != null => 'Done. Deleted from this phone.',
       null when reading => 'Reading',
       null when part.readAt == null => 'Waiting to be read',
@@ -726,7 +726,7 @@ class _PartRow extends ConsumerWidget {
               );
               if (!confirmed) return;
               if (!await controller.deletePart(part.id) && context.mounted) {
-                showSnack(context, 'Telegrive couldn\'t delete it. Delete it in your files app.');
+                showSnack(context, 'Yahya Drive couldn\'t delete it. Delete it in your files app.');
               }
             case 'remove':
               await controller.removePart(part.id);

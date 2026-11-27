@@ -90,7 +90,7 @@ class AppLock extends Notifier<AppLockState> with WidgetsBindingObserver {
   /// Shows the system prompt; unlocks when it passes.
   Future<bool> unlock() async {
     if (!state.locked) return true;
-    final passed = await _authenticate('Unlock Telegrive');
+    final passed = await _authenticate('Unlock Yahya Drive');
     if (passed) state = state.copyWith(locked: false);
     return passed;
   }
