@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -59,7 +59,7 @@
   <script src="site.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="nav" data-nav>
     <div class="container nav-inner">
@@ -68,18 +68,22 @@
         <span>Yahya Drive</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#windows">Windows Features</a>
-        <a href="#install">Quick Start</a>
-        <a href="#security">Security</a>
-        <a href="#faq">FAQ</a>
-        <a href="privacy.html">Privacy</a>
+        <a href="#windows" data-i18n="nav.windows">Windows Features</a>
+        <a href="#install" data-i18n="nav.install">Quick Start</a>
+        <a href="#security" data-i18n="nav.security">Security</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
       </nav>
       <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="id" aria-pressed="false">ID</button>
+        </div>
         <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
           <svg class="i t-light" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg>
           <svg class="i t-dark" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>
         </button>
-        <a class="btn btn-primary btn-sm" data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.0.0/YahyaDrive.exe">Download</a>
+        <a class="btn btn-primary btn-sm" data-dl="exe" data-i18n="nav.download" href="https://github.com/binolus/yahya-drive/releases/download/v1.0.0/YahyaDrive.exe">Download</a>
       </div>
     </div>
   </header>
@@ -88,23 +92,23 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow">Portable Windows x64 · Fork of Telegrive</div>
-          <h1>Your Telegram account, mounted as a portable Windows drive.</h1>
-          <p class="lead">One standalone <code>YahyaDrive.exe</code> with no installer and no <code>%APPDATA%</code> clutter. Store files of any size in your own private Telegram channel, mount them in File Explorer via WebDAV, and stay 100% compatible with Telegrive on phone and Mac.</p>
+          <div class="eyebrow" data-i18n="hero.eyebrow">Portable Windows x64 · Fork of Telegrive</div>
+          <h1 data-i18n="hero.title">Your Telegram account, mounted as a portable Windows drive.</h1>
+          <p class="lead" data-i18n-html="hero.lead">One standalone <code>YahyaDrive.exe</code> with no installer and no <code>%APPDATA%</code> clutter. Store files of any size in your own private Telegram channel, mount them in File Explorer via WebDAV, and stay 100% compatible with Telegrive on phone and Mac.</p>
           <div class="cta-row">
             <a class="btn btn-primary btn-lg" data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.0.0/YahyaDrive.exe">
               <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg>
-              <span>Download YahyaDrive.exe</span>
+              <span data-i18n="hero.cta.download">Download YahyaDrive.exe</span>
             </a>
             <a class="btn btn-ghost btn-lg" href="https://github.com/binolus/yahya-drive">
               <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-github"/></svg>
-              <span>View on GitHub</span>
+              <span data-i18n="hero.cta.github">View on GitHub</span>
             </a>
           </div>
           <p class="cta-meta">
             Windows 10 &amp; 11 (x64) · <span data-size="exe">50.3&nbsp;MB</span> · GPL-3.0 ·
-            <a data-release-link href="https://github.com/binolus/yahya-drive/releases/tag/v1.0.0">Version <span data-version>1.0.0</span></a>
-            · <a href="https://github.com/binolus/yahya-drive/blob/main/CHANGELOG.md">Changelog</a>
+            <a data-release-link href="https://github.com/binolus/yahya-drive/releases/tag/v1.0.0"><span data-i18n="hero.version">Version</span> <span data-version>1.0.0</span></a>
+            · <a href="https://github.com/binolus/yahya-drive/blob/main/CHANGELOG.md" data-i18n="hero.changelog">Changelog</a>
           </p>
         </div>
 
@@ -124,14 +128,14 @@
                 <div class="win-nav-item"><svg class="i"><use href="assets/icons.svg#i-photos"/></svg>Photos</div>
                 <div class="win-nav-item"><svg class="i"><use href="assets/icons.svg#i-upload"/></svg>Transfers</div>
                 <div class="win-drive-pill">
-                  <b>WebDAV Ready</b>
-                  <span>Mounted in Explorer</span>
+                  <b data-i18n="preview.webdav.title">WebDAV Ready</b>
+                  <span data-i18n="preview.webdav.sub">Mounted in Explorer</span>
                 </div>
               </aside>
               <div class="win-content">
                 <div class="win-toolbar">
                   <span class="win-breadcrumb">My Drive</span>
-                  <span class="win-pill-tag">Synced</span>
+                  <span class="win-pill-tag" data-i18n="preview.synced">Synced</span>
                 </div>
                 <ul class="win-list">
                   <li class="win-row">
@@ -161,8 +165,8 @@
                   </li>
                 </ul>
                 <div class="win-status">
-                  <span>Private channel · tgdrive2</span>
-                  <span>Portable mode</span>
+                  <span data-i18n="preview.status.left">Private channel · tgdrive2</span>
+                  <span data-i18n="preview.status.right">Portable mode</span>
                 </div>
               </div>
             </div>
@@ -184,18 +188,18 @@
 
     <div class="trust">
       <ul class="container">
-        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-laptop"/></svg><span><strong>Single portable .exe</strong> — no installer</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-cloud-off"/></svg><span><strong>No third-party servers</strong> — direct TDLib</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-split"/></svg><span><strong>No 2 GB limit</strong> — auto-split chunks</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-code"/></svg><span><strong>Open source</strong> — GNU GPL v3</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-laptop"/></svg><span data-i18n-html="trust.1"><strong>Single portable .exe</strong> — no installer</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-cloud-off"/></svg><span data-i18n-html="trust.2"><strong>No third-party servers</strong> — direct TDLib</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-split"/></svg><span data-i18n-html="trust.3"><strong>No 2 GB limit</strong> — auto-split chunks</span></li>
+        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-code"/></svg><span data-i18n-html="trust.4"><strong>Open source</strong> — GNU GPL v3</span></li>
       </ul>
     </div>
 
     <section class="section" id="windows">
       <div class="container">
         <div class="section-head">
-          <h2>Built specifically for Windows desktop workflows</h2>
-          <p>Upstream <a href="https://github.com/daveragos/telegrive">Telegrive</a> focuses on Android, iOS, and macOS. Yahya Drive adapts the codebase for daily use on Windows without breaking cross-device compatibility.</p>
+          <h2 data-i18n="win.title">Built specifically for Windows desktop workflows</h2>
+          <p data-i18n-html="win.sub">Upstream <a href="https://github.com/daveragos/telegrive">Telegrive</a> focuses on Android, iOS, and macOS. Yahya Drive adapts the codebase for daily use on Windows without breaking cross-device compatibility.</p>
         </div>
 
         <div class="feature-grid">
@@ -203,55 +207,55 @@
             <div class="feature-card">
               <span class="feature-kicker">
                 <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-folder"/></svg>
-                Self-extracting C++ launcher
+                <span data-i18n="win.f1.kicker">Self-extracting C++ launcher</span>
               </span>
-              <h3>One file to drop anywhere</h3>
-              <p>Place <code>YahyaDrive.exe</code> in any folder on your PC or portable SSD. On first launch per version, the lightweight Win32 launcher unpacks its runtime beside the executable and keeps <code>data\</code>, <code>cache\</code>, and <code>downloads\</code> right next to it — never scattering files across <code>%APPDATA%</code>.</p>
+              <h3 data-i18n="win.f1.title">One file to drop anywhere</h3>
+              <p data-i18n-html="win.f1.body">Place <code>YahyaDrive.exe</code> in any folder on your PC or portable SSD. On first launch per version, the lightweight Win32 launcher unpacks its runtime beside the executable and keeps <code>data\</code>, <code>cache\</code>, and <code>downloads\</code> right next to it — never scattering files across <code>%APPDATA%</code>.</p>
             </div>
             <div class="code-panel" aria-label="Portable folder contents">
               <div class="hl">D:\Apps\Yahya Drive\</div>
-              <div>├── <span class="hl">YahyaDrive.exe</span>   (launcher + payload)</div>
-              <div>├── data\            (TDLib DB, index, prefs)</div>
-              <div>├── cache\           (thumbnails &amp; temp cache)</div>
-              <div>├── downloads\       (saved local files)</div>
-              <div>└── runtime\         <span class="ok">(auto-unpacked once)</span></div>
+              <div data-i18n-html="tree.exe">├── <span class="hl">YahyaDrive.exe</span>   (launcher + payload)</div>
+              <div data-i18n-html="tree.data">├── data\            (TDLib DB, index, prefs)</div>
+              <div data-i18n-html="tree.cache">├── cache\           (thumbnails &amp; temp cache)</div>
+              <div data-i18n-html="tree.dl">├── downloads\       (saved local files)</div>
+              <div data-i18n-html="tree.rt">└── runtime\         <span class="ok">(auto-unpacked once)</span></div>
             </div>
           </article>
 
           <article class="card feature-card">
             <span class="feature-kicker">
               <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-laptop"/></svg>
-              Windows WebDAV fix
+              <span data-i18n="win.f2.kicker">Windows WebDAV fix</span>
             </span>
-            <h3>Mounts cleanly in File Explorer</h3>
-            <p>Formats WebDAV <code>D:creationdate</code> timestamps in strict ISO-8601 UTC without fractional seconds so Windows <code>Microsoft-WebDAV-MiniRedir</code> (<code>net use</code>) connects reliably without triggering <code>System error 67</code>.</p>
+            <h3 data-i18n="win.f2.title">Mounts cleanly in File Explorer</h3>
+            <p data-i18n-html="win.f2.body">Formats WebDAV <code>D:creationdate</code> timestamps in strict ISO-8601 UTC without fractional seconds so Windows <code>Microsoft-WebDAV-MiniRedir</code> (<code>net use</code>) connects reliably without triggering <code>System error 67</code>.</p>
           </article>
 
           <article class="card feature-card">
             <span class="feature-kicker">
               <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>
-              Silent login startup
+              <span data-i18n="win.f3.kicker">Silent login startup</span>
             </span>
-            <h3>True start-to-system-tray</h3>
-            <p>Enables <code>Open at login</code> with <code>--hidden</code> so Yahya Drive starts silently in the notification area with zero window flash. Launching <code>YahyaDrive.exe</code> a second time wakes the running window immediately.</p>
+            <h3 data-i18n="win.f3.title">True start-to-system-tray</h3>
+            <p data-i18n-html="win.f3.body">Enables <code>Open at login</code> with <code>--hidden</code> so Yahya Drive starts silently in the notification area with zero window flash. Launching <code>YahyaDrive.exe</code> a second time wakes the running window immediately.</p>
           </article>
 
           <article class="card feature-card">
             <span class="feature-kicker">
               <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-folder-move"/></svg>
-              Native Win32 Shell FFI
+              <span data-i18n="win.f4.kicker">Native Win32 Shell FFI</span>
             </span>
-            <h3>Smooth File Explorer actions</h3>
-            <p>Uses Win32 <code>ShellExecuteW</code> and <code>SHOpenFolderAndSelectItems</code> directly via FFI to open downloaded files and highlight them in File Explorer without flashing console windows or mishandling spaces in filenames.</p>
+            <h3 data-i18n="win.f4.title">Smooth File Explorer actions</h3>
+            <p data-i18n-html="win.f4.body">Uses Win32 <code>ShellExecuteW</code> and <code>SHOpenFolderAndSelectItems</code> directly via FFI to open downloaded files and highlight them in File Explorer without flashing console windows or mishandling spaces in filenames.</p>
           </article>
 
           <article class="card feature-card">
             <span class="feature-kicker">
               <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-sync"/></svg>
-              Cross-device format
+              <span data-i18n="win.f5.kicker">Cross-device format</span>
             </span>
-            <h3>100% compatible with Telegrive</h3>
-            <p>Preserves the exact Telegram manifest schema (<code>tgdrive2</code>, <code>tgfile2</code>, split chunks, and folders). Upload on Windows with Yahya Drive and open the same files immediately in official Telegrive on Android, iOS, or macOS.</p>
+            <h3 data-i18n="win.f5.title">100% compatible with Telegrive</h3>
+            <p data-i18n-html="win.f5.body">Preserves the exact Telegram manifest schema (<code>tgdrive2</code>, <code>tgfile2</code>, split chunks, and folders). Upload on Windows with Yahya Drive and open the same files immediately in official Telegrive on Android, iOS, or macOS.</p>
           </article>
         </div>
       </div>
@@ -260,31 +264,31 @@
     <section class="section" id="install">
       <div class="container">
         <div class="section-head">
-          <h2>Up and running in three steps</h2>
-          <p>No admin privileges, no registry installers, and no external server setup required.</p>
+          <h2 data-i18n="install.title">Up and running in three steps</h2>
+          <p data-i18n="install.sub">No admin privileges, no registry installers, and no external server setup required.</p>
         </div>
 
         <ol class="steps">
           <li class="card step">
             <span class="step-num">1</span>
-            <h3>Put the .exe in its own folder</h3>
-            <p>Download <a data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.0.0/YahyaDrive.exe">YahyaDrive.exe</a> and move it into a dedicated folder (for example <code>D:\Apps\Yahya Drive\</code>) so its portable folders stay tidy.</p>
+            <h3 data-i18n="install.s1.title">Put the .exe in its own folder</h3>
+            <p data-i18n-html="install.s1.body">Download <a data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.0.0/YahyaDrive.exe">YahyaDrive.exe</a> and move it into a dedicated folder (for example <code>D:\Apps\Yahya Drive\</code>) so its portable folders stay tidy.</p>
           </li>
           <li class="card step">
             <span class="step-num">2</span>
-            <h3>Sign in with Telegram</h3>
-            <p>Run <code>YahyaDrive.exe</code> and sign in using your phone number or QR code. Yahya Drive connects directly to Telegram via TDLib and creates a private channel visible only to you.</p>
+            <h3 data-i18n="install.s2.title">Sign in with Telegram</h3>
+            <p data-i18n-html="install.s2.body">Run <code>YahyaDrive.exe</code> and sign in using your phone number or QR code. Yahya Drive connects directly to Telegram via TDLib and creates a private channel visible only to you.</p>
           </li>
           <li class="card step">
             <span class="step-num">3</span>
-            <h3>Upload or mount as a drive</h3>
-            <p>Drag and drop files directly into the window, or enable <strong>Settings › Mount drive</strong> to browse and copy files from Windows File Explorer.</p>
+            <h3 data-i18n="install.s3.title">Upload or mount as a drive</h3>
+            <p data-i18n-html="install.s3.body">Drag and drop files directly into the window, or enable <strong>Settings › Mount drive</strong> to browse and copy files from Windows File Explorer.</p>
           </li>
         </ol>
 
         <details class="note-box">
-          <summary>Windows SmartScreen says "Windows protected your PC" — why?</summary>
-          <p>Because Yahya Drive is a free, independent open-source build without a paid EV code-signing certificate, Microsoft Defender SmartScreen may show a warning on newly released versions. Click <strong>More info</strong> → <strong>Run anyway</strong>, or verify and compile the entire project yourself from the <a href="https://github.com/binolus/yahya-drive">public source code on GitHub</a>.</p>
+          <summary data-i18n="install.smartscreen.q">Windows SmartScreen says "Windows protected your PC" — why?</summary>
+          <p data-i18n-html="install.smartscreen.a">Because Yahya Drive is a free, independent open-source build without a paid EV code-signing certificate, Microsoft Defender SmartScreen may show a warning on newly released versions. Click <strong>More info</strong> → <strong>Run anyway</strong>, or verify and compile the entire project yourself from the <a href="https://github.com/binolus/yahya-drive">public source code on GitHub</a>.</p>
         </details>
       </div>
     </section>
@@ -292,69 +296,69 @@
     <section class="section" id="security">
       <div class="container">
         <div class="section-head">
-          <h2>Portable data &amp; security transparency</h2>
-          <p>Because portable mode keeps everything beside <code>YahyaDrive.exe</code>, here is exactly what is encrypted on disk and what is not.</p>
+          <h2 data-i18n="sec.title">Portable data &amp; security transparency</h2>
+          <p data-i18n-html="sec.sub">Because portable mode keeps everything beside <code>YahyaDrive.exe</code>, here is exactly what is encrypted on disk and what is not.</p>
         </div>
 
         <div class="security-grid">
           <article class="card sec-card">
-            <span class="sec-badge enc">Encrypted · Windows DPAPI</span>
-            <h3>Telegram session &amp; TDLib database</h3>
-            <p>Your active Telegram session and local TDLib database are encrypted with a 256-bit key protected by <strong>Windows DPAPI</strong> (bound to your local Windows user account).</p>
+            <span class="sec-badge enc" data-i18n="sec.enc.badge">Encrypted · Windows DPAPI</span>
+            <h3 data-i18n="sec.enc.title">Telegram session &amp; TDLib database</h3>
+            <p data-i18n-html="sec.enc.body">Your active Telegram session and local TDLib database are encrypted with a 256-bit key protected by <strong>Windows DPAPI</strong> (bound to your local Windows user account).</p>
             <ul>
-              <li><code>data\tdlib\db\</code> — encrypted local Telegram cache &amp; session</li>
-              <li><code>data\flutter_secure_storage.dat</code> — DPAPI-wrapped encryption key</li>
-              <li>If the folder is copied to another PC, the session cannot be decrypted there — you simply sign in again on the new machine.</li>
+              <li data-i18n-html="sec.enc.l1"><code>data\tdlib\db\</code> — encrypted local Telegram cache &amp; session</li>
+              <li data-i18n-html="sec.enc.l2"><code>data\flutter_secure_storage.dat</code> — DPAPI-wrapped encryption key</li>
+              <li data-i18n="sec.enc.l3">If the folder is copied to another PC, the session cannot be decrypted there — you simply sign in again on the new machine.</li>
             </ul>
           </article>
 
           <article class="card sec-card">
-            <span class="sec-badge plain">Stored unencrypted locally</span>
-            <h3>File index, settings &amp; downloads</h3>
-            <p>Local metadata and downloaded files live next to the executable as plain files so portable mode stays fast and easy to back up.</p>
+            <span class="sec-badge plain" data-i18n="sec.plain.badge">Stored unencrypted locally</span>
+            <h3 data-i18n="sec.plain.title">File index, settings &amp; downloads</h3>
+            <p data-i18n="sec.plain.body">Local metadata and downloaded files live next to the executable as plain files so portable mode stays fast and easy to back up.</p>
             <ul>
-              <li><code>data\telegrive.sqlite</code> — local folder &amp; filename index</li>
-              <li><code>data\shared_preferences.json</code> — app preferences</li>
-              <li><code>cache\</code> &amp; <code>downloads\</code> — cached thumbnails and downloaded files</li>
-              <li>If you carry Yahya Drive on a USB flash drive, use BitLocker or an encrypted volume.</li>
+              <li data-i18n-html="sec.plain.l1"><code>data\telegrive.sqlite</code> — local folder &amp; filename index</li>
+              <li data-i18n-html="sec.plain.l2"><code>data\shared_preferences.json</code> — app preferences</li>
+              <li data-i18n-html="sec.plain.l3"><code>cache\</code> &amp; <code>downloads\</code> — cached thumbnails and downloaded files</li>
+              <li data-i18n="sec.plain.l4">If you carry Yahya Drive on a USB flash drive, use BitLocker or an encrypted volume.</li>
             </ul>
           </article>
         </div>
 
-        <p class="cta-meta" style="margin-top: 20px;">Want the full breakdown? Read the <a href="privacy.html">Privacy &amp; Data Policy</a>.</p>
+        <p class="cta-meta" style="margin-top: 20px;" data-i18n-html="sec.more">Want the full breakdown? Read the <a href="privacy.html">Privacy &amp; Data Policy</a>.</p>
       </div>
     </section>
 
     <section class="section" id="faq">
       <div class="container">
         <div class="section-head">
-          <h2>Frequently asked questions</h2>
+          <h2 data-i18n="faq.title">Frequently asked questions</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-item">
-            <summary>How do I update Yahya Drive without losing my files or login?</summary>
-            <p>Right-click the Yahya Drive icon in the Windows system tray and choose <strong>Quit</strong>. Replace the old <code>YahyaDrive.exe</code> with the new release and launch it again. Your <code>data\</code>, <code>downloads\</code>, and Telegram session remain untouched while the new runtime unpacks automatically.</p>
+            <summary data-i18n="faq.q1">How do I update Yahya Drive without losing my files or login?</summary>
+            <p data-i18n-html="faq.a1">Right-click the Yahya Drive icon in the Windows system tray and choose <strong>Quit</strong>. Replace the old <code>YahyaDrive.exe</code> with the new release and launch it again. Your <code>data\</code>, <code>downloads\</code>, and Telegram session remain untouched while the new runtime unpacks automatically.</p>
           </details>
 
           <details class="faq-item">
-            <summary>Can I access the same drive on Android, iPhone, or macOS?</summary>
-            <p>Yes. Yahya Drive keeps the upstream <code>tgdrive2</code> and <code>tgfile2</code> manifest format untouched. Sign in with the same Telegram account in official <a href="https://daveragos.github.io/telegrive/">Telegrive</a> on Android, iPhone, or Mac and your folders and files stay in sync.</p>
+            <summary data-i18n="faq.q2">Can I access the same drive on Android, iPhone, or macOS?</summary>
+            <p data-i18n-html="faq.a2">Yes. Yahya Drive keeps the upstream <code>tgdrive2</code> and <code>tgfile2</code> manifest format untouched. Sign in with the same Telegram account in official <a href="https://daveragos.github.io/telegrive/">Telegrive</a> on Android, iPhone, or Mac and your folders and files stay in sync.</p>
           </details>
 
           <details class="faq-item">
-            <summary>What happens if I upload a file larger than 2 GB?</summary>
-            <p>Yahya Drive automatically splits large files into chunks under Telegram's per-message limit, uploads them to your private channel, and reassembles them transparently when you download or stream them back.</p>
+            <summary data-i18n="faq.q3">What happens if I upload a file larger than 2 GB?</summary>
+            <p data-i18n="faq.a3">Yahya Drive automatically splits large files into chunks under Telegram's per-message limit, uploads them to your private channel, and reassembles them transparently when you download or stream them back.</p>
           </details>
 
           <details class="faq-item">
-            <summary>Does Yahya Drive run any backend server or collect telemetry?</summary>
-            <p>No. There is no Yahya Drive server, no analytics, and no ads. The app talks directly to Telegram's servers through TDLib. This website only queries GitHub's public Releases API to keep the download link up to date.</p>
+            <summary data-i18n="faq.q4">Does Yahya Drive run any backend server or collect telemetry?</summary>
+            <p data-i18n="faq.a4">No. There is no Yahya Drive server, no analytics, and no ads. The app talks directly to Telegram's servers through TDLib. This website only queries GitHub's public Releases API to keep the download link up to date.</p>
           </details>
 
           <details class="faq-item">
-            <summary>Why is my Windows WebDAV transfer limited to 50 MB for a single file?</summary>
-            <p>Windows' built-in WebClient service caps WebDAV file transfers at 50 MB by default (<code>FileSizeLimitInBytes</code> in the Windows registry). For large files, drag and drop directly into the Yahya Drive window, or raise Windows' WebClient limit to 4 GB.</p>
+            <summary data-i18n="faq.q5">Why is my Windows WebDAV transfer limited to 50 MB for a single file?</summary>
+            <p data-i18n-html="faq.a5">Windows' built-in WebClient service caps WebDAV file transfers at 50 MB by default (<code>FileSizeLimitInBytes</code> in the Windows registry). For large files, drag and drop directly into the Yahya Drive window, or raise Windows' WebClient limit to 4 GB.</p>
           </details>
         </div>
       </div>
@@ -364,16 +368,16 @@
       <div class="container">
         <div class="card feedback-box">
           <div>
-            <h2>Found a Windows bug or have a feature idea?</h2>
-            <p>Yahya Drive is maintained openly on GitHub. Bug reports, Windows edge cases, feature suggestions, and pull requests are welcome.</p>
+            <h2 data-i18n="fb.title">Found a Windows bug or have a feature idea?</h2>
+            <p data-i18n="fb.sub">Yahya Drive is maintained openly on GitHub. Bug reports, Windows edge cases, feature suggestions, and pull requests are welcome.</p>
           </div>
           <div class="feedback-actions">
             <a class="btn btn-primary" href="https://github.com/binolus/yahya-drive/issues/new?template=bug_report.yml">
               <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-bug"/></svg>
-              <span>Report a bug</span>
+              <span data-i18n="fb.bug">Report a bug</span>
             </a>
             <a class="btn btn-ghost" href="https://github.com/binolus/yahya-drive/issues/new?template=feature_request.yml">
-              <span>Request a feature</span>
+              <span data-i18n="fb.feat">Request a feature</span>
             </a>
           </div>
         </div>
@@ -389,16 +393,16 @@
           <span>Yahya Drive</span>
         </a>
         <nav class="footer-links" aria-label="Footer">
-          <a data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.0.0/YahyaDrive.exe">Download</a>
-          <a href="https://github.com/binolus/yahya-drive/releases">Releases</a>
-          <a href="https://github.com/binolus/yahya-drive/blob/main/CHANGELOG.md">Changelog</a>
-          <a href="https://github.com/binolus/yahya-drive">Source code</a>
-          <a href="https://github.com/binolus/yahya-drive/issues">Issues</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="https://github.com/daveragos/telegrive">Upstream Telegrive</a>
+          <a data-dl="exe" data-i18n="foot.download" href="https://github.com/binolus/yahya-drive/releases/download/v1.0.0/YahyaDrive.exe">Download</a>
+          <a href="https://github.com/binolus/yahya-drive/releases" data-i18n="foot.releases">Releases</a>
+          <a href="https://github.com/binolus/yahya-drive/blob/main/CHANGELOG.md" data-i18n="foot.changelog">Changelog</a>
+          <a href="https://github.com/binolus/yahya-drive" data-i18n="foot.source">Source code</a>
+          <a href="https://github.com/binolus/yahya-drive/issues" data-i18n="foot.issues">Issues</a>
+          <a href="privacy.html" data-i18n="foot.privacy">Privacy</a>
+          <a href="https://github.com/daveragos/telegrive" data-i18n="foot.upstream">Upstream Telegrive</a>
         </nav>
       </div>
-      <p class="fine">
+      <p class="fine" data-i18n-html="foot.fine">
         Yahya Drive is an independent portable Windows fork of <a href="https://github.com/daveragos/telegrive">Telegrive</a> maintained by Binolus, based on Telegrive © <span data-year>2026</span> Dawit Beyene. Not made by, affiliated with, or endorsed by Telegram. Licensed under the <a href="https://github.com/binolus/yahya-drive/blob/main/LICENSE">GNU General Public License v3.0</a>.
       </p>
     </div>

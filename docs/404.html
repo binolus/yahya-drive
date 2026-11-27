@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="404">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,6 +17,7 @@
       d.setAttribute('data-theme', t);
     })();
   </script>
+  <script src="/yahya-drive/site.js" defer></script>
 </head>
 <body>
   <header class="nav">
@@ -25,14 +26,20 @@
         <img src="/yahya-drive/assets/brand/mark-96.png" alt="" width="28" height="28">
         <span>Yahya Drive</span>
       </a>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="id" aria-pressed="false">ID</button>
+        </div>
+      </div>
     </div>
   </header>
   <main id="main" class="container doc">
-    <h1>Page not found</h1>
-    <p class="summary">The link may be outdated or mistyped. Head back to the Yahya Drive home page to download the latest portable Windows release.</p>
+    <h1 data-i18n="err.title">Page not found</h1>
+    <p class="summary" data-i18n="err.summary">The link may be outdated or mistyped. Head back to the Yahya Drive home page to download the latest portable Windows release.</p>
     <div class="cta-row">
-      <a class="btn btn-primary btn-lg" href="/yahya-drive/">Go to Yahya Drive home</a>
-      <a class="btn btn-ghost btn-lg" href="https://github.com/binolus/yahya-drive/releases">GitHub Releases</a>
+      <a class="btn btn-primary btn-lg" href="/yahya-drive/" data-i18n="err.home">Go to Yahya Drive home</a>
+      <a class="btn btn-ghost btn-lg" href="https://github.com/binolus/yahya-drive/releases" data-i18n="foot.releases">GitHub Releases</a>
     </div>
   </main>
 </body>
