@@ -1,8 +1,10 @@
 # Changelog
 
-All notable changes in **Yahya Drive** relative to upstream [daveragos/telegrive](https://github.com/daveragos/telegrive) `v1.2.2` (`afa0d0ab`).
+All notable changes in **Yahya Drive** are documented here.
 
-## v1.2.2-yahya.1
+## v1.0.0
+
+*Based on upstream [daveragos/telegrive](https://github.com/daveragos/telegrive) `v1.2.2` (`afa0d0ab`).*
 
 ### Added
 - **Portable Windows single-EXE launcher** (`launcher/launcher.cpp`, `launcher/launcher.rc`, `launcher/launcher.manifest`, `launcher/pack.ps1`): self-extracting launcher with `YDPAYLD1` trailer (SHA-256 payload version + payload size + magic), unpacking once per version into `runtime\<version>\YahyaDriveApp.exe`, cleaning up old versions, forwarding CLI arguments (`--hidden`), and setting `YAHYA_DRIVE_HOME` / `YAHYA_DRIVE_LAUNCHER`.
