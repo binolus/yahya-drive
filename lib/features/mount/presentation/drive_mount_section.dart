@@ -172,52 +172,55 @@ class DriveMountSection extends ConsumerWidget {
     const autoSentinel = '__auto__';
     final picked = await showDialog<String>(
       context: context,
-      builder: (context) => SimpleDialog(
+      builder: (dialogContext) => AlertDialog(
         title: const Text('Drive letter'),
-        children: [
-          SimpleDialogOption(
-            onPressed: () => Navigator.pop(context, autoSentinel),
-            child: Row(
-              children: [
-                Icon(
+        contentPadding: const EdgeInsets.only(top: Space.s, bottom: Space.s),
+        content: SizedBox(
+          width: 320,
+          height: 360,
+          child: ListView(
+            children: [
+              ListTile(
+                dense: true,
+                leading: Icon(
                   currentPref == null ? Icons.radio_button_checked : Icons.radio_button_off,
                   size: 18,
                 ),
-                const SizedBox(width: Space.s),
-                const Text('Automatic (first free letter)'),
-              ],
-            ),
-          ),
-          for (final letter in DriveMount.selectableLetters)
-            Builder(
-              builder: (context) {
-                final inUseByOther = used.contains(letter) && letter != activeLetter;
-                final selected = currentPref == letter;
-                return SimpleDialogOption(
-                  onPressed: inUseByOther ? null : () => Navigator.pop(context, letter),
-                  child: Row(
-                    children: [
-                      Icon(
+                title: const Text('Automatic (first free letter)'),
+                onTap: () => Navigator.pop(dialogContext, autoSentinel),
+              ),
+              for (final letter in DriveMount.selectableLetters)
+                Builder(
+                  builder: (itemContext) {
+                    final inUseByOther = used.contains(letter) && letter != activeLetter;
+                    final selected = currentPref == letter;
+                    return ListTile(
+                      dense: true,
+                      enabled: !inUseByOther,
+                      leading: Icon(
                         selected ? Icons.radio_button_checked : Icons.radio_button_off,
                         size: 18,
-                        color: inUseByOther ? context.colors.text3 : null,
+                        color: inUseByOther ? itemContext.colors.text3 : null,
                       ),
-                      const SizedBox(width: Space.s),
-                      Text(
+                      title: Text(
                         inUseByOther
                             ? '$letter: (in use)'
                             : letter == activeLetter
                                 ? '$letter: (current)'
                                 : '$letter:',
-                        style: inUseByOther
-                            ? context.text.bodyMedium?.copyWith(color: context.colors.text3)
-                            : null,
                       ),
-                    ],
-                  ),
-                );
-              },
-            ),
+                      onTap: inUseByOther ? null : () => Navigator.pop(dialogContext, letter),
+                    );
+                  },
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
         ],
       ),
     );

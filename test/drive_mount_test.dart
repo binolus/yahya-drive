@@ -41,6 +41,12 @@ The command completed successfully.
     expect(DriveMount.normalizeLetter(null), isNull);
   });
 
+  test('decodes Win32 GetLogicalDrives bitmask into selectable letters', () {
+    // Bit 2=C, 3=D, 6=G, 19=T (0x8004c); C is excluded from selectableLetters.
+    expect(DriveMount.lettersFromDriveMask(0x8004c), {'D', 'G', 'T'});
+    expect(DriveMount.lettersFromDriveMask(0), isEmpty);
+  });
+
   test('builds MountPoints2 registry keys for Explorer drive label', () {
     final keys = DriveMount.windowsMountPoints2Keys(address);
     expect(keys, [

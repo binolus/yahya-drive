@@ -237,7 +237,12 @@ class DesktopTray with TrayListener, WindowListener {
   }
 
   @override
-  void onTrayIconRightMouseDown() => unawaited(trayManager.popUpContextMenu());
+  void onTrayIconRightMouseDown() {
+    // On Windows, TrackPopupMenu requires SetForegroundWindow before showing
+    // (bringAppToFront: true) so clicking outside dismisses the tray menu.
+    // ignore: deprecated_member_use
+    unawaited(trayManager.popUpContextMenu(bringAppToFront: Platform.isWindows));
+  }
 
   @override
   void onTrayMenuItemClick(MenuItem menuItem) {

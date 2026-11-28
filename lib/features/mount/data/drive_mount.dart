@@ -1,10 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ffi';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
 import '../../../core/config/app_config.dart';
+
+typedef _GetLogicalDrivesNative = Uint32 Function();
+typedef _GetLogicalDrivesDart = int Function();
 
 /// Mounting the drive's WebDAV address with what each system has built
 /// in: Finder's own WebDAV client on a Mac, the WebClient service behind
@@ -136,9 +140,10 @@ abstract final class DriveMount {
 
   /// The first letter free from T on, then back from S, for the drive.
   static Future<String> _freeLetter() async {
+    final used = await usedWindowsLetters();
     const letters = 'TUVWXYZSRQPONMLKJIHGFE';
     for (final letter in letters.split('')) {
-      if (!await Directory('$letter:\\').exists()) return letter;
+      if (!used.contains(letter)) return letter;
     }
     throw const FileSystemException('No drive letter is free');
   }
@@ -147,7 +152,8 @@ abstract final class DriveMount {
   static Future<String> _pickLetter(String? preferredLetter) async {
     final chosen = normalizeLetter(preferredLetter);
     if (chosen == null) return _freeLetter();
-    if (await Directory('$chosen:\\').exists()) {
+    final used = await usedWindowsLetters();
+    if (used.contains(chosen)) {
       throw FileSystemException(
         'Drive $chosen: is already in use. Choose another letter or Automatic.',
       );
@@ -155,12 +161,46 @@ abstract final class DriveMount {
     return chosen;
   }
 
+  /// Decodes a Win32 `GetLogicalDrives()` bitmask into uppercase drive letters
+  /// (`D`..`Z`). Using the bitmask avoids touching unready optical/card drives
+  /// that throw `ERROR_NOT_READY` (errno 21) on `Directory.exists()`.
+  @visibleForTesting
+  static Set<String> lettersFromDriveMask(int mask) {
+    final used = <String>{};
+    for (final letter in selectableLetters) {
+      final bit = letter.codeUnitAt(0) - 0x41;
+      if ((mask & (1 << bit)) != 0) used.add(letter);
+    }
+    return used;
+  }
+
+  static int? _windowsDriveMask() {
+    if (!Platform.isWindows) return null;
+    try {
+      final kernel32 = DynamicLibrary.open('kernel32.dll');
+      final getLogicalDrives = kernel32
+          .lookupFunction<_GetLogicalDrivesNative, _GetLogicalDrivesDart>('GetLogicalDrives');
+      final mask = getLogicalDrives();
+      return mask == 0 ? null : mask;
+    } catch (e) {
+      debugPrint('[Mount] GetLogicalDrives failed: $e');
+      return null;
+    }
+  }
+
   /// Drive letters currently occupied on Windows (`D`..`Z`).
   static Future<Set<String>> usedWindowsLetters() async {
     if (!Platform.isWindows) return const {};
+    final mask = _windowsDriveMask();
+    if (mask != null) return lettersFromDriveMask(mask);
     final used = <String>{};
     for (final letter in selectableLetters) {
-      if (await Directory('$letter:\\').exists()) used.add(letter);
+      try {
+        if (await Directory('$letter:\\').exists()) used.add(letter);
+      } catch (_) {
+        // An unready device (e.g. empty optical drive, errno 21) still claims the letter.
+        used.add(letter);
+      }
     }
     return used;
   }
