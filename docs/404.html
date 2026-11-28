@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Page not found · Yahya Drive</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f8fafc">
   <link rel="icon" type="image/png" sizes="32x32" href="/yahya-drive/assets/favicon-32.png">
   <link rel="stylesheet" href="/yahya-drive/styles.css">
   <script>
@@ -12,7 +13,7 @@
       var d = document.documentElement, t = null;
       try { t = localStorage.getItem('yahya-drive-theme'); } catch (e) {}
       if (t !== 'light' && t !== 'dark') {
-        t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
       d.setAttribute('data-theme', t);
     })();
@@ -20,26 +21,30 @@
   <script src="/yahya-drive/site.js" defer></script>
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
+  <header class="site-header">
+    <div class="container header-inner">
       <a class="brand" href="/yahya-drive/" aria-label="Yahya Drive home">
-        <img src="/yahya-drive/assets/brand/mark-96.png" alt="" width="28" height="28">
+        <img src="/yahya-drive/assets/brand/mark-96.png" alt="" width="34" height="34" class="brand-icon">
         <span>Yahya Drive</span>
       </a>
-      <div class="nav-actions">
+      <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
           <button type="button" data-lang-btn="id" aria-pressed="false">ID</button>
         </div>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
+          <svg class="i t-sun" aria-hidden="true"><use href="/yahya-drive/assets/icons.svg#i-sun"/></svg>
+          <svg class="i t-moon" aria-hidden="true"><use href="/yahya-drive/assets/icons.svg#i-moon"/></svg>
+        </button>
       </div>
     </div>
   </header>
   <main id="main" class="container doc">
     <h1 data-i18n="err.title">Page not found</h1>
     <p class="summary" data-i18n="err.summary">Looks like this link doesn't exist anymore. Go back to the home page to download the latest Yahya Drive for Windows.</p>
-    <div class="cta-row">
+    <div class="doc-cta">
       <a class="btn btn-primary btn-lg" href="/yahya-drive/" data-i18n="err.home">Back to home</a>
-      <a class="btn btn-ghost btn-lg" href="https://github.com/binolus/yahya-drive/releases" data-i18n="foot.releases">Releases</a>
+      <a class="btn btn-secondary btn-lg" href="https://github.com/binolus/yahya-drive/releases" data-i18n="foot.releases">Releases</a>
     </div>
   </main>
 </body>

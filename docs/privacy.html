@@ -9,14 +9,14 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <meta name="theme-color" content="#111317">
+  <meta name="theme-color" content="#f8fafc">
   <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
       var d = document.documentElement, t = null;
       try { t = localStorage.getItem('yahya-drive-theme'); } catch (e) {}
       if (t !== 'light' && t !== 'dark') {
-        t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
       d.setAttribute('data-theme', t);
     })();
@@ -24,32 +24,60 @@
   <script src="site.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-  <header class="nav" data-nav>
-    <div class="container nav-inner">
+  <header class="site-header" data-nav>
+    <div class="container header-inner">
       <a class="brand" href="./" aria-label="Yahya Drive home">
-        <img src="assets/brand/mark-96.png" alt="" width="28" height="28">
+        <img src="assets/brand/mark-96.png" alt="" width="34" height="34" class="brand-icon">
         <span>Yahya Drive</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="./#windows" data-i18n="nav.windows">Features</a>
-        <a href="./#install" data-i18n="nav.install">How to Start</a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="./#preview" data-i18n="nav.preview">Preview</a>
+        <a href="./#features" data-i18n="nav.features">Features</a>
         <a href="./#security" data-i18n="nav.security">Safety</a>
+        <a href="./#install" data-i18n="nav.install">How to Start</a>
         <a href="./#faq" data-i18n="nav.faq">FAQ</a>
       </nav>
-      <div class="nav-actions">
+
+      <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
           <button type="button" data-lang-btn="id" aria-pressed="false">ID</button>
         </div>
         <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
-          <svg class="i t-light" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg>
-          <svg class="i t-dark" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>
+          <svg class="i t-sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg>
+          <svg class="i t-moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>
         </button>
-        <a class="btn btn-primary btn-sm" data-dl="exe" data-i18n="nav.download" href="https://github.com/binolus/yahya-drive/releases/download/v1.1.0/YahyaDrive.exe">Download</a>
+        <a class="btn btn-primary btn-sm header-dl" data-dl="exe" data-i18n="nav.download" href="https://github.com/binolus/yahya-drive/releases/download/v1.1.0/YahyaDrive.exe">Download</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
     </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="./#preview" data-i18n="nav.preview">Preview</a>
+        <a href="./#features" data-i18n="nav.features">Features</a>
+        <a href="./#security" data-i18n="nav.security">Safety</a>
+        <a href="./#install" data-i18n="nav.install">How to Start</a>
+        <a href="./#faq" data-i18n="nav.faq">FAQ</a>
+        <a class="btn btn-primary" data-dl="exe" data-i18n="hero.cta.download" href="https://github.com/binolus/yahya-drive/releases/download/v1.1.0/YahyaDrive.exe">Download for Windows</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main" class="container doc">
@@ -78,16 +106,19 @@
     </ul>
 
     <h2 data-i18n="priv.h4">How to remove everything</h2>
-    <p data-i18n-html="priv.p4">To remove Yahya Drive from your PC, right-click its tray icon, choose <strong>Quit</strong>, and delete the folder containing <code>YahyaDrive.exe</code>. To sign out remotely, open Telegram on your phone → Settings → Devices and end the Yahya Drive session.</p>
+    <p data-i18n-html="priv.p4">To remove Yahya Drive from your PC, right-click its tray icon, choose <strong>Quit</strong>, and delete the folder containing <code>YahyaDrive.exe</code>. To sign out remotely, open Telegram on your phone &rsaquo; Settings &rsaquo; Devices and end the Yahya Drive session.</p>
   </main>
 
-  <footer class="footer">
-    <div class="container">
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <div class="footer-top">
-        <a class="brand" href="./" aria-label="Yahya Drive home">
-          <img src="assets/brand/mark-96.png" alt="" width="24" height="24">
-          <span>Yahya Drive</span>
-        </a>
+        <div class="footer-brand">
+          <img src="assets/brand/mark-96.png" alt="" width="34" height="34" class="brand-icon">
+          <div>
+            <p class="footer-title">Yahya Drive</p>
+            <p class="footer-sub" data-i18n="foot.sub">Free portable Telegram cloud drive for Windows</p>
+          </div>
+        </div>
         <nav class="footer-links" aria-label="Footer">
           <a href="./" data-i18n="foot.home">Home</a>
           <a href="https://github.com/binolus/yahya-drive/releases" data-i18n="foot.releases">Releases</a>
@@ -95,7 +126,7 @@
           <a href="https://github.com/binolus/yahya-drive/issues" data-i18n="foot.issues">Feedback</a>
         </nav>
       </div>
-      <p class="fine" data-i18n-html="foot.fine">Yahya Drive is a free, independent Windows edition based on <a href="https://github.com/daveragos/telegrive">Telegrive</a> (© <span data-year>2026</span> Dawit Beyene), maintained by Binolus. Not made by or affiliated with Telegram. Open source under <a href="https://github.com/binolus/yahya-drive/blob/main/LICENSE">GNU GPL v3.0</a>.</p>
+      <p class="footer-fine" data-i18n-html="foot.fine">Yahya Drive is a free, independent Windows edition based on <a href="https://github.com/daveragos/telegrive">Telegrive</a> (&copy; <span data-year>2026</span> Dawit Beyene), maintained by Binolus. Not made by or affiliated with Telegram. Open source under <a href="https://github.com/binolus/yahya-drive/blob/main/LICENSE">GNU GPL v3.0</a>.</p>
     </div>
   </footer>
 </body>

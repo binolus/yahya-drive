@@ -6,7 +6,7 @@
   <title>Yahya Drive · Free Telegram Cloud Drive for Windows</title>
   <meta name="description" content="Turn your Telegram account into a free cloud drive for Windows. One portable file, no installer, opens right in File Explorer, and works with your phone too.">
   <link rel="canonical" href="https://binolus.github.io/yahya-drive/">
-  <meta name="theme-color" content="#111317">
+  <meta name="theme-color" content="#f8fafc">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yahya Drive">
@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://binolus.github.io/yahya-drive/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yahya Drive — Turn your Telegram account into a free cloud drive for Windows.">
+  <meta property="og:image:alt" content="Yahya Drive: Turn your Telegram account into a free cloud drive for Windows.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Yahya Drive · Free Telegram Cloud Drive for Windows">
   <meta name="twitter:description" content="One portable Windows file, no installer, opens right inside File Explorer, and syncs with your phone.">
@@ -34,7 +34,7 @@
       var d = document.documentElement, t = null;
       try { t = localStorage.getItem('yahya-drive-theme'); } catch (e) {}
       if (t !== 'light' && t !== 'dark') {
-        t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
       d.setAttribute('data-theme', t);
     })();
@@ -59,57 +59,100 @@
   <script src="site.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-  <header class="nav" data-nav>
-    <div class="container nav-inner">
-      <a class="brand" href="./" aria-label="Yahya Drive home">
-        <img src="assets/brand/mark-96.png" alt="" width="28" height="28">
+  <header class="site-header" data-nav>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Yahya Drive home">
+        <img src="assets/brand/mark-96.png" alt="" width="34" height="34" class="brand-icon">
         <span>Yahya Drive</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#windows" data-i18n="nav.windows">Features</a>
-        <a href="#install" data-i18n="nav.install">How to Start</a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#preview" data-i18n="nav.preview">Preview</a>
+        <a href="#features" data-i18n="nav.features">Features</a>
         <a href="#security" data-i18n="nav.security">Safety</a>
+        <a href="#install" data-i18n="nav.install">How to Start</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
-        <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
       </nav>
-      <div class="nav-actions">
+
+      <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
           <button type="button" data-lang-btn="id" aria-pressed="false">ID</button>
         </div>
         <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
-          <svg class="i t-light" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg>
-          <svg class="i t-dark" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>
+          <svg class="i t-sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"/></svg>
+          <svg class="i t-moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"/></svg>
         </button>
-        <a class="btn btn-primary btn-sm" data-dl="exe" data-i18n="nav.download" href="https://github.com/binolus/yahya-drive/releases/download/v1.1.0/YahyaDrive.exe">Download</a>
+        <a class="btn btn-primary btn-sm header-dl" data-dl="exe" data-i18n="nav.download" href="https://github.com/binolus/yahya-drive/releases/download/v1.1.0/YahyaDrive.exe">Download</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
     </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#preview" data-i18n="nav.preview">Preview</a>
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#security" data-i18n="nav.security">Safety</a>
+        <a href="#install" data-i18n="nav.install">How to Start</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+        <a class="btn btn-primary" data-dl="exe" data-i18n="hero.cta.download" href="https://github.com/binolus/yahya-drive/releases/download/v1.1.0/YahyaDrive.exe">Download for Windows</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section id="top" class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow" data-i18n="hero.eyebrow">Free for Windows 10 &amp; 11 · No Installer</div>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Windows 10 &amp; 11 (64-bit) · Portable · Open Source</p>
           <h1 data-i18n="hero.title">Turn your Telegram account into a free cloud drive for Windows.</h1>
-          <p class="lead" data-i18n-html="hero.lead">Download one file and open it right away — no installation required. Keep your photos, videos, and big files in your own private Telegram channel, browse them in File Explorer like a regular drive, and access everything from your phone too.</p>
-          <div class="cta-row">
+          <p class="hero-lead" data-i18n="hero.lead">Download one file and open it right away, with no setup wizard. Save photos, videos, and large archives in your own private Telegram channel, open them inside File Explorer like a regular drive, and reach the same folders from your phone.</p>
+
+          <div class="hero-cta">
             <a class="btn btn-primary btn-lg" data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.1.0/YahyaDrive.exe">
               <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg>
               <span data-i18n="hero.cta.download">Download for Windows</span>
             </a>
-            <a class="btn btn-ghost btn-lg" href="https://github.com/binolus/yahya-drive">
-              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-github"/></svg>
-              <span data-i18n="hero.cta.github">Source on GitHub</span>
-            </a>
+            <a class="btn btn-secondary btn-lg" href="#install" data-i18n="hero.cta.steps">See How to Start</a>
           </div>
-          <p class="cta-meta">
-            Windows 10 &amp; 11 (64-bit) · <span data-size="exe">50.4&nbsp;MB</span> ·
+
+          <p class="release-meta" aria-live="polite">
+            <span data-i18n="hero.meta.os">Windows 10 &amp; 11 (64-bit)</span> · <span data-size="exe">50.4&nbsp;MB</span> ·
             <a data-release-link href="https://github.com/binolus/yahya-drive/releases/tag/v1.1.0"><span data-i18n="hero.version">Version</span> <span data-version>1.1.0</span></a>
             · <a href="https://github.com/binolus/yahya-drive/blob/main/CHANGELOG.md" data-i18n="hero.changelog">What's new</a>
+            · <a href="https://github.com/binolus/yahya-drive" data-i18n="hero.source">GitHub</a>
           </p>
+
+          <ul class="trust-list">
+            <li>
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>
+              <span data-i18n="hero.trust.1">No installer required, keep everything in one folder</span>
+            </li>
+            <li>
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>
+              <span data-i18n="hero.trust.2">No extra account or monthly subscription</span>
+            </li>
+            <li>
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>
+              <span data-i18n="hero.trust.3">Works with your phone via Telegrive on Android, iPhone, and Mac</span>
+            </li>
+          </ul>
         </div>
 
         <figure class="hero-visual" aria-label="Preview of Yahya Drive on Windows">
@@ -119,14 +162,15 @@
                 <img src="assets/brand/mark-96.png" alt="" width="16" height="16">
                 Yahya Drive
               </span>
-              <span class="win-controls" aria-hidden="true"><span>─</span><span>□</span><span>×</span></span>
+              <span class="win-controls" aria-hidden="true"><span>&#x2013;</span><span>&#x25A1;</span><span>&#x00D7;</span></span>
             </div>
             <div class="win-body">
               <aside class="win-sidebar" aria-hidden="true">
-                <div class="win-nav-item"><svg class="i"><use href="assets/icons.svg#i-done"/></svg>Home</div>
-                <div class="win-nav-item active"><svg class="i"><use href="assets/icons.svg#i-folder"/></svg>Files</div>
-                <div class="win-nav-item"><svg class="i"><use href="assets/icons.svg#i-photos"/></svg>Photos</div>
-                <div class="win-nav-item"><svg class="i"><use href="assets/icons.svg#i-upload"/></svg>Transfers</div>
+                <div class="win-new-btn" data-i18n="preview.new">+ New</div>
+                <div class="win-nav-item"><svg class="i"><use href="assets/icons.svg#i-done"/></svg><span data-i18n="preview.nav.home">Home</span></div>
+                <div class="win-nav-item active"><svg class="i"><use href="assets/icons.svg#i-folder"/></svg><span data-i18n="preview.nav.files">Files</span></div>
+                <div class="win-nav-item"><svg class="i"><use href="assets/icons.svg#i-photos"/></svg><span data-i18n="preview.nav.photos">Photos</span></div>
+                <div class="win-nav-item"><svg class="i"><use href="assets/icons.svg#i-upload"/></svg><span data-i18n="preview.nav.transfers">Transfers</span></div>
                 <div class="win-drive-pill">
                   <b data-i18n="preview.webdav.title">Drive Y: Ready</b>
                   <span data-i18n="preview.webdav.sub">Open in File Explorer</span>
@@ -134,7 +178,7 @@
               </aside>
               <div class="win-content">
                 <div class="win-toolbar">
-                  <span class="win-breadcrumb">My Drive</span>
+                  <span class="win-breadcrumb" data-i18n="preview.drive">My Drive</span>
                   <span class="win-pill-tag" data-i18n="preview.synced">Up to date</span>
                 </div>
                 <ul class="win-list">
@@ -164,9 +208,14 @@
                     <span class="win-sub">640 KB</span>
                   </li>
                 </ul>
-                <div class="win-status">
-                  <span data-i18n="preview.status.left">Your private Telegram channel</span>
-                  <span data-i18n="preview.status.right">Portable</span>
+                <div class="win-transfer-bar">
+                  <div class="win-transfer-meta">
+                    <span data-i18n="preview.transfer.label">Uploading Holiday_Video_4K.mp4</span>
+                    <span>68%</span>
+                  </div>
+                  <div class="win-progress" aria-hidden="true">
+                    <div class="win-progress-fill" style="width: 68%;"></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -182,201 +231,422 @@
               <span>runtime\</span>
             </div>
           </div>
+          <figcaption class="sr-only" data-i18n="preview.caption">Interactive interface preview of Yahya Drive running on Windows.</figcaption>
         </figure>
       </div>
     </section>
 
-    <div class="trust">
-      <ul class="container">
-        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-laptop"/></svg><span data-i18n-html="trust.1"><strong>No installer</strong> — just one file</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-cloud-off"/></svg><span data-i18n-html="trust.2"><strong>Direct to Telegram</strong> — no middleman</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-split"/></svg><span data-i18n-html="trust.3"><strong>Any file size</strong> — even over 2 GB</span></li>
-        <li><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-code"/></svg><span data-i18n-html="trust.4"><strong>Free &amp; open source</strong> — no ads</span></li>
-      </ul>
-    </div>
+    <section class="promise-strip" aria-label="Core principles">
+      <div class="container promise-grid">
+        <div class="promise-item">
+          <h2 data-i18n="promise.1.title">One file, zero clutter</h2>
+          <p data-i18n="promise.1.body">Keep YahyaDrive.exe in any folder on your PC or external drive. Settings, previews, and downloads stay right beside it.</p>
+        </div>
+        <div class="promise-item">
+          <h2 data-i18n="promise.2.title">Direct to your Telegram</h2>
+          <p data-i18n="promise.2.body">No middleman server, no ads, and no tracking. Your computer talks directly to your own private Telegram channel.</p>
+        </div>
+        <div class="promise-item">
+          <h2 data-i18n="promise.3.title">Free and open source</h2>
+          <p data-i18n="promise.3.body">Published under the GNU GPL v3.0 license with full public source code on GitHub. Every feature works from day one.</p>
+        </div>
+      </div>
+    </section>
 
-    <section class="section" id="windows">
+    <section id="preview" class="section">
       <div class="container">
         <div class="section-head">
-          <h2 data-i18n="win.title">Made to feel right at home on Windows</h2>
-          <p data-i18n-html="win.sub">Built from <a href="https://github.com/daveragos/telegrive">Telegrive</a> and tailored for everyday Windows use — simple to set up, tidy on your PC, and always in sync with your phone.</p>
+          <p class="section-kicker" data-i18n="tour.kicker">App Preview</p>
+          <h2 data-i18n="tour.title">Clean windows, built for everyday Windows use</h2>
+          <p class="section-desc" data-i18n="tour.desc">Pick a view below to see how Yahya Drive fits into your PC before you download it.</p>
         </div>
 
-        <div class="feature-grid">
-          <article class="card feature-wide">
-            <div class="feature-card">
-              <span class="feature-kicker">
-                <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-folder"/></svg>
-                <span data-i18n="win.f1.kicker">Portable &amp; tidy</span>
-              </span>
-              <h3 data-i18n="win.f1.title">One file, put it anywhere</h3>
-              <p data-i18n-html="win.f1.body">Drop <code>YahyaDrive.exe</code> into any folder on your PC or external drive. All of its settings and downloaded files stay neatly in that same folder — nothing gets scattered across Windows. Done using it? Just delete the folder.</p>
+        <div class="tour-layout">
+          <div class="tour-controls" role="tablist" aria-label="App preview views">
+            <button
+              type="button"
+              class="tour-tab"
+              role="tab"
+              id="tab-explorer"
+              aria-selected="true"
+              aria-controls="tour-panel"
+              data-tour-key="explorer"
+            >
+              <span class="tour-tab-title" data-i18n="tour.t1.title">1. Drive in File Explorer</span>
+              <span class="tour-tab-sub" data-i18n="tour.t1.sub">Choose your drive letter and browse in This PC</span>
+            </button>
+
+            <button
+              type="button"
+              class="tour-tab"
+              role="tab"
+              id="tab-upload"
+              aria-selected="false"
+              aria-controls="tour-panel"
+              tabindex="-1"
+              data-tour-key="upload"
+            >
+              <span class="tour-tab-title" data-i18n="tour.t2.title">2. Ctrl+V &amp; Big File Uploads</span>
+              <span class="tour-tab-sub" data-i18n="tour.t2.sub">Paste or drag files, even videos over 2 GB</span>
+            </button>
+
+            <button
+              type="button"
+              class="tour-tab"
+              role="tab"
+              id="tab-portable"
+              aria-selected="false"
+              aria-controls="tour-panel"
+              tabindex="-1"
+              data-tour-key="portable"
+            >
+              <span class="tour-tab-title" data-i18n="tour.t3.title">3. Tidy Portable Folder</span>
+              <span class="tour-tab-sub" data-i18n="tour.t3.sub">One folder holds the app, login, and downloads</span>
+            </button>
+
+            <button
+              type="button"
+              class="tour-tab"
+              role="tab"
+              id="tab-tray"
+              aria-selected="false"
+              aria-controls="tour-panel"
+              tabindex="-1"
+              data-tour-key="tray"
+            >
+              <span class="tour-tab-title" data-i18n="tour.t4.title">4. Quiet Tray &amp; 1-Click Update</span>
+              <span class="tour-tab-sub" data-i18n="tour.t4.sub">Control your drive from the taskbar corner</span>
+            </button>
+          </div>
+
+          <div class="tour-stage" id="tour-panel" role="tabpanel" aria-labelledby="tab-explorer">
+            <div class="tour-view" data-tour-view="explorer">
+              <div class="tour-preview-box">
+                <div class="exp-addr">
+                  <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-laptop"/></svg>
+                  <span data-i18n="tour.v1.path">This PC &rsaquo; Devices and drives</span>
+                </div>
+                <div class="exp-drives">
+                  <div class="drive-tile">
+                    <div class="drive-icon"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-laptop"/></svg></div>
+                    <div class="drive-meta">
+                      <strong>Local Disk (C:)</strong>
+                      <span data-i18n="tour.v1.csub">84.2 GB free of 476 GB</span>
+                      <div class="drive-bar" aria-hidden="true"><i style="width: 82%;"></i></div>
+                    </div>
+                  </div>
+                  <div class="drive-tile featured">
+                    <div class="drive-icon"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-folder"/></svg></div>
+                    <div class="drive-meta">
+                      <strong>Yahya Drive (Y:)</strong>
+                      <span data-i18n="tour.v1.ysub">Connected to Telegram</span>
+                      <div class="drive-bar" aria-hidden="true"><i style="width: 18%;"></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tour-caption">
+                <h3 data-i18n="tour.v1.h3">Use it just like a regular USB drive</h3>
+                <p data-i18n="tour.v1.p">Turn on drive mode in Settings and pick any free letter such as Y:. You can open documents, save photos, or drag folders straight inside File Explorer.</p>
+              </div>
             </div>
-            <div class="code-panel" aria-label="Folder contents">
-              <div class="hl">D:\Apps\Yahya Drive\</div>
-              <div data-i18n-html="tree.exe">├── <span class="hl">YahyaDrive.exe</span>   (the app)</div>
-              <div data-i18n-html="tree.data">├── data\            (login &amp; settings)</div>
-              <div data-i18n-html="tree.cache">├── cache\           (photo previews)</div>
-              <div data-i18n-html="tree.dl">├── downloads\       (your saved files)</div>
-              <div data-i18n-html="tree.rt">└── runtime\         <span class="ok">(created on first open)</span></div>
+
+            <div class="tour-view" data-tour-view="upload" hidden>
+              <div class="tour-preview-box">
+                <div class="upload-pad">
+                  <div class="paste-banner">
+                    <span data-i18n="tour.v2.banner">Pressed Ctrl+V: 2 large items queued</span>
+                    <span>Ctrl+V</span>
+                  </div>
+                  <div class="queue-item">
+                    <div class="queue-top">
+                      <span>Project_Archive_2026.zip</span>
+                      <span>74%</span>
+                    </div>
+                    <div class="queue-sub" data-i18n="tour.v2.q1">4.8 GB · Split automatically for Telegram</div>
+                    <div class="win-progress" aria-hidden="true"><div class="win-progress-fill" style="width: 74%;"></div></div>
+                  </div>
+                  <div class="queue-item">
+                    <div class="queue-top">
+                      <span>Holiday_Video_4K.mp4</span>
+                      <span data-i18n="tour.v2.done">Saved</span>
+                    </div>
+                    <div class="queue-sub" data-i18n="tour.v2.q2">2.9 GB · Ready on PC and phone</div>
+                    <div class="win-progress" aria-hidden="true"><div class="win-progress-fill" style="width: 100%;"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tour-caption">
+                <h3 data-i18n="tour.v2.h3">Copy in Explorer, paste to upload</h3>
+                <p data-i18n="tour.v2.p">Copy any file or folder in Windows, press Ctrl+V inside Yahya Drive, and uploading starts right away. Files larger than 2 GB are split and reassembled automatically.</p>
+              </div>
             </div>
+
+            <div class="tour-view" data-tour-view="portable" hidden>
+              <div class="tour-preview-box">
+                <div class="tree-pad" aria-label="Portable folder contents">
+                  <div class="hl">D:\Apps\Yahya Drive\</div>
+                  <div data-i18n-html="tree.exe">|-- <span class="hl">YahyaDrive.exe</span>   (the app)</div>
+                  <div data-i18n-html="tree.data">|-- data\            (login &amp; settings)</div>
+                  <div data-i18n-html="tree.cache">|-- cache\           (photo previews)</div>
+                  <div data-i18n-html="tree.dl">|-- downloads\       (your saved files)</div>
+                  <div data-i18n-html="tree.rt">`-- runtime\         <span class="ok">(created on first open)</span></div>
+                </div>
+              </div>
+              <div class="tour-caption">
+                <h3 data-i18n="tour.v3.h3">Nothing scattered across Windows</h3>
+                <p data-i18n="tour.v3.p">Everything lives beside YahyaDrive.exe. Move the folder to another disk whenever you want, or delete the folder to remove the app cleanly.</p>
+              </div>
+            </div>
+
+            <div class="tour-view" data-tour-view="tray" hidden>
+              <div class="tour-preview-box">
+                <div class="tray-pad">
+                  <div class="tray-menu" aria-label="System tray menu preview">
+                    <div class="tray-item active" data-i18n="tour.v4.m1">Open Yahya Drive</div>
+                    <div class="tray-item"><span data-i18n="tour.v4.m2">Drive Y: Connected</span><span>Y:</span></div>
+                    <div class="tray-item" data-i18n="tour.v4.m3">Check for updates</div>
+                    <div class="tray-sep" aria-hidden="true"></div>
+                    <div class="tray-item" data-i18n="tour.v4.m4">Quit</div>
+                  </div>
+                  <div class="update-card">
+                    <span class="update-badge" data-i18n="tour.v4.badge">Up to date</span>
+                    <strong>Yahya Drive v<span data-version>1.1.0</span></strong>
+                    <span data-i18n="tour.v4.note">Updates replace YahyaDrive.exe in place without touching your login or folders.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="tour-caption">
+                <h3 data-i18n="tour.v4.h3">Out of your way until you need it</h3>
+                <p data-i18n="tour.v4.p">Yahya Drive can start quietly in the taskbar corner when Windows boots. Right-click the tray icon to open or disconnect your drive, and update from Settings in one click.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="feat.kicker">Made for Windows</p>
+          <h2 data-i18n="feat.title">Everything you need for daily file storage</h2>
+          <p class="section-desc" data-i18n-html="feat.desc">Built from <a href="https://github.com/daveragos/telegrive">Telegrive</a> and shaped for Windows PCs so everyday storage stays fast, tidy, and easy to understand.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="cap-card">
+            <div class="cap-head">
+              <span class="cap-tag" data-i18n="feat.c1.tag">Portable</span>
+              <h3 data-i18n="feat.c1.title">One file, put it anywhere</h3>
+            </div>
+            <p data-i18n-html="feat.c1.body">Drop <code>YahyaDrive.exe</code> into any folder on your PC or external drive. All settings and saved files stay neatly inside that same folder.</p>
+            <p class="cap-foot" data-i18n="feat.c1.foot">No installer or admin password needed</p>
           </article>
 
-          <article class="card feature-card">
-            <span class="feature-kicker">
-              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-laptop"/></svg>
-              <span data-i18n="win.f2.kicker">File Explorer</span>
-            </span>
-            <h3 data-i18n="win.f2.title">Shows up in This PC like a real drive</h3>
-            <p data-i18n-html="win.f2.body">Turn on drive mode to see <strong>Yahya Drive</strong> right inside File Explorer. Pick your favorite drive letter (like <code>Y:</code>), then open, copy, or save files just like a USB drive.</p>
+          <article class="cap-card">
+            <div class="cap-head">
+              <span class="cap-tag" data-i18n="feat.c2.tag">File Explorer</span>
+              <h3 data-i18n="feat.c2.title">Appears in This PC</h3>
+            </div>
+            <p data-i18n-html="feat.c2.body">Pick your preferred drive letter (like <code>Y:</code>) and browse, copy, or save files directly inside Windows File Explorer.</p>
+            <p class="cap-foot" data-i18n="feat.c2.foot">Includes 1-click 4 GB Explorer limit helper</p>
           </article>
 
-          <article class="card feature-card">
-            <span class="feature-kicker">
-              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-folder-move"/></svg>
-              <span data-i18n="win.f3.kicker">Fast uploads</span>
-            </span>
-            <h3 data-i18n="win.f3.title">Copy and paste (Ctrl+V) to upload</h3>
-            <p data-i18n-html="win.f3.body">Copy any file or folder in File Explorer, press <code>Ctrl+V</code> in Yahya Drive, and it starts uploading right away. Drag-and-drop works too, even for huge videos or archives over 2 GB.</p>
+          <article class="cap-card">
+            <div class="cap-head">
+              <span class="cap-tag" data-i18n="feat.c3.tag">Fast Upload</span>
+              <h3 data-i18n="feat.c3.title">Copy, paste, or drag files</h3>
+            </div>
+            <p data-i18n-html="feat.c3.body">Press <code>Ctrl+V</code> or drag whole folders into Yahya Drive to upload right away, even for multi-gigabyte videos and archives.</p>
+            <p class="cap-foot" data-i18n="feat.c3.foot">Handles files over 2 GB automatically</p>
           </article>
 
-          <article class="card feature-card">
-            <span class="feature-kicker">
-              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>
-              <span data-i18n="win.f4.kicker">Everyday comfort</span>
-            </span>
-            <h3 data-i18n="win.f4.title">Quiet in the tray &amp; 1-click updates</h3>
-            <p data-i18n-html="win.f4.body">Starts quietly in the corner of your taskbar when Windows boots. Right-click the icon to open or disconnect your drive, hover to see upload progress, and update to new versions in one click.</p>
+          <article class="cap-card">
+            <div class="cap-head">
+              <span class="cap-tag" data-i18n="feat.c4.tag">Daily Comfort</span>
+              <h3 data-i18n="feat.c4.title">Runs quietly in the tray</h3>
+            </div>
+            <p data-i18n="feat.c4.body">Can start quietly when Windows boots. Hover the tray icon to check upload progress, or right-click to open or disconnect your drive.</p>
+            <p class="cap-foot" data-i18n="feat.c4.foot">Keeps your taskbar clean</p>
           </article>
 
-          <article class="card feature-card">
-            <span class="feature-kicker">
-              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-sync"/></svg>
-              <span data-i18n="win.f5.kicker">Works with your phone</span>
-            </span>
-            <h3 data-i18n="win.f5.title">Same files on Android, iPhone &amp; Mac</h3>
-            <p data-i18n-html="win.f5.body">Everything you upload from Windows works seamlessly with the official Telegrive app on Android, iPhone, and Mac. Sign in with the same Telegram account and your folders are already there.</p>
+          <article class="cap-card">
+            <div class="cap-head">
+              <span class="cap-tag" data-i18n="feat.c5.tag">Updates</span>
+              <h3 data-i18n="feat.c5.title">1-click update checker</h3>
+            </div>
+            <p data-i18n="feat.c5.body">Check for new versions right inside Settings and update in place. Your login session, settings, and downloaded files stay untouched.</p>
+            <p class="cap-foot" data-i18n="feat.c5.foot">Downloaded directly from GitHub Releases</p>
+          </article>
+
+          <article class="cap-card cap-card-accent">
+            <div class="cap-head">
+              <span class="cap-tag cap-tag-green" data-i18n="feat.c6.tag">Cross-Device</span>
+              <h3 data-i18n="feat.c6.title">Same drive on your phone</h3>
+            </div>
+            <p data-i18n="feat.c6.body">Every folder you upload from Windows shows up on Android, iPhone, and Mac using the official Telegrive app.</p>
+            <p class="cap-foot" data-i18n="feat.c6.foot">Sign in with the same Telegram account</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="install">
+    <section id="security" class="section">
       <div class="container">
         <div class="section-head">
-          <h2 data-i18n="install.title">Ready in three simple steps</h2>
-          <p data-i18n="install.sub">No setup wizard, no admin password, and no extra account to create.</p>
+          <p class="section-kicker" data-i18n="sec.kicker">Clear Privacy Model</p>
+          <h2 data-i18n="sec.title">How your files and login stay private</h2>
+          <p class="section-desc" data-i18n="sec.sub">Because everything lives inside your Yahya Drive folder, here is a plain explanation of what is locked to your PC and what stays as normal files.</p>
         </div>
 
-        <ol class="steps">
-          <li class="card step">
-            <span class="step-num">1</span>
+        <div class="benefit-list">
+          <article class="benefit-row">
+            <div class="benefit-num" aria-hidden="true">01</div>
+            <div class="benefit-content">
+              <h3 data-i18n="sec.r1.title">Your Telegram login is locked to your Windows account</h3>
+              <p data-i18n-html="sec.r1.body">Your sign-in session inside <code>data\</code> is encrypted using built-in Windows protection tied to your user account. If someone copies your folder to another PC, they still cannot log into your Telegram account.</p>
+            </div>
+          </article>
+
+          <article class="benefit-row">
+            <div class="benefit-num" aria-hidden="true">02</div>
+            <div class="benefit-content">
+              <h3 data-i18n="sec.r2.title">Your files stay inside your own private Telegram channel</h3>
+              <p data-i18n="sec.r2.body">Yahya Drive has no external server, no ads, and no analytics. Every upload travels straight from your Windows PC to a private channel that only your Telegram account can see.</p>
+            </div>
+          </article>
+
+          <article class="benefit-row">
+            <div class="benefit-num" aria-hidden="true">03</div>
+            <div class="benefit-content">
+              <h3 data-i18n="sec.r3.title">Normal local folders for speed and easy backup</h3>
+              <p data-i18n-html="sec.r3.body">Your downloaded files (<code>downloads\</code>), small image previews (<code>cache\</code>), and folder list (<code>data\</code>) stay as regular files so browsing stays snappy. If you carry Yahya Drive on a USB stick, lock the USB with BitLocker.</p>
+            </div>
+          </article>
+
+          <article class="benefit-row">
+            <div class="benefit-num" aria-hidden="true">04</div>
+            <div class="benefit-content">
+              <h3 data-i18n="sec.r4.title">Sign out or remove everything anytime</h3>
+              <p data-i18n-html="sec.r4.body">Quit from the tray icon and delete the folder to remove Yahya Drive completely from your PC. You can also end the session remotely anytime from Telegram on your phone (<strong>Settings &rsaquo; Devices</strong>).</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="section-foot-note" data-i18n-html="sec.more">Want full details? Read the <a href="privacy.html">Privacy &amp; Your Data page</a>.</p>
+      </div>
+    </section>
+
+    <section id="install" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="install.kicker">Quick Start Guide</p>
+          <h2 data-i18n="install.title">Ready on Windows in three simple steps</h2>
+          <p class="section-desc" data-i18n="install.sub">No setup wizard, no administrator password, and no new account to register.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-badge" data-i18n="install.b1">Step 1</span>
             <h3 data-i18n="install.s1.title">Put it in its own folder</h3>
-            <p data-i18n-html="install.s1.body">Download <a data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.1.0/YahyaDrive.exe">YahyaDrive.exe</a> and move it into a new folder (for example <code>D:\Yahya Drive\</code>) so everything stays neat in one place.</p>
+            <p data-i18n-html="install.s1.body">Download <a data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.1.0/YahyaDrive.exe">YahyaDrive.exe</a> and move it into a dedicated folder (for example <code>D:\Yahya Drive\</code>) so everything stays neat in one place.</p>
           </li>
-          <li class="card step">
-            <span class="step-num">2</span>
+          <li class="step-card">
+            <span class="step-badge" data-i18n="install.b2">Step 2</span>
             <h3 data-i18n="install.s2.title">Sign in with Telegram</h3>
-            <p data-i18n-html="install.s2.body">Open <code>YahyaDrive.exe</code> and sign in using your phone number or QR code. Yahya Drive will create a private Telegram channel that only you can see.</p>
+            <p data-i18n-html="install.s2.body">Open <code>YahyaDrive.exe</code> and sign in using your phone number or QR code. Yahya Drive creates a private Telegram channel that only you can see.</p>
           </li>
-          <li class="card step">
-            <span class="step-num">3</span>
+          <li class="step-card">
+            <span class="step-badge" data-i18n="install.b3">Step 3</span>
             <h3 data-i18n="install.s3.title">Start saving your files</h3>
-            <p data-i18n-html="install.s3.body">Drag files into the window, press <code>Ctrl+V</code>, or turn on <strong>Settings › Drive in File Explorer</strong> to use it like a regular disk in This PC.</p>
+            <p data-i18n-html="install.s3.body">Drag files into the window, press <code>Ctrl+V</code>, or turn on <strong>Settings &rsaquo; Drive in File Explorer</strong> to use it like a regular disk in This PC.</p>
           </li>
         </ol>
 
-        <details class="note-box">
-          <summary data-i18n="install.smartscreen.q">Why does Windows say "Windows protected your PC"?</summary>
-          <p data-i18n-html="install.smartscreen.a">Yahya Drive is a free community project and doesn't pay for a commercial Microsoft signing certificate, so Windows may show a warning on new releases. Click <strong>More info</strong> → <strong>Run anyway</strong> to open it. All source code is public on <a href="https://github.com/binolus/yahya-drive">GitHub</a> if you want to inspect it.</p>
-        </details>
+        <aside class="warn-note" aria-label="Windows SmartScreen note">
+          <h3 data-i18n="install.smartscreen.q">About the "Windows protected your PC" message</h3>
+          <p data-i18n-html="install.smartscreen.a">Yahya Drive is a free community project without a paid commercial Microsoft signing certificate, so Windows may show a SmartScreen warning on new releases. Click <strong>More info</strong> then <strong>Run anyway</strong> to open it. All source code is public on <a href="https://github.com/binolus/yahya-drive">GitHub</a> if you want to review it.</p>
+        </aside>
+
+        <div class="download-box">
+          <div>
+            <h3 data-i18n="dlbox.title">Ready to try Yahya Drive on Windows?</h3>
+            <p>
+              <span data-i18n="dlbox.sub">One portable file for Windows 10 &amp; 11 (64-bit)</span> ·
+              <span data-size="exe">50.4&nbsp;MB</span> ·
+              <span data-i18n="hero.version">Version</span> <span data-version>1.1.0</span>
+            </p>
+          </div>
+          <div class="download-box-actions">
+            <a class="btn btn-primary btn-lg" data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.1.0/YahyaDrive.exe">
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg>
+              <span data-i18n="dlbox.cta">Download YahyaDrive.exe</span>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/binolus/yahya-drive">
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-github"/></svg>
+              <span data-i18n="dlbox.github">Source on GitHub</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="security">
-      <div class="container">
+    <section id="faq" class="section">
+      <div class="container faq-container">
         <div class="section-head">
-          <h2 data-i18n="sec.title">Your files stay private — here's how</h2>
-          <p data-i18n-html="sec.sub">Because everything lives inside your Yahya Drive folder, here's a plain look at what's locked to your PC and what's stored as normal files.</p>
-        </div>
-
-        <div class="security-grid">
-          <article class="card sec-card">
-            <span class="sec-badge enc" data-i18n="sec.enc.badge">Locked to your Windows account</span>
-            <h3 data-i18n="sec.enc.title">Your Telegram login</h3>
-            <p data-i18n-html="sec.enc.body">Your Telegram sign-in session is encrypted and tied directly to your Windows user account on this PC.</p>
-            <ul>
-              <li data-i18n-html="sec.enc.l1">Stored securely inside <code>data\</code> with Windows built-in protection.</li>
-              <li data-i18n-html="sec.enc.l2">If someone copies your folder to another PC, they still cannot log into your Telegram account.</li>
-              <li data-i18n="sec.enc.l3">You can sign out remotely anytime from Telegram on your phone (Settings → Devices).</li>
-            </ul>
-          </article>
-
-          <article class="card sec-card">
-            <span class="sec-badge plain" data-i18n="sec.plain.badge">Normal files in your folder</span>
-            <h3 data-i18n="sec.plain.title">File list, settings &amp; downloads</h3>
-            <p data-i18n="sec.plain.body">Your folder names, app settings, image previews, and downloaded files stay as regular files so the app stays fast and easy to back up.</p>
-            <ul>
-              <li data-i18n-html="sec.plain.l1"><code>downloads\</code> — files you saved to your PC</li>
-              <li data-i18n-html="sec.plain.l2"><code>cache\</code> — small photo thumbnails for quick browsing</li>
-              <li data-i18n-html="sec.plain.l3"><code>data\</code> — your folder list and app preferences</li>
-              <li data-i18n="sec.plain.l4">Tip: if you keep Yahya Drive on a USB flash drive, lock the USB with BitLocker.</li>
-            </ul>
-          </article>
-        </div>
-
-        <p class="cta-meta" style="margin-top: 20px;" data-i18n-html="sec.more">Want more details? Read the <a href="privacy.html">Privacy &amp; Data page</a>.</p>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="section-head">
+          <p class="section-kicker" data-i18n="faq.kicker">Questions &amp; Answers</p>
           <h2 data-i18n="faq.title">Common questions</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-item">
             <summary data-i18n="faq.q1">How do I update without losing my files or login?</summary>
-            <p data-i18n-html="faq.a1">Open <strong>Settings › About</strong> inside Yahya Drive and click <strong>Check for updates</strong> — when a new version is out, click <strong>Update &amp; restart</strong>. You can also update manually by quitting from the tray icon and replacing <code>YahyaDrive.exe</code>. Your files and login stay untouched.</p>
+            <div class="faq-body">
+              <p data-i18n-html="faq.a1">Open <strong>Settings &rsaquo; About</strong> inside Yahya Drive and click <strong>Check for updates</strong>. When a new version is ready, click <strong>Update &amp; restart</strong>. You can also update manually by quitting from the tray icon and replacing <code>YahyaDrive.exe</code>. Your files and login stay untouched.</p>
+            </div>
           </details>
 
           <details class="faq-item">
             <summary data-i18n="faq.q2">Can anyone else see my files?</summary>
-            <p data-i18n-html="faq.a2">No. Your files are stored inside a private channel on your own Telegram account. Yahya Drive has no external server, no ads, and no tracking — your PC talks straight to Telegram.</p>
+            <div class="faq-body">
+              <p data-i18n="faq.a2">No. Your files are stored inside a private channel on your own Telegram account. Yahya Drive has no external server, no ads, and no tracking, so your PC talks directly to Telegram.</p>
+            </div>
           </details>
 
           <details class="faq-item">
             <summary data-i18n="faq.q3">Can I open the same files on Android, iPhone, or Mac?</summary>
-            <p data-i18n-html="faq.a3">Yes! Install the official <a href="https://daveragos.github.io/telegrive/">Telegrive</a> app on your phone or Mac and sign in with the same Telegram account. All your folders and files stay in sync.</p>
+            <div class="faq-body">
+              <p data-i18n-html="faq.a3">Yes. Install the official <a href="https://daveragos.github.io/telegrive/">Telegrive</a> app on your phone or Mac and sign in with the same Telegram account. All your folders and files stay in sync.</p>
+            </div>
           </details>
 
           <details class="faq-item">
             <summary data-i18n="faq.q4">What if my file is bigger than 2 GB?</summary>
-            <p data-i18n-html="faq.a4">No problem. Yahya Drive automatically splits large files when uploading and puts them back together when you download or watch them — you don't have to do anything extra.</p>
+            <div class="faq-body">
+              <p data-i18n="faq.a4">No problem. Yahya Drive splits large files automatically when uploading and puts them back together when you download or open them, with no extra steps needed.</p>
+            </div>
           </details>
 
           <details class="faq-item">
             <summary data-i18n="faq.q5">Why can't File Explorer open a file larger than 50 MB?</summary>
-            <p data-i18n-html="faq.a5">Windows sets a default 50 MB limit on network drives. You can raise it to 4 GB with one click under <strong>Settings › Drive in File Explorer › Allow files up to 4 GB</strong>, or open large files directly inside the Yahya Drive window.</p>
+            <div class="faq-body">
+              <p data-i18n-html="faq.a5">Windows sets a default 50 MB limit on network drives. You can raise it to 4 GB with one click under <strong>Settings &rsaquo; Drive in File Explorer &rsaquo; Allow files up to 4 GB</strong>, or open large files directly inside the Yahya Drive window.</p>
+            </div>
           </details>
         </div>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="card feedback-box">
+        <div class="feedback-box">
           <div>
-            <h2 data-i18n="fb.title">Found a problem or have an idea?</h2>
-            <p data-i18n="fb.sub">Have a suggestion to make Yahya Drive even better, or ran into an issue on your PC? Let us know on GitHub.</p>
+            <h3 data-i18n="fb.title">Found a problem or have an idea?</h3>
+            <p data-i18n="fb.sub">Have a suggestion to make Yahya Drive better, or ran into an issue on your PC? Share it on GitHub.</p>
           </div>
           <div class="feedback-actions">
-            <a class="btn btn-primary" href="https://github.com/binolus/yahya-drive/issues/new?template=bug_report.yml">
+            <a class="btn btn-primary btn-sm" href="https://github.com/binolus/yahya-drive/issues/new?template=bug_report.yml">
               <svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-bug"/></svg>
               <span data-i18n="fb.bug">Report a problem</span>
             </a>
-            <a class="btn btn-ghost" href="https://github.com/binolus/yahya-drive/issues/new?template=feature_request.yml">
+            <a class="btn btn-secondary btn-sm" href="https://github.com/binolus/yahya-drive/issues/new?template=feature_request.yml">
               <span data-i18n="fb.feat">Suggest a feature</span>
             </a>
           </div>
@@ -385,13 +655,17 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <div class="footer-top">
-        <a class="brand" href="./" aria-label="Yahya Drive home">
-          <img src="assets/brand/mark-96.png" alt="" width="24" height="24">
-          <span>Yahya Drive</span>
-        </a>
+        <div class="footer-brand">
+          <img src="assets/brand/mark-96.png" alt="" width="34" height="34" class="brand-icon">
+          <div>
+            <p class="footer-title">Yahya Drive</p>
+            <p class="footer-sub" data-i18n="foot.sub">Free portable Telegram cloud drive for Windows</p>
+          </div>
+        </div>
+
         <nav class="footer-links" aria-label="Footer">
           <a data-dl="exe" data-i18n="foot.download" href="https://github.com/binolus/yahya-drive/releases/download/v1.1.0/YahyaDrive.exe">Download</a>
           <a href="https://github.com/binolus/yahya-drive/releases" data-i18n="foot.releases">Releases</a>
@@ -402,9 +676,8 @@
           <a href="https://github.com/daveragos/telegrive" data-i18n="foot.upstream">Telegrive</a>
         </nav>
       </div>
-      <p class="fine" data-i18n-html="foot.fine">
-        Yahya Drive is a free, independent Windows edition based on <a href="https://github.com/daveragos/telegrive">Telegrive</a> (© <span data-year>2026</span> Dawit Beyene), maintained by Binolus. Not made by or affiliated with Telegram. Open source under <a href="https://github.com/binolus/yahya-drive/blob/main/LICENSE">GNU GPL v3.0</a>.
-      </p>
+
+      <p class="footer-fine" data-i18n-html="foot.fine">Yahya Drive is a free, independent Windows edition based on <a href="https://github.com/daveragos/telegrive">Telegrive</a> (&copy; <span data-year>2026</span> Dawit Beyene), maintained by Binolus. Not made by or affiliated with Telegram. Open source under <a href="https://github.com/binolus/yahya-drive/blob/main/LICENSE">GNU GPL v3.0</a>.</p>
     </div>
   </footer>
 </body>
