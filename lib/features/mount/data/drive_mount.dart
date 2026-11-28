@@ -4,18 +4,37 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
+import '../../../core/config/app_config.dart';
+
 /// Mounting the drive's WebDAV address with what each system has built
 /// in: Finder's own WebDAV client on a Mac, the WebClient service behind
 /// a drive letter on Windows, and GVfs on Linux. Nothing is installed.
 abstract final class DriveMount {
+  /// Windows drive letters the person may choose (`D` through `Z`).
+  static const List<String> selectableLetters = [
+    'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+    'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W',
+    'X', 'Y', 'Z',
+  ];
+
+  /// Normalizes a user-supplied drive letter (`y`, `Y:`, `Y:\`) to a single
+  /// uppercase letter in `D`..`Z`, or null for Automatic / invalid input.
+  static String? normalizeLetter(String? raw) {
+    if (raw == null) return null;
+    final clean = raw.trim().toUpperCase().replaceAll(':', '').replaceAll('\\', '');
+    if (clean.length != 1) return null;
+    return selectableLetters.contains(clean) ? clean : null;
+  }
+
   /// Mounts [address] and answers where it shows: a folder under /Volumes,
   /// a drive letter, or the GVfs address a Linux file manager opens.
-  static Future<String> mount(Uri address) async {
+  static Future<String> mount(Uri address, {String? preferredLetter}) async {
     final url = address.toString();
     if (Platform.isMacOS) return _mountOnMac(address);
     if (Platform.isWindows) {
-      final letter = await _freeLetter();
+      final letter = await _pickLetter(preferredLetter);
       await _run('net', ['use', '$letter:', url.replaceAll(RegExp(r'/$'), ''), '/persistent:no']);
+      await setWindowsDriveLabel(address);
     } else if (Platform.isLinux) {
       await _run('gio', ['mount', _davUrl(address)]);
     }
@@ -122,6 +141,57 @@ abstract final class DriveMount {
       if (!await Directory('$letter:\\').exists()) return letter;
     }
     throw const FileSystemException('No drive letter is free');
+  }
+
+  /// Picks [preferredLetter] when set and free, otherwise the first free letter.
+  static Future<String> _pickLetter(String? preferredLetter) async {
+    final chosen = normalizeLetter(preferredLetter);
+    if (chosen == null) return _freeLetter();
+    if (await Directory('$chosen:\\').exists()) {
+      throw FileSystemException(
+        'Drive $chosen: is already in use. Choose another letter or Automatic.',
+      );
+    }
+    return chosen;
+  }
+
+  /// Drive letters currently occupied on Windows (`D`..`Z`).
+  static Future<Set<String>> usedWindowsLetters() async {
+    if (!Platform.isWindows) return const {};
+    final used = <String>{};
+    for (final letter in selectableLetters) {
+      if (await Directory('$letter:\\').exists()) used.add(letter);
+    }
+    return used;
+  }
+
+  /// Registry keys under Explorer's `MountPoints2` where Windows looks up
+  /// `_LabelFromReg` for a WebClient drive mapped to [address].
+  @visibleForTesting
+  static List<String> windowsMountPoints2Keys(Uri address) {
+    final segments = address.pathSegments.where((s) => s.isNotEmpty).join('#');
+    final hostPort = '${address.host}@${address.port}';
+    const base = r'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2';
+    return [
+      '$base\\##$hostPort#$segments',
+      '$base\\##$hostPort#DavWWWRoot#$segments',
+    ];
+  }
+
+  /// Sets a friendly label (`Yahya Drive`) in File Explorer's This PC for
+  /// the mounted WebDAV drive via `MountPoints2\_LabelFromReg`.
+  static Future<void> setWindowsDriveLabel(
+    Uri address, {
+    String label = AppConfig.appName,
+  }) async {
+    if (!Platform.isWindows) return;
+    for (final key in windowsMountPoints2Keys(address)) {
+      try {
+        await _run('reg', ['add', key, '/v', '_LabelFromReg', '/t', 'REG_SZ', '/d', label, '/f']);
+      } catch (e) {
+        debugPrint('[Mount] Could not set Explorer label ($key): $e');
+      }
+    }
   }
 
   static Future<String> _run(String command, List<String> args) async {

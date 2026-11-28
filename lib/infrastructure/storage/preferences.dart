@@ -84,6 +84,16 @@ class Preferences {
   bool get mountAtStart => _prefs.getBool('mount_at_start') ?? false;
   Future<void> setMountAtStart(bool on) => _prefs.setBool('mount_at_start', on);
 
+  /// Preferred Windows WebDAV drive letter (`D`..`Z`), or null for automatic.
+  String? get mountDriveLetter => _prefs.getString('mount_drive_letter');
+  Future<void> setMountDriveLetter(String? letter) {
+    final clean = letter?.trim().toUpperCase().replaceAll(':', '').replaceAll('\\', '');
+    if (clean == null || clean.length != 1 || clean.codeUnitAt(0) < 0x44 || clean.codeUnitAt(0) > 0x5A) {
+      return _prefs.remove('mount_drive_letter');
+    }
+    return _prefs.setString('mount_drive_letter', clean);
+  }
+
   bool get appLock => _prefs.getBool('app_lock') ?? false;
   Future<void> setAppLock(bool on) => _prefs.setBool('app_lock', on);
 

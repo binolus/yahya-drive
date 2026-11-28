@@ -50,13 +50,29 @@ class DriveMountController extends Notifier<MountState> {
     state = MountState(busy: true, place: state.place);
     try {
       final address = await _server.start();
-      final place = await DriveMount.mountedAt(address) ?? await DriveMount.mount(address);
+      final existing = await DriveMount.mountedAt(address);
+      final String place;
+      if (existing != null) {
+        await DriveMount.setWindowsDriveLabel(address);
+        place = existing;
+      } else {
+        final preferred = ref.read(preferencesProvider).mountDriveLetter;
+        place = await DriveMount.mount(address, preferredLetter: preferred);
+      }
       state = MountState(place: place);
       return place;
     } catch (_) {
       state = const MountState();
       rethrow;
     }
+  }
+
+  /// Remounts the drive so a newly chosen Windows drive letter takes effect.
+  Future<String> remount() async {
+    if (state.mounted || _server.running) {
+      await unmount();
+    }
+    return mount();
   }
 
   /// Unmounts the drive and stops serving it.

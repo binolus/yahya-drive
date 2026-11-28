@@ -74,6 +74,28 @@ class DriveMountSection extends ConsumerWidget {
                 trailing: Icon(Icons.folder_open_outlined, color: colors.text3),
                 onTap: () => FileManager.open(Platform.isWindows ? '$place\\' : place),
               ),
+            if (Platform.isWindows)
+              ListTile(
+                title: const Text('Drive letter'),
+                subtitle: Text(
+                  prefs.mountDriveLetter == null
+                      ? 'Automatic (first free letter) · Shown as Yahya Drive in This PC'
+                      : 'Always mount as ${prefs.mountDriveLetter}: · Shown as Yahya Drive in This PC',
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      prefs.mountDriveLetter == null ? 'Auto' : '${prefs.mountDriveLetter}:',
+                      style: context.text.bodyMedium?.copyWith(color: colors.text2),
+                    ),
+                    const SizedBox(width: Space.xs),
+                    Icon(Icons.chevron_right_rounded, color: colors.text3),
+                  ],
+                ),
+                enabled: !mount.busy,
+                onTap: () => _chooseDriveLetter(context, ref, mount),
+              ),
             SwitchListTile(
               title: const Text('Show it whenever Yahya Drive starts'),
               value: prefs.mountAtStart,
@@ -135,4 +157,86 @@ class DriveMountSection extends ConsumerWidget {
     FileSystemException(:final message) => message,
     _ => '$e',
   };
+
+  Future<void> _chooseDriveLetter(
+    BuildContext context,
+    WidgetRef ref,
+    MountState mount,
+  ) async {
+    final prefs = ref.read(preferencesProvider);
+    final currentPref = prefs.mountDriveLetter;
+    final activeLetter = DriveMount.normalizeLetter(mount.place);
+    final used = await DriveMount.usedWindowsLetters();
+    if (!context.mounted) return;
+
+    const autoSentinel = '__auto__';
+    final picked = await showDialog<String>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('Drive letter'),
+        children: [
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(context, autoSentinel),
+            child: Row(
+              children: [
+                Icon(
+                  currentPref == null ? Icons.radio_button_checked : Icons.radio_button_off,
+                  size: 18,
+                ),
+                const SizedBox(width: Space.s),
+                const Text('Automatic (first free letter)'),
+              ],
+            ),
+          ),
+          for (final letter in DriveMount.selectableLetters)
+            Builder(
+              builder: (context) {
+                final inUseByOther = used.contains(letter) && letter != activeLetter;
+                final selected = currentPref == letter;
+                return SimpleDialogOption(
+                  onPressed: inUseByOther ? null : () => Navigator.pop(context, letter),
+                  child: Row(
+                    children: [
+                      Icon(
+                        selected ? Icons.radio_button_checked : Icons.radio_button_off,
+                        size: 18,
+                        color: inUseByOther ? context.colors.text3 : null,
+                      ),
+                      const SizedBox(width: Space.s),
+                      Text(
+                        inUseByOther
+                            ? '$letter: (in use)'
+                            : letter == activeLetter
+                                ? '$letter: (current)'
+                                : '$letter:',
+                        style: inUseByOther
+                            ? context.text.bodyMedium?.copyWith(color: context.colors.text3)
+                            : null,
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+        ],
+      ),
+    );
+    if (picked == null) return;
+
+    final nextLetter = picked == autoSentinel ? null : picked;
+    if (nextLetter == currentPref) return;
+    await prefs.setMountDriveLetter(nextLetter);
+    ref.invalidate(preferencesProvider);
+
+    if (mount.mounted && nextLetter != null && nextLetter != activeLetter) {
+      try {
+        await ref.read(driveMountProvider.notifier).remount();
+      } catch (e) {
+        debugPrint('[Mount] Remount failed: $e');
+        if (context.mounted) {
+          showSnack(context, 'Couldn\'t switch drive letter: ${_reason(e)}');
+        }
+      }
+    }
+  }
 }

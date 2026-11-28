@@ -30,4 +30,22 @@ The command completed successfully.
     expect(DriveMount.windowsDriveLetter(listing, address), 'T:');
     expect(DriveMount.windowsDriveLetter(listing, Uri.parse('http://127.0.0.1:1/other/Telegrive/')), isNull);
   });
+
+  test('normalizes selectable Windows drive letters (D..Z)', () {
+    expect(DriveMount.normalizeLetter('y'), 'Y');
+    expect(DriveMount.normalizeLetter('Y:'), 'Y');
+    expect(DriveMount.normalizeLetter(r'z:\'), 'Z');
+    expect(DriveMount.normalizeLetter('C'), isNull);
+    expect(DriveMount.normalizeLetter('A:'), isNull);
+    expect(DriveMount.normalizeLetter(''), isNull);
+    expect(DriveMount.normalizeLetter(null), isNull);
+  });
+
+  test('builds MountPoints2 registry keys for Explorer drive label', () {
+    final keys = DriveMount.windowsMountPoints2Keys(address);
+    expect(keys, [
+      r'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2\##127.0.0.1@50221#YrXrJpOKRPLmmH_Ejx5-152s#Telegrive',
+      r'HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2\##127.0.0.1@50221#DavWWWRoot#YrXrJpOKRPLmmH_Ejx5-152s#Telegrive',
+    ]);
+  });
 }
