@@ -1,13 +1,16 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// The files on the system clipboard, as Copy in Finder leaves them, for
-/// Paste to upload. Only a Mac answers; elsewhere the clipboard holds none.
+/// The files on the system clipboard, as Copy in Finder or File Explorer
+/// leaves them, for Paste to upload. Supported on macOS and Windows.
 abstract final class ClipboardFiles {
   static const _channel = MethodChannel('telegrive/clipboard');
 
   /// Whether this computer's clipboard can be read for files.
-  static bool get supported => !kIsWeb && defaultTargetPlatform == TargetPlatform.macOS;
+  static bool get supported =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.macOS ||
+          defaultTargetPlatform == TargetPlatform.windows);
 
   /// The paths of the files and folders copied, in the order they were.
   static Future<List<String>> read() async {

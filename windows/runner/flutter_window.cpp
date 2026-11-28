@@ -1,8 +1,47 @@
 #include "flutter_window.h"
 
+#include <shellapi.h>
+
 #include <optional>
+#include <string>
+#include <vector>
+
+#include <flutter/standard_method_codec.h>
 
 #include "flutter/generated_plugin_registrant.h"
+#include "utils.h"
+
+namespace {
+
+flutter::EncodableList ReadClipboardFiles(HWND hwnd) {
+  flutter::EncodableList paths;
+  if (!IsClipboardFormatAvailable(CF_HDROP)) {
+    return paths;
+  }
+  if (!OpenClipboard(hwnd)) {
+    return paths;
+  }
+  HANDLE data = GetClipboardData(CF_HDROP);
+  if (data) {
+    HDROP drop = static_cast<HDROP>(data);
+    UINT count = DragQueryFileW(drop, 0xFFFFFFFF, nullptr, 0);
+    for (UINT i = 0; i < count; ++i) {
+      UINT len = DragQueryFileW(drop, i, nullptr, 0);
+      if (len == 0) continue;
+      std::wstring wide(len + 1, L'\0');
+      if (DragQueryFileW(drop, i, wide.data(), len + 1) > 0) {
+        std::string utf8 = Utf8FromUtf16(wide.c_str());
+        if (!utf8.empty()) {
+          paths.emplace_back(utf8);
+        }
+      }
+    }
+  }
+  CloseClipboard();
+  return paths;
+}
+
+}  // namespace
 
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
     : project_(project) {}
@@ -25,6 +64,21 @@ bool FlutterWindow::OnCreate() {
     return false;
   }
   RegisterPlugins(flutter_controller_->engine());
+  clipboard_channel_ =
+      std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+          flutter_controller_->engine()->messenger(), "telegrive/clipboard",
+          &flutter::StandardMethodCodec::GetInstance());
+  clipboard_channel_->SetMethodCallHandler(
+      [this](const flutter::MethodCall<flutter::EncodableValue>& call,
+             std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>>
+                 result) {
+        if (call.method_name() == "files") {
+          result->Success(
+              flutter::EncodableValue(ReadClipboardFiles(GetHandle())));
+        } else {
+          result->NotImplemented();
+        }
+      });
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   // Visibility is controlled by DesktopWindow.open via window_manager so
@@ -35,6 +89,7 @@ bool FlutterWindow::OnCreate() {
 }
 
 void FlutterWindow::OnDestroy() {
+  clipboard_channel_ = nullptr;
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
   }

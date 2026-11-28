@@ -32,9 +32,15 @@ void main() {
     expect(await ClipboardFiles.read(), ['/Users/me/a.pdf', '/Users/me/Photos']);
   });
 
-  test('elsewhere the clipboard holds no files', () async {
+  test('Windows reads the files copied from File Explorer', () async {
     debugDefaultTargetPlatformOverride = TargetPlatform.windows;
-    copied = ['C:/a.pdf'];
+    copied = [r'C:\Users\me\a.pdf', '', r'D:\Photos'];
+    expect(await ClipboardFiles.read(), [r'C:\Users\me\a.pdf', r'D:\Photos']);
+  });
+
+  test('elsewhere the clipboard holds no files', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    copied = ['/home/me/a.pdf'];
     expect(await ClipboardFiles.read(), isEmpty);
   });
 
@@ -53,13 +59,23 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('Paste with nothing copied says how to paste files', (tester) async {
+  testWidgets('Paste with nothing copied says how to paste files on macOS', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
     await pump(tester, const Focus(autofocus: true, child: Text('page')));
     await tester.pump();
 
     await paste(tester);
     expect(find.textContaining('Copy files in Finder'), findsOneWidget);
+    debugDefaultTargetPlatformOverride = null;
+  });
+
+  testWidgets('Paste with nothing copied says how to paste files on Windows', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    await pump(tester, const Focus(autofocus: true, child: Text('page')));
+    await tester.pump();
+
+    await paste(tester);
+    expect(find.textContaining('Copy files in File Explorer'), findsOneWidget);
     debugDefaultTargetPlatformOverride = null;
   });
 

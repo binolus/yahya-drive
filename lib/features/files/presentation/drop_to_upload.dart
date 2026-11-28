@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:desktop_drop/desktop_drop.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -52,7 +53,8 @@ class _DropToUploadState extends ConsumerState<DropToUpload> {
     final paths = await ClipboardFiles.read();
     if (!mounted) return;
     if (paths.isEmpty) {
-      showSnack(context, 'Nothing to paste. Copy files in Finder, then paste them here to upload them.');
+      final manager = defaultTargetPlatform == TargetPlatform.macOS ? 'Finder' : 'File Explorer';
+      showSnack(context, 'Nothing to paste. Copy files in $manager, then paste them here to upload them.');
       return;
     }
     await _upload(paths);
