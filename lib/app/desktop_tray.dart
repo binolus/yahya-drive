@@ -9,7 +9,12 @@ import 'package:tray_manager/tray_manager.dart';
 import 'package:window_manager/window_manager.dart';
 
 import '../core/platform/app_platform.dart';
+import '../core/platform/file_manager.dart';
 import '../features/backup/data/watched_folders.dart';
+import '../features/drive/data/drive_session.dart';
+import '../features/mount/data/drive_mount_controller.dart';
+import '../features/transfers/data/transfer_queue.dart';
+import '../infrastructure/database/tables.dart';
 import '../infrastructure/storage/preferences.dart';
 import 'router.dart';
 
@@ -28,8 +33,19 @@ final desktopTrayProvider = Provider<void>((ref) {
   final tray = DesktopTray._(ref, keepRunning: keepRunning);
   ref.onDispose(tray._stop);
   ref.listen<bool>(watchedFoldersProvider.select((s) => s.paused), (_, _) => unawaited(tray._setMenu()));
+  ref.listen<bool>(driveSessionProvider.select((s) => s != null), (_, _) => unawaited(tray._setMenu()));
+  ref.listen<MountState>(driveMountProvider, (_, _) {
+    unawaited(tray._setMenu());
+    unawaited(tray._setTooltip());
+  });
+  ref.listen<TrayTransferSnapshot>(
+    transferQueueProvider.select(DesktopTray.transferSnapshot),
+    (_, _) => unawaited(tray._setTooltip()),
+  );
   unawaited(tray._start());
 });
+
+typedef TrayTransferSnapshot = ({int uploads, int downloads, int percent, int paused});
 
 class DesktopTray with TrayListener, WindowListener {
   DesktopTray._(this._ref, {required this.keepRunning});
@@ -55,8 +71,8 @@ class DesktopTray with TrayListener, WindowListener {
     trayManager.addListener(this);
     try {
       await trayManager.setIcon(_icon, isTemplate: Platform.isMacOS);
-      if (!Platform.isLinux) await trayManager.setToolTip('Yahya Drive');
       _iconUp = true;
+      await _setTooltip();
       await _setMenu();
     } catch (e) {
       // A Linux desktop without a tray: closing then quits, so the app
@@ -74,13 +90,74 @@ class DesktopTray with TrayListener, WindowListener {
     _iconUp = false;
   }
 
+  /// Compact transfer summary for equality-based tooltip updates.
+  static TrayTransferSnapshot transferSnapshot(TransfersState state) {
+    final active = state.active;
+    var uploads = 0;
+    var downloads = 0;
+    for (final item in active) {
+      if (item.kind == TransferKind.upload) {
+        uploads++;
+      } else {
+        downloads++;
+      }
+    }
+    final percent = active.isEmpty ? 0 : (state.activeProgress.clamp(0.0, 1.0) * 100).round();
+    return (uploads: uploads, downloads: downloads, percent: percent, paused: state.pausedCount);
+  }
+
+  /// Tray tooltip text, kept well under Windows' 127-character `szTip` limit.
+  static String tooltipFor(TrayTransferSnapshot snapshot, {String? mountedPlace}) {
+    final total = snapshot.uploads + snapshot.downloads;
+    if (total > 0) {
+      if (snapshot.uploads > 0 && snapshot.downloads > 0) {
+        return 'Yahya Drive · ${snapshot.uploads} up, ${snapshot.downloads} down (${snapshot.percent}%)';
+      }
+      if (snapshot.uploads > 0) {
+        final noun = snapshot.uploads == 1 ? 'file' : 'files';
+        return 'Yahya Drive · Uploading ${snapshot.uploads} $noun (${snapshot.percent}%)';
+      }
+      final noun = snapshot.downloads == 1 ? 'file' : 'files';
+      return 'Yahya Drive · Downloading ${snapshot.downloads} $noun (${snapshot.percent}%)';
+    }
+    if (snapshot.paused > 0) {
+      final noun = snapshot.paused == 1 ? 'transfer' : 'transfers';
+      return 'Yahya Drive · ${snapshot.paused} $noun paused';
+    }
+    if (mountedPlace != null && mountedPlace.isNotEmpty) {
+      return 'Yahya Drive · Mounted at $mountedPlace';
+    }
+    return 'Yahya Drive';
+  }
+
+  Future<void> _setTooltip() async {
+    if (!_iconUp || _stopped || Platform.isLinux) return;
+    final snapshot = transferSnapshot(_ref.read(transferQueueProvider));
+    final place = _ref.read(driveMountProvider).place;
+    await trayManager.setToolTip(tooltipFor(snapshot, mountedPlace: place));
+  }
+
   Future<void> _setMenu() async {
     if (!_iconUp || _stopped) return;
     final paused = _ref.read(watchedFoldersProvider).paused;
+    final signedIn = _ref.read(driveSessionProvider) != null;
+    final mount = _ref.read(driveMountProvider);
     await trayManager.setContextMenu(
       Menu(
         items: [
           MenuItem(key: 'open', label: 'Open Yahya Drive'),
+          if (signedIn) ...[
+            MenuItem.separator(),
+            if (mount.place case final place?)
+              MenuItem(key: 'open_drive', label: 'Open Drive ($place)'),
+            MenuItem(
+              key: 'toggle_mount',
+              label: mount.busy
+                  ? (mount.mounted ? 'Unmounting Drive…' : 'Mounting Drive…')
+                  : (mount.mounted ? 'Unmount Drive' : 'Mount Drive'),
+              disabled: mount.busy,
+            ),
+          ],
           MenuItem.separator(),
           MenuItem(key: 'pause', label: paused ? 'Resume folder sync' : 'Pause folder sync'),
           MenuItem.separator(),
@@ -165,9 +242,24 @@ class DesktopTray with TrayListener, WindowListener {
   @override
   void onTrayMenuItemClick(MenuItem menuItem) {
     final folders = _ref.read(watchedFoldersProvider.notifier);
+    final mount = _ref.read(driveMountProvider);
+    final mountController = _ref.read(driveMountProvider.notifier);
     switch (menuItem.key) {
       case 'open':
         unawaited(show());
+      case 'open_drive':
+        if (mount.place case final place?) {
+          unawaited(FileManager.open(Platform.isWindows ? '$place\\' : place));
+        }
+      case 'toggle_mount':
+        if (!mount.busy) {
+          unawaited(
+            (mount.mounted ? mountController.unmount() : mountController.mount()).then<void>(
+              (_) {},
+              onError: (Object e) => debugPrint('[Tray] Mount toggle failed: $e'),
+            ),
+          );
+        }
       case 'pause':
         unawaited(_ref.read(watchedFoldersProvider).paused ? folders.resume() : folders.pause());
       case 'quit':
