@@ -12,6 +12,7 @@
 #include <shellapi.h>
 
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <cwchar>
 #include <string>
@@ -192,12 +193,50 @@ void RemoveOldVersions(const std::wstring& runtime, const std::wstring& keep) {
   FindClose(find);
 }
 
+void WaitForPid(DWORD pid) {
+  if (pid == 0) return;
+  HANDLE proc = OpenProcess(SYNCHRONIZE, FALSE, pid);
+  if (!proc) return;
+  WaitForSingleObject(proc, 20000);
+  CloseHandle(proc);
+}
+
+bool ParsePid(const wchar_t* text, DWORD* out) {
+  if (!text || !*text) return false;
+  wchar_t* end = nullptr;
+  unsigned long value = std::wcstoul(text, &end, 10);
+  if (end == text || *end != L'\0' || value == 0) return false;
+  *out = static_cast<DWORD>(value);
+  return true;
+}
+
 }  // namespace
 
 int APIENTRY wWinMain(HINSTANCE, HINSTANCE, wchar_t*, int) {
   const std::wstring self = ModulePath();
   const std::wstring home = DirName(self);
   const std::wstring runtime = home + L"\\runtime";
+
+  int argc = 0;
+  wchar_t** argv = CommandLineToArgvW(GetCommandLineW(), &argc);
+  bool hidden = false;
+  DWORD waitPid = 0;
+  std::vector<std::wstring> passArgs;
+  for (int i = 1; argv && i < argc; i++) {
+    if (std::wcscmp(argv[i], L"--wait-pid") == 0 && i + 1 < argc) {
+      ParsePid(argv[++i], &waitPid);
+      continue;
+    }
+    if (std::wcscmp(argv[i], L"--hidden") == 0) hidden = true;
+    passArgs.emplace_back(argv[i]);
+  }
+  if (argv) LocalFree(argv);
+
+  // When started by an in-app update, wait for the old app process to finish
+  // flushing TDLib and unmounting WebDAV before cleaning up and launching.
+  if (waitPid != 0) WaitForPid(waitPid);
+  DeleteFileW((self + L".old").c_str());
+  DeleteFileW((self + L".new").c_str());
 
   HANDLE file = CreateFileW(self.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
   if (file == INVALID_HANDLE_VALUE) {
@@ -213,16 +252,6 @@ int APIENTRY wWinMain(HINSTANCE, HINSTANCE, wchar_t*, int) {
   const std::wstring target = runtime + L"\\" + payload.version;
   const std::wstring app = target + L"\\" + kAppExe;
 
-  int argc = 0;
-  wchar_t** argv = CommandLineToArgvW(GetCommandLineW(), &argc);
-  bool hidden = false;
-  for (int i = 1; argv && i < argc; i++) {
-    if (std::wcscmp(argv[i], L"--hidden") == 0) {
-      hidden = true;
-      break;
-    }
-  }
-
   // Two launchers started at once unpack only once.
   HANDLE mutex = CreateMutexW(nullptr, FALSE, L"Local\\YahyaDriveLauncher");
   if (mutex) WaitForSingleObject(mutex, INFINITE);
@@ -233,22 +262,18 @@ int APIENTRY wWinMain(HINSTANCE, HINSTANCE, wchar_t*, int) {
     CloseHandle(mutex);
   }
   CloseHandle(file);
-  if (!ready) {
-    if (argv) LocalFree(argv);
-    return 1;
-  }
+  if (!ready) return 1;
 
   SetEnvironmentVariableW(L"YAHYA_DRIVE_HOME", home.c_str());
   SetEnvironmentVariableW(L"YAHYA_DRIVE_LAUNCHER", self.c_str());
 
   // Pass the launcher's own arguments (--hidden from Open at login) on.
   std::wstring command = L"\"" + app + L"\"";
-  for (int i = 1; argv && i < argc; i++) {
+  for (const auto& arg : passArgs) {
     command += L" \"";
-    command += argv[i];
+    command += arg;
     command += L"\"";
   }
-  if (argv) LocalFree(argv);
 
   STARTUPINFOW si{};
   si.cb = sizeof(si);

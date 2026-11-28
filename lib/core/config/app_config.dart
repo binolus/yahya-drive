@@ -35,6 +35,14 @@ abstract final class AppConfig {
   /// Where the source code is.
   static final Uri sourceCode = Uri.parse('https://github.com/daveragos/telegrive');
 
+  /// GitHub Releases API and page for Yahya Drive's Windows builds.
+  static final Uri releasesApi = Uri.parse(
+    'https://api.github.com/repos/binolus/yahya-drive/releases/latest',
+  );
+  static final Uri releasesPage = Uri.parse(
+    'https://github.com/binolus/yahya-drive/releases',
+  );
+
   /// A new issue on GitHub from .github/ISSUE_TEMPLATE/bug_report.yml, with
   /// this build's [version] filled in.
   static Uri problemReport(String version) => Uri.https(
