@@ -4,7 +4,7 @@
   'use strict';
 
   var REPO = 'binolus/yahya-drive';
-  var FALLBACK_VERSION = '1.0.0';
+  var FALLBACK_VERSION = '1.1.0';
   var FALLBACK_TAG = 'v' + FALLBACK_VERSION;
   var currentRelease = {
     version: FALLBACK_VERSION,
@@ -95,7 +95,7 @@
     'install.title': 'Siap pakai dalam tiga langkah',
     'install.sub': 'Tanpa hak administrator, tanpa installer registry, dan tanpa perlu setup server sendiri.',
     'install.s1.title': 'Taruh .exe di foldernya sendiri',
-    'install.s1.body': 'Unduh <a data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.0.0/YahyaDrive.exe">YahyaDrive.exe</a> lalu pindahkan ke folder khusus (misalnya <code>D:\\Apps\\Yahya Drive\\</code>) supaya folder portable-nya tetap rapi.',
+    'install.s1.body': 'Unduh <a data-dl="exe" href="https://github.com/binolus/yahya-drive/releases/download/v1.1.0/YahyaDrive.exe">YahyaDrive.exe</a> lalu pindahkan ke folder khusus (misalnya <code>D:\\Apps\\Yahya Drive\\</code>) supaya folder portable-nya tetap rapi.',
     'install.s2.title': 'Masuk dengan akun Telegram',
     'install.s2.body': 'Jalankan <code>YahyaDrive.exe</code> lalu login menggunakan nomor telepon atau QR code. Yahya Drive terhubung langsung ke Telegram lewat TDLib dan membuat channel pribadi yang hanya bisa dilihat oleh Anda.',
     'install.s3.title': 'Upload atau mount sebagai drive',

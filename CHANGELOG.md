@@ -2,6 +2,17 @@
 
 All notable changes in **Yahya Drive** are documented here.
 
+## v1.1.0
+
+*Based on upstream [daveragos/telegrive](https://github.com/daveragos/telegrive) `v1.2.2` (`afa0d0ab`).*
+
+### Added
+- **1-click GitHub Releases auto-update** (`lib/features/update/`, `launcher/launcher.cpp`): checks `binolus/yahya-drive` releases in Settings › About, downloads to `YahyaDrive.exe.new` with progress, verifies the PE header, `YDPAYLD1` payload trailer, and `SHA256SUMS.txt` digest, swaps atomically with `.old` rollback backup, and restarts cleanly via `--wait-pid <pid>`.
+- **Paste files with `Ctrl+V` from File Explorer** (`windows/runner/flutter_window.cpp`, `lib/features/files/data/clipboard_files.dart`, `lib/features/files/presentation/drop_to_upload.dart`): implements the `telegrive/clipboard` MethodChannel on Windows via Win32 `CF_HDROP` / `DragQueryFileW` so files and folders copied in File Explorer upload on `Ctrl+V`.
+- **Fixed Windows WebDAV drive letter & This PC label** (`lib/features/mount/`, `lib/infrastructure/storage/preferences.dart`): lets users pick Automatic or a fixed letter (`D:`–`Z:`) in Settings › Drive in File Explorer, auto-remounts when changed, and sets `MountPoints2\_LabelFromReg` to `Yahya Drive`.
+- **System Tray quick drive actions & live transfer tooltip** (`lib/app/desktop_tray.dart`): adds **Open Drive (X:)** and **Mount / Unmount Drive** menu items to the tray icon and updates the tray tooltip with active upload/download counts, progress percentage, paused transfers, or mounted drive letter.
+- **Unit tests**: `test/app_updater_test.dart`, `test/desktop_tray_test.dart`, plus expanded Windows coverage in `test/clipboard_paste_test.dart` and `test/drive_mount_test.dart`.
+
 ## v1.0.0
 
 *Based on upstream [daveragos/telegrive](https://github.com/daveragos/telegrive) `v1.2.2` (`afa0d0ab`).*

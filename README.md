@@ -1,6 +1,6 @@
 # Yahya Drive
 
-**Yahya Drive** (`v1.0.0`) is a portable Windows x64 fork of [Telegrive](https://github.com/daveragos/telegrive) (based on `v1.2.2`).
+**Yahya Drive** (`v1.1.0`) is a portable Windows x64 fork of [Telegrive](https://github.com/daveragos/telegrive) (based on `v1.2.2`).
 
 Use your Telegram account as a drive with no storage limit. Files stay in a private channel in your own Telegram account, and the manifest format (`tgdrive2`, `tgfile2`, etc.) remains 100% compatible with official Telegrive apps across devices (including Android).
 
