@@ -41,6 +41,7 @@ import '../../offline/data/offline_sync.dart';
 import '../../picker/data/picker_access.dart';
 import '../../search/data/content_indexer.dart';
 import '../../trash/data/pending_deletes.dart';
+import '../../update/presentation/release_notes_view.dart';
 import '../../update/presentation/update_tile.dart';
 import '../data/settings_providers.dart';
 import 'data_limit_sheet.dart';
@@ -599,6 +600,12 @@ class SettingsScreen extends ConsumerWidget {
               ),
               if (Platform.isWindows && AppPlatform.isDesktop)
                 UpdateTile(currentVersion: appVersion),
+              ListTile(
+                title: const Text('Changelog'),
+                subtitle: const Text("What's new in each release"),
+                trailing: Icon(Icons.chevron_right_rounded, color: colors.text3),
+                onTap: () => showChangelogDialog(context, currentVersion: appVersion),
+              ),
               ListTile(
                 title: const Text('Open-source licenses'),
                 subtitle: const Text('What Yahya Drive is built with'),

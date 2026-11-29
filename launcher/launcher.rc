@@ -3,8 +3,8 @@
 1 ICON "app_icon.ico"
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,2,0,0
- PRODUCTVERSION 1,2,0,0
+ FILEVERSION 1,2,1,0
+ PRODUCTVERSION 1,2,1,0
  FILEOS VOS__WINDOWS32
  FILETYPE VFT_APP
 BEGIN
@@ -14,12 +14,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "Yahya"
             VALUE "FileDescription", "Yahya Drive"
-            VALUE "FileVersion", "1.2.0"
+            VALUE "FileVersion", "1.2.1"
             VALUE "InternalName", "YahyaDrive"
             VALUE "LegalCopyright", "Based on Telegrive, Copyright (C) 2026 Dawit Beyene. GNU GPL v3."
             VALUE "OriginalFilename", "YahyaDrive.exe"
             VALUE "ProductName", "Yahya Drive"
-            VALUE "ProductVersion", "1.2.0"
+            VALUE "ProductVersion", "1.2.1"
         END
     END
     BLOCK "VarFileInfo"

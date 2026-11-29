@@ -130,19 +130,44 @@ DWORD RunHidden(std::wstring command, const std::wstring& cwd) {
   return code;
 }
 
-// A small window saying the first start is unpacking, so a slow disk
-// doesn't look like nothing happened.
-HWND ShowUnpacking() {
-  HWND w = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_TOPMOST, L"STATIC", L"Yahya Drive: preparing first start...",
-                           WS_POPUP | WS_BORDER | WS_VISIBLE | SS_CENTER | SS_CENTERIMAGE, 0, 0, 360, 70, nullptr,
-                           nullptr, GetModuleHandleW(nullptr), nullptr);
-  if (!w) return nullptr;
+struct UnpackingNotice {
+  HWND window = nullptr;
+  HFONT font = nullptr;
+};
+
+// A small window saying the first start is unpacking, using the modern
+// Windows UI font (Segoe UI) rather than the legacy bitmap SYSTEM_FONT.
+UnpackingNotice ShowUnpacking() {
+  UnpackingNotice notice;
+  HDC screen = GetDC(nullptr);
+  int dpi = screen ? GetDeviceCaps(screen, LOGPIXELSY) : 96;
+  if (screen) ReleaseDC(nullptr, screen);
+  int width = MulDiv(360, dpi, 96);
+  int height = MulDiv(68, dpi, 96);
+
+  HWND w = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_TOPMOST, L"STATIC",
+                           L"Preparing Yahya Drive...",
+                           WS_POPUP | WS_BORDER | WS_VISIBLE | SS_CENTER | SS_CENTERIMAGE,
+                           0, 0, width, height, nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
+  if (!w) return notice;
+
+  NONCLIENTMETRICSW ncm{};
+  ncm.cbSize = sizeof(ncm);
+  if (SystemParametersInfoW(SPI_GETNONCLIENTMETRICS, sizeof(ncm), &ncm, 0)) {
+    ncm.lfMessageFont.lfHeight = -MulDiv(10, dpi, 72);
+    notice.font = CreateFontIndirectW(&ncm.lfMessageFont);
+    if (notice.font) {
+      SendMessageW(w, WM_SETFONT, reinterpret_cast<WPARAM>(notice.font), TRUE);
+    }
+  }
+
   RECT area{};
   SystemParametersInfoW(SPI_GETWORKAREA, 0, &area, 0);
-  SetWindowPos(w, HWND_TOPMOST, (area.left + area.right - 360) / 2, (area.top + area.bottom - 70) / 2, 0, 0,
-               SWP_NOSIZE);
+  SetWindowPos(w, HWND_TOPMOST, (area.left + area.right - width) / 2,
+               (area.top + area.bottom - height) / 2, 0, 0, SWP_NOSIZE);
   UpdateWindow(w);
-  return w;
+  notice.window = w;
+  return notice;
 }
 
 bool Unpack(HANDLE self, const Payload& payload, const std::wstring& runtime, const std::wstring& target, bool quiet) {
@@ -154,7 +179,7 @@ bool Unpack(HANDLE self, const Payload& payload, const std::wstring& runtime, co
     Fail(L"Couldn't create " + staging + L":\n" + LastError());
     return false;
   }
-  HWND note = quiet ? nullptr : ShowUnpacking();
+  UnpackingNotice note = quiet ? UnpackingNotice{} : ShowUnpacking();
   bool ok = CopyRange(self, payload.offset, payload.size, zip);
   if (!ok) {
     Fail(L"Couldn't write " + zip + L":\n" + LastError());
@@ -172,7 +197,8 @@ bool Unpack(HANDLE self, const Payload& payload, const std::wstring& runtime, co
     ok = false;
   }
   if (!ok) RemoveTree(staging);
-  if (note) DestroyWindow(note);
+  if (note.window) DestroyWindow(note.window);
+  if (note.font) DeleteObject(note.font);
   return ok;
 }
 

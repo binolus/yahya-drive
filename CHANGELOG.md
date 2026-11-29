@@ -2,6 +2,15 @@
 
 All notable changes in **Yahya Drive** are documented here.
 
+## v1.2.1
+
+### Added
+- **In-app Changelog viewer** (`lib/features/settings/presentation/settings_screen.dart`, `lib/features/update/presentation/release_notes_view.dart`): added a **Changelog** row directly below **Check for updates** in Settings › About to browse formatted release history.
+
+### Improved
+- **Formatted Update dialog** (`lib/features/update/presentation/update_tile.dart`, `release_notes_view.dart`): replaced raw Markdown text in the update dialog with styled headings, bullet lists, inline code chips, version/size/SHA-256 badges, and cleaner spacing.
+- **Modern launcher unpacking popup** (`launcher/launcher.cpp`): switched the portable launcher's first-start unpacking notice from the legacy Win32 bitmap `SYSTEM_FONT` to DPI-aware `Segoe UI`.
+
 ## v1.2.0
 
 *Based on upstream [daveragos/telegrive](https://github.com/daveragos/telegrive) `v1.2.2` (`afa0d0ab`).*

@@ -8,6 +8,7 @@ import '../../../app/theme/tokens.dart';
 import '../../../core/format/formatters.dart';
 import '../../../core/widgets/common.dart';
 import '../data/app_updater.dart';
+import 'release_notes_view.dart';
 
 /// Settings › About row for 1-click GitHub Releases updates on Windows.
 class UpdateTile extends ConsumerWidget {
@@ -123,55 +124,134 @@ class UpdateTile extends ConsumerWidget {
     UpdateRelease release,
   ) async {
     final canSelf = AppUpdater.canSelfUpdate;
-    final sizeText = release.size == null ? '' : ' (${Formatters.bytes(release.size!)})';
-    final notes = release.notes.isEmpty
-        ? 'A new portable Windows build of Yahya Drive is available.'
-        : release.notes;
+    final sizeText = release.size == null ? null : Formatters.bytes(release.size!);
 
     final action = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text('Yahya Drive v${release.version}'),
-        content: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 440, maxHeight: 320),
-          child: SingleChildScrollView(
+      builder: (dialogContext) {
+        final colors = dialogContext.colors;
+        final text = dialogContext.text;
+
+        Widget pill(String label, {IconData? icon, bool accent = false}) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(
+            color: accent ? colors.accentSoft : colors.surface2,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: accent ? colors.accent.withValues(alpha: 0.25) : colors.line),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[
+                Icon(icon, size: 13, color: accent ? colors.accent : colors.text2),
+                const SizedBox(width: 4),
+              ],
+              Text(
+                label,
+                style: text.labelSmall?.copyWith(
+                  color: accent ? colors.accent : colors.text2,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        );
+
+        return AlertDialog(
+          titlePadding: const EdgeInsets.fromLTRB(Space.xl, Space.xl, Space.xl, Space.m),
+          contentPadding: const EdgeInsets.fromLTRB(Space.xl, 0, Space.xl, Space.l),
+          actionsPadding: const EdgeInsets.fromLTRB(Space.xl, 0, Space.xl, Space.l),
+          title: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: colors.accentSoft,
+                  borderRadius: BorderRadius.circular(Radii.control),
+                ),
+                child: Icon(Icons.system_update_alt_rounded, size: 20, color: colors.accent),
+              ),
+              const SizedBox(width: Space.m),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('Yahya Drive v${release.version}', style: text.titleMedium),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Update available',
+                      style: text.bodySmall?.copyWith(color: colors.text2),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          content: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480, maxHeight: 380),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  'Current version: v$currentVersion$sizeText',
-                  style: context.text.bodySmall,
+                Wrap(
+                  spacing: Space.s,
+                  runSpacing: Space.xs,
+                  children: [
+                    pill('v$currentVersion  →  v${release.version}', accent: true),
+                    if (sizeText != null) pill(sizeText, icon: Icons.download_rounded),
+                    if (release.checksumsUrl != null)
+                      pill('SHA-256 verified', icon: Icons.verified_user_outlined),
+                  ],
                 ),
                 const SizedBox(height: Space.m),
-                SelectableText(notes),
+                Flexible(
+                  child: Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: colors.bg,
+                      borderRadius: BorderRadius.circular(Radii.card),
+                      border: Border.all(color: colors.line),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(Radii.card),
+                      child: SelectionArea(
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.all(Space.l),
+                          child: ReleaseNotesView(markdown: release.notes),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
                 if (!canSelf) ...[
                   const SizedBox(height: Space.m),
                   Text(
                     '1-click install works when Yahya Drive is launched from the portable YahyaDrive.exe.',
-                    style: context.text.bodySmall,
+                    style: text.bodySmall?.copyWith(color: colors.text3),
                   ),
                 ],
               ],
             ),
           ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Later'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, 'github'),
-            child: const Text('Release page'),
-          ),
-          if (canSelf)
-            FilledButton(
-              onPressed: () => Navigator.pop(context, 'install'),
-              child: const Text('Update & restart'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Later'),
             ),
-        ],
-      ),
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, 'github'),
+              child: const Text('Release page'),
+            ),
+            if (canSelf)
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext, 'install'),
+                child: const Text('Update & restart'),
+              ),
+          ],
+        );
+      },
     );
 
     if (action == 'github') {
