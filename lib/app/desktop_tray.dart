@@ -179,9 +179,23 @@ class DesktopTray with TrayListener, WindowListener {
     if (Platform.isMacOS) await windowManager.setSkipTaskbar(true);
   }
 
+  static bool _quitting = false;
+
   /// Quits the way the system's own Quit does, so TDLib closes first.
+  /// Hides the window and clears the tray icon immediately so closing feels
+  /// instant while unmount and TDLib flush finish quietly in the background.
   static Future<void> quit() async {
-    await windowManager.setPreventClose(false);
+    if (_quitting) return;
+    _quitting = true;
+    try {
+      await windowManager.hide();
+    } catch (_) {}
+    try {
+      await trayManager.destroy();
+    } catch (_) {}
+    try {
+      await windowManager.setPreventClose(false);
+    } catch (_) {}
     await ServicesBinding.instance.exitApplication(AppExitType.cancelable);
   }
 

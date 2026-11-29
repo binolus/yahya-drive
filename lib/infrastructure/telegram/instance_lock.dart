@@ -22,6 +22,10 @@ abstract final class InstanceLock {
   /// What a second copy asking this one to show itself does.
   static void Function()? onWake;
 
+  /// What a second copy passing local file/folder paths (e.g. Windows Send to)
+  /// hands to the running instance.
+  static void Function(List<String> paths)? onUploadPaths;
+
   /// Takes the lock in [dir], and says whether this process holds it.
   static Future<bool> tryAcquire(Directory dir) async {
     if (_held != null) return true;
@@ -38,6 +42,36 @@ abstract final class InstanceLock {
     return true;
   }
 
+  /// Encodes a single-line wake message for the running instance.
+  @visibleForTesting
+  static String encodeWakeMessage([List<String> uploadPaths = const []]) {
+    if (uploadPaths.isEmpty) return 'show';
+    return jsonEncode({'action': 'upload', 'paths': uploadPaths});
+  }
+
+  /// Decodes a single-line wake message received from another instance.
+  /// Returns `null` for unrecognised lines, or a record indicating whether
+  /// to wake the window and any upload paths passed along.
+  @visibleForTesting
+  static ({bool show, List<String> paths})? parseWakeMessage(String raw) {
+    final line = raw.trim();
+    if (line.isEmpty) return null;
+    if (line == 'show') return (show: true, paths: const []);
+    try {
+      final decoded = jsonDecode(line);
+      if (decoded is Map<String, dynamic> && decoded['action'] == 'upload') {
+        final rawPaths = decoded['paths'];
+        final paths = <String>[
+          if (rawPaths is List)
+            for (final item in rawPaths)
+              if (item is String && item.trim().isNotEmpty) item.trim(),
+        ];
+        return (show: true, paths: paths);
+      }
+    } catch (_) {}
+    return null;
+  }
+
   static Future<void> _listen(Directory dir) async {
     try {
       final listener = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
@@ -46,9 +80,13 @@ abstract final class InstanceLock {
         socket
             .cast<List<int>>()
             .transform(utf8.decoder)
+            .transform(const LineSplitter())
             .listen(
-              (said) {
-                if (said.trim() == 'show') onWake?.call();
+              (line) {
+                final parsed = parseWakeMessage(line);
+                if (parsed == null) return;
+                if (parsed.show) onWake?.call();
+                if (parsed.paths.isNotEmpty) onUploadPaths?.call(parsed.paths);
               },
               onDone: socket.destroy,
               onError: (_) => socket.destroy(),
@@ -59,13 +97,16 @@ abstract final class InstanceLock {
     }
   }
 
-  /// Asks the copy holding the lock in [dir] to show its window, and says
-  /// whether it was reached.
-  static Future<bool> wakeHolder(Directory dir) async {
+  /// Asks the copy holding the lock in [dir] to show its window (and upload
+  /// [uploadPaths], when provided), and says whether it was reached.
+  static Future<bool> wakeHolder(
+    Directory dir, {
+    List<String> uploadPaths = const [],
+  }) async {
     try {
       final port = int.parse((await File('${dir.path}/instance.port').readAsString()).trim());
       final socket = await Socket.connect(InternetAddress.loopbackIPv4, port, timeout: const Duration(seconds: 2));
-      socket.write('show\n');
+      socket.write('${encodeWakeMessage(uploadPaths)}\n');
       await socket.flush();
       await socket.close();
       return true;

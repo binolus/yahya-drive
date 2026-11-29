@@ -2,6 +2,23 @@
 
 All notable changes in **Yahya Drive** are documented here.
 
+## v1.2.0
+
+*Based on upstream [daveragos/telegrive](https://github.com/daveragos/telegrive) `v1.2.2` (`afa0d0ab`).*
+
+### Added
+- **Files right-click context menu** (`lib/features/files/presentation/file_selection_bar.dart`, `file_tiles.dart`, `files_screen.dart`, `file_list_screen.dart`): right-clicking selected items opens a multi-selection context menu with every bottom-bar action (Download, Send, Move, Add/Remove Starred, Show/Hide in Photos, Private, Select/Deselect all, Trash); right-clicking empty folder space opens New folder, Upload files, Upload folder, Paste, Select all, and Refresh.
+- **Click-and-drag marquee box selection** (`lib/features/files/presentation/marquee_selection.dart`): drag across empty space, grid gaps, or blank row columns in Files, Starred, Recent, and Category views (both list and grid) to select multiple items with auto-scroll and `Ctrl` union support.
+- **Drag-and-drop out to Windows File Explorer** (`windows/runner/drag_out.h`, `drag_out.cpp`, `flutter_window.cpp`, `main.cpp`, `lib/features/files/data/drag_out.dart`): native Win32 OLE `DoDragDrop` (`CFSTR_FILEDESCRIPTORW` + `CFSTR_FILECONTENTS` + `IDataObjectAsyncCapability`) streams remote files on demand from `StreamServer` or directly from offline cache with Explorer's native copy dialog and self-drop suppression.
+- **Windows *Send to* -> Yahya Drive** (`lib/core/platform/windows_send_to.dart`, `lib/features/files/data/desktop_upload_intake.dart`, `lib/infrastructure/telegram/instance_lock.dart`, `launcher/launcher.cpp`): optional toggle in Settings › General creates `Yahya Drive.lnk` in `shell:sendto`, forwards quoted file/folder paths to an active instance over loopback IPC (or queues them on cold start), and uploads into the active folder.
+- **Unit & widget tests**: `test/windows_send_to_test.dart`, `test/drag_out_and_marquee_test.dart`, and `test/context_menu_and_unmount_test.dart`.
+
+### Fixed
+- **Quit / close freeze (10–15s hang)** (`lib/app/desktop_tray.dart`, `lib/app/app.dart`, `lib/features/mount/data/drive_mount.dart`, `drive_mount_controller.dart`, `lib/infrastructure/telegram/td_receiver.dart`, `telegram_client.dart`): hides the window and destroys the tray icon immediately on Quit with re-entrancy protection, unmounts WebDAV using the cached drive letter (skipping redundant `net use` queries) in parallel with a bounded TDLib shutdown, and trims receiver poll/exit timeouts.
+
+### Changed
+- **Auto-mount setting label** (`lib/features/mount/presentation/drive_mount_section.dart`): renamed `Show it whenever Yahya Drive starts` to `Mount Yahya Drive on startup` with a clearer subtitle explaining automatic mounting when the app starts.
+
 ## v1.1.0
 
 *Based on upstream [daveragos/telegrive](https://github.com/daveragos/telegrive) `v1.2.2` (`afa0d0ab`).*

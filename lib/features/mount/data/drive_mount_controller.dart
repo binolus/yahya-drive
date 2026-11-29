@@ -78,25 +78,29 @@ class DriveMountController extends Notifier<MountState> {
   /// Unmounts the drive and stops serving it.
   Future<void> unmount() async {
     final address = _server.address;
-    state = MountState(busy: true, place: state.place);
+    final place = state.place;
+    state = MountState(busy: true, place: place);
     try {
-      if (address != null) await DriveMount.unmount(address);
+      if (address != null) await DriveMount.unmount(address, knownPlace: place);
       await _server.stop();
       state = const MountState();
     } catch (_) {
-      state = MountState(place: state.place);
+      state = MountState(place: place);
       rethrow;
     }
   }
 
-  /// Unmounts the drive as the app quits, giving up after a few seconds
-  /// rather than holding the quit.
+  /// Unmounts the drive as the app quits, giving up quickly rather than
+  /// holding the quit.
   Future<void> letGo() async {
     if (!state.mounted && !_server.running) return;
     try {
-      await unmount().timeout(const Duration(seconds: 5));
+      await unmount().timeout(const Duration(seconds: 3));
     } catch (e) {
       debugPrint('[Mount] Quitting: $e');
+      try {
+        await _server.stop();
+      } catch (_) {}
     }
   }
 

@@ -19,9 +19,11 @@ import '../../drive/data/drive_sync.dart';
 import '../../drive/data/forward_origin.dart';
 import '../../drive/domain/drive_models.dart';
 import '../data/browse_preferences.dart';
+import '../data/drag_out.dart';
 import 'file_actions.dart';
 import 'file_selection_bar.dart';
 import 'file_tiles.dart';
+import 'marquee_selection.dart';
 
 /// The folder browser. `folderId == null` is the drive root.
 class FilesScreen extends ConsumerStatefulWidget {
@@ -153,6 +155,125 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
       }
     });
     _publish();
+  }
+
+  /// Currently selected item keys in the `d:<id>` / `f:<id>` format used by
+  /// [MarqueeSelectionArea].
+  Set<String> _selectedKeys() => {
+    for (final id in _folders) 'd:$id',
+    for (final id in _files) 'f:$id',
+  };
+
+  /// Replaces the selection from a desktop marquee box drag.
+  void _applyMarqueeSelection(Set<String> keys) {
+    setState(() {
+      _selectMode = false;
+      _files.clear();
+      _folders.clear();
+      for (final key in keys) {
+        if (key.startsWith('d:')) {
+          _folders.add(key.substring(2));
+        } else if (key.startsWith('f:')) {
+          _files.add(key.substring(2));
+        }
+      }
+      _many = keys.isNotEmpty;
+    });
+    _publish();
+  }
+
+  /// Starts a native Windows drag-out to File Explorer for the current
+  /// selection (when dragging a selected item) or the single dragged item.
+  Future<void> _startDragOut(String itemKey, FolderContents? data) async {
+    if (data == null || !DragOut.supported) return;
+    final isFolder = itemKey.startsWith('d:');
+    final id = itemKey.substring(2);
+    final inSelection = isFolder ? _folders.contains(id) : _files.contains(id);
+
+    List<DriveFile> files;
+    List<DriveFolder> folders;
+    if (inSelection) {
+      final picked = _picked(data);
+      files = picked.files;
+      folders = picked.folders;
+    } else if (isFolder) {
+      final folder = data.folders.where((f) => f.id == id).firstOrNull;
+      if (folder == null) return;
+      _selectOnly(folder: folder.id);
+      files = const [];
+      folders = [folder];
+    } else {
+      final file = data.files.where((f) => f.id == id).firstOrNull;
+      if (file == null) return;
+      _selectOnly(file: file.id);
+      files = [file];
+      folders = const [];
+    }
+    await DragOut.start(ref, files: files, folders: folders);
+  }
+
+  void _onFileContextMenu(DriveFile file, FolderContents? data) {
+    if (_selecting && _files.contains(file.id) && data != null) {
+      final picked = _picked(data);
+      unawaited(
+        showSelectionContextMenu(
+          context,
+          ref,
+          files: picked.files,
+          folders: picked.folders,
+          onDone: _clearSelection,
+          onSelectAll: () => _selectAll(data),
+          allSelected:
+              data.files.every((f) => _files.contains(f.id)) &&
+              data.folders.every((f) => _folders.contains(f.id)),
+        ),
+      );
+      return;
+    }
+    if (AppPlatform.isDesktop && (_selecting || !_files.contains(file.id))) {
+      _selectOnly(file: file.id);
+    }
+    unawaited(FileActions.showFileSheet(context, ref, file));
+  }
+
+  void _onFolderContextMenu(DriveFolder folder, FolderContents? data) {
+    if (_selecting && _folders.contains(folder.id) && data != null) {
+      final picked = _picked(data);
+      unawaited(
+        showSelectionContextMenu(
+          context,
+          ref,
+          files: picked.files,
+          folders: picked.folders,
+          onDone: _clearSelection,
+          onSelectAll: () => _selectAll(data),
+          allSelected:
+              data.files.every((f) => _files.contains(f.id)) &&
+              data.folders.every((f) => _folders.contains(f.id)),
+        ),
+      );
+      return;
+    }
+    if (AppPlatform.isDesktop && (_selecting || !_folders.contains(folder.id))) {
+      _selectOnly(folder: folder.id);
+    }
+    unawaited(FileActions.showFolderSheet(context, ref, folder));
+  }
+
+  void _onBackgroundContextMenu(FolderContents? data) {
+    if (!AppPlatform.isDesktop) return;
+    unawaited(
+      showFolderBackgroundContextMenu(
+        context,
+        ref,
+        folderId: widget.folderId,
+        canSelectAll: data != null && !data.isEmpty,
+        onSelectAll: () {
+          if (data != null) _selectAll(data);
+        },
+        onRefresh: () => ref.read(driveSyncProvider.notifier).refresh(),
+      ),
+    );
   }
 
   /// The keyboard on a computer: Cmd or Ctrl with A to select everything,
@@ -534,57 +655,79 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
                 tooltip: 'New',
                 child: const Icon(Icons.add_rounded),
               ),
-        body: RefreshIndicator(
-          onRefresh: () => ref.read(driveSyncProvider.notifier).refresh(),
-          child: CustomScrollView(
-            controller: _scroll,
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: [
-              if (widget.folderId != null && !widget.private)
-                SliverToBoxAdapter(child: _Breadcrumbs(crumbs: crumbs)),
-              if (data == null)
-                const SliverFillRemaining(
-                  child: Center(child: CircularProgressIndicator()),
-                )
-              else if (data.isEmpty)
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: EmptyState(
-                    title: widget.folderId == null
-                        ? 'Nothing here yet'
-                        : 'This folder is empty',
-                    message: AppPlatform.isDesktop
-                        ? 'Drop files and folders here to upload them, or use New to make a folder.'
-                        : 'Upload files, or tap New to make a folder.',
-                    action: FilledButton(
-                      onPressed: () => FileActions.upload(
-                        context,
-                        ref,
-                        folderId: widget.folderId,
+        body: GestureDetector(
+          behavior: HitTestBehavior.translucent,
+          onSecondaryTap: AppPlatform.isDesktop
+              ? () => _onBackgroundContextMenu(data)
+              : null,
+          child: MarqueeSelectionArea(
+            scrollController: _scroll,
+            currentSelection: _selectedKeys,
+            onSelectionChanged: _applyMarqueeSelection,
+            dragOutEnabled: DragOut.supported,
+            onDragOut: (key) => _startDragOut(key, data),
+            child: RefreshIndicator(
+              onRefresh: () => ref.read(driveSyncProvider.notifier).refresh(),
+              child: CustomScrollView(
+                controller: _scroll,
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: [
+                  if (widget.folderId != null && !widget.private)
+                    SliverToBoxAdapter(child: _Breadcrumbs(crumbs: crumbs)),
+                  if (data == null)
+                    const SliverFillRemaining(
+                      child: Center(child: CircularProgressIndicator()),
+                    )
+                  else if (data.isEmpty)
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: EmptyState(
+                        title: widget.folderId == null
+                            ? 'Nothing here yet'
+                            : 'This folder is empty',
+                        message: AppPlatform.isDesktop
+                            ? 'Drop files and folders here to upload them, or use New to make a folder.'
+                            : 'Upload files, or tap New to make a folder.',
+                        action: FilledButton(
+                          onPressed: () => FileActions.upload(
+                            context,
+                            ref,
+                            folderId: widget.folderId,
+                          ),
+                          child: const Text('Upload files'),
+                        ),
                       ),
-                      child: const Text('Upload files'),
+                    )
+                  else ...[
+                    SliverToBoxAdapter(child: _Summary(contents: data)),
+                    if (allForwarded.isNotEmpty)
+                      ..._forwardedSlivers(
+                        forwarded,
+                        of: allForwarded.length,
+                        grid: prefs.viewMode == ViewMode.grid,
+                        allData: data,
+                      ),
+                    if (prefs.viewMode == ViewMode.list)
+                      ..._listSlivers(
+                        shown!,
+                        allData: data,
+                        afterForwarded: allForwarded.isNotEmpty,
+                      )
+                    else
+                      ..._gridSlivers(
+                        shown!,
+                        allData: data,
+                        afterForwarded: allForwarded.isNotEmpty,
+                      ),
+                    // Room for New to float over, or while selecting, when New
+                    // is gone and the bar below takes its place, a margin.
+                    SliverToBoxAdapter(
+                      child: SizedBox(height: _selecting || AppPlatform.isDesktop ? Space.xxl : 112),
                     ),
-                  ),
-                )
-              else ...[
-                SliverToBoxAdapter(child: _Summary(contents: data)),
-                if (allForwarded.isNotEmpty)
-                  ..._forwardedSlivers(
-                    forwarded,
-                    of: allForwarded.length,
-                    grid: prefs.viewMode == ViewMode.grid,
-                  ),
-                if (prefs.viewMode == ViewMode.list)
-                  ..._listSlivers(shown!, afterForwarded: allForwarded.isNotEmpty)
-                else
-                  ..._gridSlivers(shown!, afterForwarded: allForwarded.isNotEmpty),
-                // Room for New to float over, or while selecting, when New
-                // is gone and the bar below takes its place, a margin.
-                SliverToBoxAdapter(
-                  child: SizedBox(height: _selecting || AppPlatform.isDesktop ? Space.xxl : 112),
-                ),
-              ],
-            ],
+                  ],
+                ],
+              ),
+            ),
           ),
         ),
       ),
@@ -665,6 +808,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     List<DriveFile> forwarded, {
     required int of,
     required bool grid,
+    required FolderContents allData,
   }) {
     final repository = ref.read(driveRepositoryProvider);
     final count = Formatters.count(forwarded.length, 'file');
@@ -753,15 +897,22 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
             itemBuilder: (context, index) {
               final file = forwarded[index];
               final pointed = file.id == _highlightId;
-              return FileGridCard(
-                key: pointed ? _highlightKey : null,
-                file: file,
-                highlighted: pointed && _tinted,
-                selected: _files.contains(file.id),
-                selecting: _selecting,
-                onTap: () => _onFileTap(file),
-                onLongPress: () => _toggleFile(file),
-                onMore: () => FileActions.showFileSheet(context, ref, file),
+              final isSelected = _files.contains(file.id);
+              return MarqueeItem(
+                id: 'f:${file.id}',
+                selected: isSelected,
+                isListRow: false,
+                child: FileGridCard(
+                  key: pointed ? _highlightKey : null,
+                  file: file,
+                  highlighted: pointed && _tinted,
+                  selected: isSelected,
+                  selecting: _selecting,
+                  onTap: () => _onFileTap(file),
+                  onLongPress: () => _toggleFile(file),
+                  onMore: () => FileActions.showFileSheet(context, ref, file),
+                  onContextMenu: () => _onFileContextMenu(file, allData),
+                ),
               );
             },
           ),
@@ -772,15 +923,22 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
           itemBuilder: (context, index) {
             final file = forwarded[index];
             final pointed = file.id == _highlightId;
-            return _ForwardedTile(
-              key: pointed ? _highlightKey : null,
-              file: file,
-              highlighted: pointed && _tinted,
-              selected: _files.contains(file.id),
-              selecting: _selecting,
-              onTap: () => _onFileTap(file),
-              onLongPress: () => _toggleFile(file),
-              onMore: () => FileActions.showFileSheet(context, ref, file),
+            final isSelected = _files.contains(file.id);
+            return MarqueeItem(
+              id: 'f:${file.id}',
+              selected: isSelected,
+              isListRow: true,
+              child: _ForwardedTile(
+                key: pointed ? _highlightKey : null,
+                file: file,
+                highlighted: pointed && _tinted,
+                selected: isSelected,
+                selecting: _selecting,
+                onTap: () => _onFileTap(file),
+                onLongPress: () => _toggleFile(file),
+                onMore: () => FileActions.showFileSheet(context, ref, file),
+                onContextMenu: () => _onFileContextMenu(file, allData),
+              ),
             );
           },
         ),
@@ -799,7 +957,11 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
   /// the first follows that section's spacing.
   /// The rows. On a computer they are a table: folders, then files, each
   /// on one line under labels that sort it.
-  List<Widget> _listSlivers(FolderContents data, {bool afterForwarded = false}) => [
+  List<Widget> _listSlivers(
+    FolderContents data, {
+    required FolderContents allData,
+    bool afterForwarded = false,
+  }) => [
     if (AppPlatform.isDesktop)
       SliverToBoxAdapter(
         child: FileColumnsHeader(
@@ -818,14 +980,21 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
       itemCount: data.folders.length,
       itemBuilder: (context, index) {
         final folder = data.folders[index];
-        return FolderListTile(
-          folder: folder,
-          columns: AppPlatform.isDesktop,
-          selected: _folders.contains(folder.id),
-          selecting: _selecting,
-          onTap: () => _onFolderTap(folder),
-          onLongPress: () => _toggleFolder(folder),
-          onMore: () => FileActions.showFolderSheet(context, ref, folder),
+        final isSelected = _folders.contains(folder.id);
+        return MarqueeItem(
+          id: 'd:${folder.id}',
+          selected: isSelected,
+          isListRow: true,
+          child: FolderListTile(
+            folder: folder,
+            columns: AppPlatform.isDesktop,
+            selected: isSelected,
+            selecting: _selecting,
+            onTap: () => _onFolderTap(folder),
+            onLongPress: () => _toggleFolder(folder),
+            onMore: () => FileActions.showFolderSheet(context, ref, folder),
+            onContextMenu: () => _onFolderContextMenu(folder, allData),
+          ),
         );
       },
     ),
@@ -837,22 +1006,33 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
       itemBuilder: (context, index) {
         final file = data.files[index];
         final pointed = file.id == _highlightId;
-        return FileListTile(
-          key: pointed ? _highlightKey : null,
-          file: file,
-          columns: AppPlatform.isDesktop,
-          highlighted: pointed && _tinted,
-          selected: _files.contains(file.id),
-          selecting: _selecting,
-          onTap: () => _onFileTap(file),
-          onLongPress: () => _toggleFile(file),
-          onMore: () => FileActions.showFileSheet(context, ref, file),
+        final isSelected = _files.contains(file.id);
+        return MarqueeItem(
+          id: 'f:${file.id}',
+          selected: isSelected,
+          isListRow: true,
+          child: FileListTile(
+            key: pointed ? _highlightKey : null,
+            file: file,
+            columns: AppPlatform.isDesktop,
+            highlighted: pointed && _tinted,
+            selected: isSelected,
+            selecting: _selecting,
+            onTap: () => _onFileTap(file),
+            onLongPress: () => _toggleFile(file),
+            onMore: () => FileActions.showFileSheet(context, ref, file),
+            onContextMenu: () => _onFileContextMenu(file, allData),
+          ),
         );
       },
     ),
   ];
 
-  List<Widget> _gridSlivers(FolderContents data, {bool afterForwarded = false}) => [
+  List<Widget> _gridSlivers(
+    FolderContents data, {
+    required FolderContents allData,
+    bool afterForwarded = false,
+  }) => [
     if (data.folders.isNotEmpty) ...[
       SliverToBoxAdapter(
         child: SectionHeader(
@@ -872,13 +1052,20 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
           itemCount: data.folders.length,
           itemBuilder: (context, index) {
             final folder = data.folders[index];
-            return FolderGridCard(
-              folder: folder,
-              selected: _folders.contains(folder.id),
-              selecting: _selecting,
-              onTap: () => _onFolderTap(folder),
-              onLongPress: () => _toggleFolder(folder),
-              onMore: () => FileActions.showFolderSheet(context, ref, folder),
+            final isSelected = _folders.contains(folder.id);
+            return MarqueeItem(
+              id: 'd:${folder.id}',
+              selected: isSelected,
+              isListRow: false,
+              child: FolderGridCard(
+                folder: folder,
+                selected: isSelected,
+                selecting: _selecting,
+                onTap: () => _onFolderTap(folder),
+                onLongPress: () => _toggleFolder(folder),
+                onMore: () => FileActions.showFolderSheet(context, ref, folder),
+                onContextMenu: () => _onFolderContextMenu(folder, allData),
+              ),
             );
           },
         ),
@@ -896,15 +1083,22 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
           itemBuilder: (context, index) {
             final file = data.files[index];
             final pointed = file.id == _highlightId;
-            return FileGridCard(
-              key: pointed ? _highlightKey : null,
-              file: file,
-              highlighted: pointed && _tinted,
-              selected: _files.contains(file.id),
-              selecting: _selecting,
-              onTap: () => _onFileTap(file),
-              onLongPress: () => _toggleFile(file),
-              onMore: () => FileActions.showFileSheet(context, ref, file),
+            final isSelected = _files.contains(file.id);
+            return MarqueeItem(
+              id: 'f:${file.id}',
+              selected: isSelected,
+              isListRow: false,
+              child: FileGridCard(
+                key: pointed ? _highlightKey : null,
+                file: file,
+                highlighted: pointed && _tinted,
+                selected: isSelected,
+                selecting: _selecting,
+                onTap: () => _onFileTap(file),
+                onLongPress: () => _toggleFile(file),
+                onMore: () => FileActions.showFileSheet(context, ref, file),
+                onContextMenu: () => _onFileContextMenu(file, allData),
+              ),
             );
           },
         ),
@@ -944,6 +1138,7 @@ class _ForwardedTile extends ConsumerWidget {
     required this.onTap,
     required this.onLongPress,
     required this.onMore,
+    this.onContextMenu,
     this.highlighted = false,
   });
 
@@ -956,6 +1151,7 @@ class _ForwardedTile extends ConsumerWidget {
   final VoidCallback onTap;
   final VoidCallback onLongPress;
   final VoidCallback onMore;
+  final VoidCallback? onContextMenu;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -974,6 +1170,7 @@ class _ForwardedTile extends ConsumerWidget {
       onTap: onTap,
       onLongPress: onLongPress,
       onMore: onMore,
+      onContextMenu: onContextMenu,
     );
   }
 }

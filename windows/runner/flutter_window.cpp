@@ -8,6 +8,7 @@
 
 #include <flutter/standard_method_codec.h>
 
+#include "drag_out.h"
 #include "flutter/generated_plugin_registrant.h"
 #include "utils.h"
 
@@ -39,6 +40,63 @@ flutter::EncodableList ReadClipboardFiles(HWND hwnd) {
   }
   CloseClipboard();
   return paths;
+}
+
+std::wstring Utf16FromUtf8(const std::string& utf8) {
+  if (utf8.empty()) return {};
+  int needed = MultiByteToWideChar(CP_UTF8, 0, utf8.data(),
+                                   static_cast<int>(utf8.size()), nullptr, 0);
+  if (needed <= 0) return {};
+  std::wstring wide(static_cast<size_t>(needed), L'\0');
+  MultiByteToWideChar(CP_UTF8, 0, utf8.data(), static_cast<int>(utf8.size()),
+                      wide.data(), needed);
+  return wide;
+}
+
+std::vector<VirtualDragItem> ParseDragItems(
+    const flutter::EncodableValue* args) {
+  std::vector<VirtualDragItem> items;
+  if (!args) return items;
+  const auto* list = std::get_if<flutter::EncodableList>(args);
+  if (!list) return items;
+  for (const auto& entry : *list) {
+    const auto* map = std::get_if<flutter::EncodableMap>(&entry);
+    if (!map) continue;
+    VirtualDragItem item;
+    for (const auto& [k, v] : *map) {
+      const auto* key = std::get_if<std::string>(&k);
+      if (!key) continue;
+      if (*key == "name") {
+        if (const auto* s = std::get_if<std::string>(&v)) {
+          item.name = Utf16FromUtf8(*s);
+        }
+      } else if (*key == "isDir") {
+        if (const auto* b = std::get_if<bool>(&v)) item.is_dir = *b;
+      } else if (*key == "size") {
+        if (const auto* n = std::get_if<int64_t>(&v)) {
+          item.size = *n > 0 ? static_cast<uint64_t>(*n) : 0;
+        } else if (const auto* n32 = std::get_if<int32_t>(&v)) {
+          item.size = *n32 > 0 ? static_cast<uint64_t>(*n32) : 0;
+        }
+      } else if (*key == "modifiedMs") {
+        if (const auto* n = std::get_if<int64_t>(&v)) {
+          item.modified_ms = *n > 0 ? static_cast<uint64_t>(*n) : 0;
+        } else if (const auto* n32 = std::get_if<int32_t>(&v)) {
+          item.modified_ms = *n32 > 0 ? static_cast<uint64_t>(*n32) : 0;
+        }
+      } else if (*key == "url") {
+        if (const auto* s = std::get_if<std::string>(&v)) {
+          item.url = Utf16FromUtf8(*s);
+        }
+      } else if (*key == "localPath") {
+        if (const auto* s = std::get_if<std::string>(&v)) {
+          item.local_path = Utf16FromUtf8(*s);
+        }
+      }
+    }
+    if (!item.name.empty()) items.push_back(std::move(item));
+  }
+  return items;
 }
 
 }  // namespace
@@ -79,6 +137,22 @@ bool FlutterWindow::OnCreate() {
           result->NotImplemented();
         }
       });
+  drag_out_channel_ =
+      std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+          flutter_controller_->engine()->messenger(), "telegrive/drag_out",
+          &flutter::StandardMethodCodec::GetInstance());
+  drag_out_channel_->SetMethodCallHandler(
+      [this](const flutter::MethodCall<flutter::EncodableValue>& call,
+             std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>>
+                 result) {
+        if (call.method_name() == "startDrag") {
+          auto items = ParseDragItems(call.arguments());
+          std::string outcome = StartVirtualFileDrag(GetHandle(), items);
+          result->Success(flutter::EncodableValue(outcome));
+        } else {
+          result->NotImplemented();
+        }
+      });
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   // Visibility is controlled by DesktopWindow.open via window_manager so
@@ -89,6 +163,7 @@ bool FlutterWindow::OnCreate() {
 }
 
 void FlutterWindow::OnDestroy() {
+  drag_out_channel_ = nullptr;
   clipboard_channel_ = nullptr;
   if (flutter_controller_) {
     flutter_controller_ = nullptr;

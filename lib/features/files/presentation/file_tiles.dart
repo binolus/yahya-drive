@@ -39,6 +39,7 @@ class FileListTile extends ConsumerWidget {
     required this.onTap,
     this.onLongPress,
     this.onMore,
+    this.onContextMenu,
     this.selected = false,
     this.selecting = false,
     this.highlighted = false,
@@ -57,6 +58,7 @@ class FileListTile extends ConsumerWidget {
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
   final VoidCallback? onMore;
+  final VoidCallback? onContextMenu;
   final bool selected;
   final bool selecting;
 
@@ -110,6 +112,7 @@ class FileListTile extends ConsumerWidget {
       trailing: trailing,
       progress: progress,
       onMore: selecting ? null : onMore,
+      onContextMenu: onContextMenu ?? (selecting ? null : onMore),
     );
   }
 }
@@ -123,6 +126,7 @@ class FolderListTile extends ConsumerWidget {
     required this.onTap,
     this.onLongPress,
     this.onMore,
+    this.onContextMenu,
     this.selected = false,
     this.selecting = false,
     this.subtitle,
@@ -147,6 +151,7 @@ class FolderListTile extends ConsumerWidget {
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final VoidCallback? onMore;
+  final VoidCallback? onContextMenu;
   final bool selected;
   final bool selecting;
 
@@ -178,6 +183,7 @@ class FolderListTile extends ConsumerWidget {
       starred: folder.starred,
       trailing: trailing,
       onMore: selecting ? null : onMore,
+      onContextMenu: onContextMenu ?? (selecting ? null : onMore),
     );
   }
 }
@@ -191,6 +197,7 @@ class _Row extends StatelessWidget {
     required this.meta,
     this.onLongPress,
     this.onMore,
+    this.onContextMenu,
     this.starred = false,
     this.offline = false,
     this.pending = false,
@@ -215,6 +222,7 @@ class _Row extends StatelessWidget {
   final Color? metaColor;
   final Widget? trailing;
   final VoidCallback? onMore;
+  final VoidCallback? onContextMenu;
   final bool starred;
 
   /// Kept on this phone for use without a connection.
@@ -308,8 +316,8 @@ class _Row extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           onLongPress: onLongPress,
-          // A right-click opens what ⋮ does, where the pointer is.
-          onSecondaryTap: onMore,
+          // A right-click opens the item or selection context menu at the pointer.
+          onSecondaryTap: onContextMenu ?? onMore,
           child: cells != null ? _columnsRow(context, cells) : Padding(
             padding: EdgeInsets.fromLTRB(
               Space.gutter,
@@ -470,6 +478,7 @@ class FileGridCard extends ConsumerWidget {
     required this.onTap,
     this.onLongPress,
     this.onMore,
+    this.onContextMenu,
     this.selected = false,
     this.selecting = false,
     this.highlighted = false,
@@ -479,6 +488,7 @@ class FileGridCard extends ConsumerWidget {
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
   final VoidCallback? onMore;
+  final VoidCallback? onContextMenu;
   final bool selected;
   final bool selecting;
 
@@ -499,8 +509,8 @@ class FileGridCard extends ConsumerWidget {
       child: InkWell(
         onTap: onTap,
         onLongPress: onLongPress,
-        // A right-click opens what ⋮ does, where the pointer is.
-        onSecondaryTap: selecting ? null : onMore,
+        // A right-click opens the item or selection context menu at the pointer.
+        onSecondaryTap: onContextMenu ?? (selecting ? null : onMore),
         borderRadius: BorderRadius.circular(Radii.control),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -607,6 +617,7 @@ class FolderGridCard extends ConsumerWidget {
     required this.onTap,
     this.onLongPress,
     this.onMore,
+    this.onContextMenu,
     this.selected = false,
     this.selecting = false,
   });
@@ -615,6 +626,7 @@ class FolderGridCard extends ConsumerWidget {
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final VoidCallback? onMore;
+  final VoidCallback? onContextMenu;
   final bool selected;
   final bool selecting;
 
@@ -635,8 +647,8 @@ class FolderGridCard extends ConsumerWidget {
       child: InkWell(
         onTap: onTap,
         onLongPress: onLongPress,
-        // A right-click opens what ⋮ does, where the pointer is.
-        onSecondaryTap: selecting ? null : onMore,
+        // A right-click opens the item or selection context menu at the pointer.
+        onSecondaryTap: onContextMenu ?? (selecting ? null : onMore),
         customBorder: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Radii.control),
         ),

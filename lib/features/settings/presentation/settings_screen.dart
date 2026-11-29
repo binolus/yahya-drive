@@ -12,6 +12,7 @@ import '../../../core/format/formatters.dart';
 import '../../../core/platform/app_platform.dart';
 import '../../../core/platform/file_manager.dart';
 import '../../../core/platform/open_at_login.dart';
+import '../../../core/platform/windows_send_to.dart';
 import '../../../core/widgets/adaptive_sheet.dart';
 import '../../../core/widgets/brand_mark.dart';
 import '../../../core/widgets/common.dart';
@@ -44,8 +45,11 @@ import '../../update/presentation/update_tile.dart';
 import '../data/settings_providers.dart';
 import 'data_limit_sheet.dart';
 
-/// Whether Telegrive starts at login, as the computer has it.
+/// Whether Yahya Drive starts at login, as the computer has it.
 final _openAtLoginProvider = FutureProvider.autoDispose<bool>((_) => OpenAtLogin.isOn());
+
+/// Whether Windows File Explorer's Right-click -> Send to -> Yahya Drive entry exists.
+final _windowsSendToProvider = FutureProvider.autoDispose<bool>((_) => WindowsSendTo.isOn());
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -488,6 +492,30 @@ class SettingsScreen extends ConsumerWidget {
                       }
                     }
                     ref.invalidate(_openAtLoginProvider);
+                  },
+                ),
+              if (Platform.isWindows && AppPlatform.isDesktop)
+                SwitchListTile(
+                  title: const Text('Show in Windows "Send to" menu'),
+                  subtitle: const Text(
+                    'Right-click files or folders in File Explorer › Send to › Yahya Drive to upload.',
+                  ),
+                  value: ref.watch(_windowsSendToProvider).value ?? false,
+                  onChanged: (on) async {
+                    try {
+                      await WindowsSendTo.set(on);
+                    } catch (e) {
+                      debugPrint('[SendTo] $e');
+                      if (context.mounted) {
+                        showSnack(
+                          context,
+                          on
+                              ? 'Couldn\'t add Yahya Drive to Windows Send to menu.'
+                              : 'Couldn\'t remove Yahya Drive from Windows Send to menu.',
+                        );
+                      }
+                    }
+                    ref.invalidate(_windowsSendToProvider);
                   },
                 ),
               if (AppPlatform.isDesktop)

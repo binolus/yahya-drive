@@ -210,6 +210,29 @@ bool ParsePid(const wchar_t* text, DWORD* out) {
   return true;
 }
 
+// Quotes an argument for CreateProcessW so spaces, quotes, and trailing
+// backslashes (such as drive roots from Windows Send to) survive intact.
+std::wstring QuoteCommandLineArg(const std::wstring& arg) {
+  std::wstring out = L"\"";
+  size_t backslashes = 0;
+  for (wchar_t c : arg) {
+    if (c == L'\\') {
+      backslashes++;
+    } else if (c == L'"') {
+      out.append(backslashes * 2 + 1, L'\\');
+      out.push_back(L'"');
+      backslashes = 0;
+    } else {
+      out.append(backslashes, L'\\');
+      out.push_back(c);
+      backslashes = 0;
+    }
+  }
+  out.append(backslashes * 2, L'\\');
+  out.push_back(L'"');
+  return out;
+}
+
 }  // namespace
 
 int APIENTRY wWinMain(HINSTANCE, HINSTANCE, wchar_t*, int) {
@@ -267,12 +290,11 @@ int APIENTRY wWinMain(HINSTANCE, HINSTANCE, wchar_t*, int) {
   SetEnvironmentVariableW(L"YAHYA_DRIVE_HOME", home.c_str());
   SetEnvironmentVariableW(L"YAHYA_DRIVE_LAUNCHER", self.c_str());
 
-  // Pass the launcher's own arguments (--hidden from Open at login) on.
-  std::wstring command = L"\"" + app + L"\"";
+  // Pass the launcher's own arguments (--hidden, Windows Send to paths, etc.) on.
+  std::wstring command = QuoteCommandLineArg(app);
   for (const auto& arg : passArgs) {
-    command += L" \"";
-    command += arg;
-    command += L"\"";
+    command += L" ";
+    command += QuoteCommandLineArg(arg);
   }
 
   STARTUPINFOW si{};

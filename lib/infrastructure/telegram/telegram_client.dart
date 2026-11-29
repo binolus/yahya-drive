@@ -592,15 +592,15 @@ class TelegramClient {
   /// the receive loop stops and ownership is released, in that order, so
   /// the next owner never receives while this one still does. No new client
   /// is made after.
-  Future<void> shutDown() async {
+  Future<void> shutDown({Duration closeTimeout = _closeTimeout}) async {
     _disposed = true;
     if (_clientId != null && _authState is! td.AuthorizationStateClosed) {
       final closed = Completer<void>();
       final watch = _authStates.stream.listen((state) {
         if (state is td.AuthorizationStateClosed && !closed.isCompleted) closed.complete();
       });
-      await _sendQuietly(const td.Close(), timeout: _closeTimeout);
-      await closed.future.timeout(_closeTimeout, onTimeout: () {});
+      await _sendQuietly(const td.Close(), timeout: closeTimeout);
+      await closed.future.timeout(closeTimeout, onTimeout: () {});
       await watch.cancel();
     }
     await _forgetClient();

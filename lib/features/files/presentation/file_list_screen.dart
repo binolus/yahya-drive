@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,10 +14,12 @@ import '../../../infrastructure/storage/preferences.dart';
 import '../../drive/data/drive_repository.dart';
 import '../../drive/domain/drive_models.dart';
 import '../data/browse_preferences.dart';
+import '../data/drag_out.dart';
 import 'file_actions.dart';
 import 'file_location.dart';
 import 'file_selection_bar.dart';
 import 'file_tiles.dart';
+import 'marquee_selection.dart';
 
 /// The last files this phone opened, shared or sent, most recent first.
 final recentOpenedProvider = StreamProvider.autoDispose<List<RecentEntry>>(
@@ -81,6 +85,13 @@ class _FileListScreenState extends ConsumerState<FileListScreen> {
     _selected.clear();
   });
 
+  void _applyMarquee(Set<String> keys) => setState(() {
+    _selectMode = false;
+    _selected
+      ..clear()
+      ..addAll(keys.where((k) => k.startsWith('f:')).map((k) => k.substring(2)));
+  });
+
   @override
   Widget build(BuildContext context) {
     final prefs = ref.watch(browsePreferencesProvider);
@@ -124,6 +135,36 @@ class _FileListScreenState extends ConsumerState<FileListScreen> {
         if (_selected.contains(file.id)) file,
     ];
 
+    void onFileContextMenu(DriveFile file) {
+      if (_selecting && _selected.contains(file.id)) {
+        unawaited(
+          showSelectionContextMenu(
+            context,
+            ref,
+            files: picked,
+            onDone: _clearSelection,
+            onSelectAll: () => setState(() => _selected.addAll(shown.map((f) => f.id))),
+            allSelected: shown.isNotEmpty && shown.every((f) => _selected.contains(f.id)),
+          ),
+        );
+        return;
+      }
+      unawaited(FileActions.showFileSheet(context, ref, file));
+    }
+
+    Future<void> onDragOut(String itemKey) async {
+      if (!DragOut.supported || !itemKey.startsWith('f:')) return;
+      final id = itemKey.substring(2);
+      final filesToDrag = _selected.contains(id)
+          ? picked
+          : [
+              for (final f in shown)
+                if (f.id == id) f,
+            ];
+      if (filesToDrag.isEmpty) return;
+      await DragOut.start(ref, files: filesToDrag);
+    }
+
     Widget list(List<DriveFile> files, {Key? key, List<String>? subtitles}) =>
         _Files(
           key: key,
@@ -135,6 +176,9 @@ class _FileListScreenState extends ConsumerState<FileListScreen> {
           selected: _selected,
           selecting: _selecting,
           onToggle: _toggle,
+          onContextMenu: onFileContextMenu,
+          onMarqueeSelection: _applyMarquee,
+          onDragOut: onDragOut,
           from: switch (widget.mode) {
             FileListMode.kind => 'kind:${kind!.name}',
             FileListMode.starred => 'starred',
@@ -332,7 +376,7 @@ class _FileListScreenState extends ConsumerState<FileListScreen> {
 /// picks a file rather than opening it; a long-press always does. Folders
 /// open where they are in Files, and sit still while selecting, since only
 /// files are picked here.
-class _Files extends ConsumerWidget {
+class _Files extends ConsumerStatefulWidget {
   const _Files({
     super.key,
     required this.files,
@@ -340,6 +384,9 @@ class _Files extends ConsumerWidget {
     required this.selected,
     required this.selecting,
     required this.onToggle,
+    required this.onContextMenu,
+    required this.onMarqueeSelection,
+    required this.onDragOut,
     this.folders = const [],
     this.folderSizes,
     this.subtitles,
@@ -355,6 +402,9 @@ class _Files extends ConsumerWidget {
   final Set<String> selected;
   final bool selecting;
   final ValueChanged<DriveFile> onToggle;
+  final ValueChanged<DriveFile> onContextMenu;
+  final ValueChanged<Set<String>> onMarqueeSelection;
+  final Future<void> Function(String itemKey) onDragOut;
 
   /// Each row's meta line before its folder, in place of the default
   /// "size · date". The grid keeps its size-only cards.
@@ -365,12 +415,25 @@ class _Files extends ConsumerWidget {
   /// reorders as files open.
   final String? from;
 
-  void _tap(BuildContext context, WidgetRef ref, DriveFile file) => selecting
-      ? onToggle(file)
-      : FileActions.open(context, ref, file, from: from);
+  @override
+  ConsumerState<_Files> createState() => _FilesState();
+}
+
+class _FilesState extends ConsumerState<_Files> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _tap(BuildContext context, DriveFile file) => widget.selecting
+      ? widget.onToggle(file)
+      : FileActions.open(context, ref, file, from: widget.from);
 
   VoidCallback? _openFolder(BuildContext context, DriveFolder folder) =>
-      selecting ? null : () => context.go('/files/${folder.id}');
+      widget.selecting ? null : () => context.go('/files/${folder.id}');
 
   /// The label over the folders, close under the count line.
   static const _firstHeader = EdgeInsets.fromLTRB(
@@ -381,7 +444,12 @@ class _Files extends ConsumerWidget {
   );
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
+    final files = widget.files;
+    final folders = widget.folders;
+    final grid = widget.grid;
+    final selected = widget.selected;
+    final selecting = widget.selecting;
     final total = files.fold<int>(0, (sum, f) => sum + f.size);
     // With folders alone the line names just them, rather than '0 files'.
     final countFiles = files.isNotEmpty || folders.isEmpty;
@@ -401,8 +469,15 @@ class _Files extends ConsumerWidget {
     // Null until the folders are read; rows then go without a place rather
     // than all reading 'Files'.
     final byId = grid ? null : ref.watch(folderIndexProvider).value;
-    return CustomScrollView(
-      slivers: [
+    return MarqueeSelectionArea(
+      scrollController: _scroll,
+      currentSelection: () => {for (final id in selected) 'f:$id'},
+      onSelectionChanged: widget.onMarqueeSelection,
+      dragOutEnabled: DragOut.supported,
+      onDragOut: widget.onDragOut,
+      child: CustomScrollView(
+        controller: _scroll,
+        slivers: [
         SliverToBoxAdapter(child: header),
         if (folders.isNotEmpty) ...[
           if (labelled)
@@ -439,7 +514,7 @@ class _Files extends ConsumerWidget {
                 final folder = folders[index];
                 return FolderListTile(
                   folder: folder,
-                  subtitle: folderContentsLine(folderSizes?[folder.id]),
+                  subtitle: folderContentsLine(widget.folderSizes?[folder.id]),
                   selecting: selecting,
                   onTap: _openFolder(context, folder),
                   onMore: () =>
@@ -462,13 +537,20 @@ class _Files extends ConsumerWidget {
               itemCount: files.length,
               itemBuilder: (context, index) {
                 final file = files[index];
-                return FileGridCard(
-                  file: file,
-                  selected: selected.contains(file.id),
-                  selecting: selecting,
-                  onTap: () => _tap(context, ref, file),
-                  onLongPress: () => onToggle(file),
-                  onMore: () => FileActions.showFileSheet(context, ref, file),
+                final isSelected = selected.contains(file.id);
+                return MarqueeItem(
+                  id: 'f:${file.id}',
+                  selected: isSelected,
+                  isListRow: false,
+                  child: FileGridCard(
+                    file: file,
+                    selected: isSelected,
+                    selecting: selecting,
+                    onTap: () => _tap(context, file),
+                    onLongPress: () => widget.onToggle(file),
+                    onMore: () => FileActions.showFileSheet(context, ref, file),
+                    onContextMenu: () => widget.onContextMenu(file),
+                  ),
                 );
               },
             ),
@@ -478,23 +560,31 @@ class _Files extends ConsumerWidget {
             itemCount: files.length,
             itemBuilder: (context, index) {
               final file = files[index];
-              return FileListTile(
-                file: file,
-                subtitle: [
-                  subtitles?[index] ?? fileMetaLine(file),
-                  if (byId != null) locationOf(byId, file.folderId),
-                ].join(' · '),
-                selected: selected.contains(file.id),
-                selecting: selecting,
-                onTap: () => _tap(context, ref, file),
-                onLongPress: () => onToggle(file),
-                onMore: () => FileActions.showFileSheet(context, ref, file),
+              final isSelected = selected.contains(file.id);
+              return MarqueeItem(
+                id: 'f:${file.id}',
+                selected: isSelected,
+                isListRow: true,
+                child: FileListTile(
+                  file: file,
+                  subtitle: [
+                    widget.subtitles?[index] ?? fileMetaLine(file),
+                    if (byId != null) locationOf(byId, file.folderId),
+                  ].join(' · '),
+                  selected: isSelected,
+                  selecting: selecting,
+                  onTap: () => _tap(context, file),
+                  onLongPress: () => widget.onToggle(file),
+                  onMore: () => FileActions.showFileSheet(context, ref, file),
+                  onContextMenu: () => widget.onContextMenu(file),
+                ),
               );
             },
           ),
         // Room under the last row or card, whichever list ends the screen.
         const SliverPadding(padding: EdgeInsets.only(bottom: 24)),
       ],
+      ),
     );
   }
 }

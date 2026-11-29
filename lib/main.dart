@@ -16,7 +16,9 @@ import 'app/licenses.dart';
 import 'core/platform/app_platform.dart';
 import 'core/platform/open_at_login.dart';
 import 'core/platform/portable_paths.dart';
+import 'core/platform/windows_send_to.dart';
 import 'features/backup/data/backup_worker.dart';
+import 'features/files/data/desktop_upload_intake.dart';
 import 'infrastructure/notifications/app_notifications.dart';
 import 'infrastructure/storage/device_profile.dart';
 import 'infrastructure/storage/device_storage.dart';
@@ -37,25 +39,38 @@ Future<void> main(List<String> args) async {
   VideoPlayerMediaKit.ensureInitialized(macOS: true, windows: true, linux: true);
   registerBundledLicenses();
 
+  final cliUploadPaths = AppPlatform.isDesktop
+      ? DesktopUploadIntake.extractPaths(args)
+      : const <String>[];
+
   if (AppPlatform.isDesktop) {
-    // Opening Telegrive again while it runs, hidden in the tray say, brings
-    // the window of the copy already open back, and this one goes before
-    // showing a window of its own.
+    // Opening Yahya Drive again while it runs, hidden in the tray say, brings
+    // the window of the copy already open back (and forwards any Send to paths),
+    // and this one goes before showing a window of its own.
     final root = await TelegramClient.rootDirectory();
-    if (!await InstanceLock.tryAcquire(root) && await InstanceLock.wakeHolder(root)) exit(0);
+    if (!await InstanceLock.tryAcquire(root) &&
+        await InstanceLock.wakeHolder(root, uploadPaths: cliUploadPaths)) {
+      exit(0);
+    }
     InstanceLock.onWake = () => unawaited(DesktopTray.show());
   }
 
   final (prefs, profile) = await (SharedPreferences.getInstance(), DeviceProfile.read()).wait;
   // On a computer, the window opens at its size and place from last time,
-  // or stays hidden in the menu bar or tray when Telegrive started at
-  // login, as long as it keeps running there.
+  // or stays hidden in the menu bar or tray when Yahya Drive started at
+  // login, as long as it keeps running there (unless invoked with Send to files).
   await DesktopWindow.open(
     prefs,
-    hidden: AppPlatform.isDesktop && OpenAtLogin.startedHidden(args) && Preferences(prefs).keepRunning,
+    hidden: AppPlatform.isDesktop &&
+        cliUploadPaths.isEmpty &&
+        OpenAtLogin.startedHidden(args) &&
+        Preferences(prefs).keepRunning,
   );
-  // The login entry follows the app to wherever it is now.
-  if (AppPlatform.isDesktop) unawaited(OpenAtLogin.refresh());
+  // Keep login and Windows Send to entries pointing at the app's current path.
+  if (AppPlatform.isDesktop) {
+    unawaited(OpenAtLogin.refresh());
+    unawaited(WindowsSendTo.refresh());
+  }
   DeviceStorage.desktopFolder = Preferences(prefs).downloadFolder;
   final container = ProviderContainer(
     overrides: [
@@ -63,6 +78,14 @@ Future<void> main(List<String> args) async {
       deviceProfileProvider.overrideWithValue(profile),
     ],
   );
+  if (AppPlatform.isDesktop) {
+    if (cliUploadPaths.isNotEmpty) {
+      container.read(desktopUploadIntakeProvider.notifier).add(cliUploadPaths);
+    }
+    InstanceLock.onUploadPaths = (paths) {
+      container.read(desktopUploadIntakeProvider.notifier).add(paths);
+    };
+  }
 
   // The transfer notification launches the app with its route as Android's
   // initial route. The router starts at the splash regardless; the shell

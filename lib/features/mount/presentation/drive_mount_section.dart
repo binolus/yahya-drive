@@ -97,7 +97,8 @@ class DriveMountSection extends ConsumerWidget {
                 onTap: () => _chooseDriveLetter(context, ref, mount),
               ),
             SwitchListTile(
-              title: const Text('Show it whenever Yahya Drive starts'),
+              title: const Text('Mount Yahya Drive on startup'),
+              subtitle: Text('Automatically mount the drive in $where whenever Yahya Drive opens.'),
               value: prefs.mountAtStart,
               onChanged: (on) async {
                 await prefs.setMountAtStart(on);

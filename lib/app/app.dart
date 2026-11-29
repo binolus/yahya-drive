@@ -114,24 +114,25 @@ class _TelegriveAppState extends ConsumerState<TelegriveApp>
     }
   }
 
-  /// How long quitting waits for deletes to go out and TDLib to close.
-  static const Duration _quitWithin = Duration(seconds: 12);
+  /// How long quitting waits for deletes to go out, unmount and TDLib close.
+  static const Duration _quitWithin = Duration(seconds: 5);
 
   /// Quitting on a computer is for good, unlike a phone's app going to the
   /// background: deletes waiting out their Undo go now, and TDLib gets to
-  /// flush and close, so the next start finds its database clean.
+  /// flush and close while the WebDAV disk unmounts in parallel, so the next
+  /// start finds the database clean without hanging the shutdown.
   @override
   Future<AppExitResponse> didRequestAppExit() async {
     if (AppPlatform.isDesktop) {
       final client = ref.read(telegramClientProvider);
       final mount = ref.read(driveMountProvider.notifier);
-      await ref
-          .read(pendingDeletesProvider.notifier)
-          .appPaused()
-          // The disk goes first, so the system isn't left with one nobody
-          // answers for.
-          .then((_) => mount.letGo())
-          .then((_) => client.shutDown())
+      await (() async {
+        await ref.read(pendingDeletesProvider.notifier).appPaused();
+        await Future.wait([
+          mount.letGo(),
+          client.shutDown(closeTimeout: const Duration(seconds: 2)),
+        ]);
+      })()
           .timeout(_quitWithin, onTimeout: () {})
           .catchError((Object e) => debugPrint('[App] Quitting: $e'));
     }

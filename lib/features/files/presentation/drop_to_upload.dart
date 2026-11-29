@@ -10,6 +10,8 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/widgets/common.dart';
 import '../data/clipboard_files.dart';
+import '../data/desktop_upload_intake.dart';
+import '../data/drag_out.dart';
 import 'file_actions.dart';
 import 'phone_folder_upload.dart';
 
@@ -36,12 +38,31 @@ class DropToUpload extends ConsumerStatefulWidget {
 class _DropToUploadState extends ConsumerState<DropToUpload> {
   bool _over = false;
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_drainIntake());
+    });
+  }
+
+  Future<void> _drainIntake() async {
+    final paths = ref.read(desktopUploadIntakeProvider.notifier).take();
+    if (paths.isEmpty || !mounted) return;
+    await _upload(paths);
+  }
+
   void _hover(bool over) {
+    if (DragOut.inProgress) {
+      if (_over) setState(() => _over = false);
+      return;
+    }
     if (over != _over) setState(() => _over = over);
   }
 
   Future<void> _dropped(DropDoneDetails details) async {
     _hover(false);
+    if (DragOut.inProgress) return;
     await _upload([
       for (final item in details.files)
         if (item.path.isNotEmpty) item.path,
@@ -81,6 +102,9 @@ class _DropToUploadState extends ConsumerState<DropToUpload> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<List<String>>(desktopUploadIntakeProvider, (_, next) {
+      if (next.isNotEmpty) unawaited(_drainIntake());
+    });
     final colors = context.colors;
     final target = DropTarget(
       onDragEntered: (_) => _hover(true),

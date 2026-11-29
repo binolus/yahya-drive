@@ -34,6 +34,10 @@ class FlutterWindow : public Win32Window {
   // Reads copied File Explorer paths (CF_HDROP) for Ctrl+V upload.
   std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
       clipboard_channel_;
+
+  // Starts native Win32 OLE drag-out to File Explorer.
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
+      drag_out_channel_;
 };
 
 #endif  // RUNNER_FLUTTER_WINDOW_H_

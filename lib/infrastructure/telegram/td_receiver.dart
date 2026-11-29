@@ -22,13 +22,13 @@ class TdReceiver {
   TdReceiver({required this.onPayload});
 
   /// How long each native wait lasts before returning empty.
-  static const double _receiveTimeoutSeconds = 1.0;
+  static const double _receiveTimeoutSeconds = 0.5;
 
   static const Duration _readyTimeout = Duration(seconds: 3);
 
   /// A native wait lasts [_receiveTimeoutSeconds], so the loop has gone well
   /// within this.
-  static const Duration _exitTimeout = Duration(seconds: 3);
+  static const Duration _exitTimeout = Duration(milliseconds: 1500);
 
   final void Function(Map<String, dynamic> payload) onPayload;
 

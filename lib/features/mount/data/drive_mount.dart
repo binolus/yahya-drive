@@ -75,9 +75,11 @@ abstract final class DriveMount {
     }
   }
 
-  /// Unmounts [address], wherever it shows.
-  static Future<void> unmount(Uri address) async {
-    final place = await mountedAt(address);
+  /// Unmounts [address], wherever it shows. Passing [knownPlace] avoids a
+  /// redundant `net use` / `mount` lookup when the controller already knows
+  /// where the drive is mounted.
+  static Future<void> unmount(Uri address, {String? knownPlace}) async {
+    final place = knownPlace ?? await mountedAt(address);
     if (place == null) return;
     if (Platform.isMacOS) {
       try {
