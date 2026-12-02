@@ -9,6 +9,7 @@ import '../../../core/format/formatters.dart';
 import '../../../core/widgets/common.dart';
 import '../data/app_updater.dart';
 import 'release_notes_view.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Settings › About row for 1-click GitHub Releases updates on Windows.
 class UpdateTile extends ConsumerWidget {
@@ -25,16 +26,16 @@ class UpdateTile extends ConsumerWidget {
     switch (update.status) {
       case UpdateStatus.idle:
         return ListTile(
-          title: const Text('Check for updates'),
-          subtitle: const Text('From GitHub Releases'),
+          title: Text(context.tr('Check for updates')),
+          subtitle: Text(context.tr('From GitHub Releases')),
           trailing: Icon(Icons.system_update_alt_rounded, size: 20, color: colors.text3),
           onTap: () => unawaited(controller.check()),
         );
 
       case UpdateStatus.checking:
         return ListTile(
-          title: const Text('Checking for updates…'),
-          subtitle: const Text('Contacting GitHub Releases'),
+          title: Text(context.tr('Checking for updates…')),
+          subtitle: Text(context.tr('Contacting GitHub Releases')),
           trailing: SizedBox(
             width: 18,
             height: 18,
@@ -44,7 +45,7 @@ class UpdateTile extends ConsumerWidget {
 
       case UpdateStatus.upToDate:
         return ListTile(
-          title: const Text('Yahya Drive is up to date'),
+          title: Text(context.tr('Yahya Drive is up to date')),
           subtitle: Text('Version $currentVersion is the latest · Tap to check again'),
           trailing: Icon(Icons.check_circle_outline_rounded, size: 20, color: colors.text3),
           onTap: () => unawaited(controller.check()),
@@ -85,9 +86,9 @@ class UpdateTile extends ConsumerWidget {
         );
 
       case UpdateStatus.verifying:
-        return const ListTile(
-          title: Text('Verifying update…'),
-          subtitle: Text('Checking payload signature and SHA-256'),
+        return ListTile(
+          title: Text(context.tr('Verifying update…')),
+          subtitle: Text(context.tr('Checking payload signature and SHA-256')),
           trailing: SizedBox(
             width: 18,
             height: 18,
@@ -98,7 +99,7 @@ class UpdateTile extends ConsumerWidget {
       case UpdateStatus.restarting:
         final release = update.release;
         return ListTile(
-          title: const Text('Restarting Yahya Drive…'),
+          title: Text(context.tr('Restarting Yahya Drive…')),
           subtitle: Text(release == null ? 'Applying update' : 'Applying v${release.version}'),
           trailing: const SizedBox(
             width: 18,
@@ -110,7 +111,7 @@ class UpdateTile extends ConsumerWidget {
       case UpdateStatus.error:
         final release = update.release;
         return ListTile(
-          title: const Text('Update check failed'),
+          title: Text(context.tr('Update check failed')),
           subtitle: Text(update.error ?? 'Could not complete the update.'),
           trailing: Icon(Icons.refresh_rounded, size: 20, color: colors.text3),
           onTap: () => unawaited(release == null ? controller.check() : controller.install()),
@@ -179,9 +180,8 @@ class UpdateTile extends ConsumerWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text('Yahya Drive v${release.version}', style: text.titleMedium),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Update available',
+                    SizedBox(height: 2),
+                    Text(context.tr('Update available'),
                       style: text.bodySmall?.copyWith(color: colors.text2),
                     ),
                   ],
@@ -226,9 +226,8 @@ class UpdateTile extends ConsumerWidget {
                   ),
                 ),
                 if (!canSelf) ...[
-                  const SizedBox(height: Space.m),
-                  Text(
-                    '1-click install works when Yahya Drive is launched from the portable YahyaDrive.exe.',
+                  SizedBox(height: Space.m),
+                  Text(context.tr('1-click install works when Yahya Drive is launched from the portable YahyaDrive.exe.'),
                     style: text.bodySmall?.copyWith(color: colors.text3),
                   ),
                 ],
@@ -238,16 +237,16 @@ class UpdateTile extends ConsumerWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Later'),
+              child: Text(context.tr('Later')),
             ),
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, 'github'),
-              child: const Text('Release page'),
+              child: Text(context.tr('Release page')),
             ),
             if (canSelf)
               FilledButton(
                 onPressed: () => Navigator.pop(dialogContext, 'install'),
-                child: const Text('Update & restart'),
+                child: Text(context.tr('Update & restart')),
               ),
           ],
         );

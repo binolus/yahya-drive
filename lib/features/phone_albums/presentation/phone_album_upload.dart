@@ -26,6 +26,7 @@ import '../../transfers/data/transfer_queue.dart';
 import '../../transfers/presentation/mobile_data_prompt.dart';
 import '../../trash/data/pending_deletes.dart';
 import '../data/phone_albums.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Uploading an album from the phone's gallery: its photos and videos go
 /// up as originals into a folder of the album's name, and into a drive
@@ -45,9 +46,7 @@ abstract final class PhoneAlbumUpload {
     );
     if (!context.mounted) return;
     if (!permission.hasAccess) {
-      showSnack(
-        context,
-        'Yahya Drive needs access to your photos to upload an album.',
+      showSnack(context, context.tr('Yahya Drive needs access to your photos to upload an album.'),
         actionLabel: 'Settings',
         onAction: PhotoManager.openSetting,
       );
@@ -217,7 +216,7 @@ abstract final class PhoneAlbumUpload {
     final inDrive = plan.inDrive.toSet();
     if (resolved.isEmpty && inDrive.isEmpty && plan.joinOnLanding.isEmpty) {
       if (made) unawaited(repository.deleteAlbum(albumId).catchError((_) {}));
-      if (context.mounted && requests.isNotEmpty) showSnack(context, 'Nothing to upload');
+      if (context.mounted && requests.isNotEmpty) showSnack(context, context.tr('Nothing to upload'));
       return;
     }
 
@@ -399,13 +398,12 @@ class _PhoneAlbumPicker extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.xs),
-              child: Text('Upload an album', style: context.text.titleMedium),
+              padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.xs),
+              child: Text(context.tr('Upload an album'), style: context.text.titleMedium),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.s),
-              child: Text(
-                'It goes up as a folder in $where and an album in Photos.',
+              padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.s),
+              child: Text('It goes up as a folder in $where and an album in Photos.',
                 style: context.text.bodySmall,
               ),
             ),
@@ -532,7 +530,7 @@ class _ReadingState extends State<_Reading> {
         actions: [
           TextButton(
             onPressed: _cancelling ? null : _cancel,
-            child: const Text('Cancel'),
+            child: Text(context.tr('Cancel')),
           ),
         ],
       ),

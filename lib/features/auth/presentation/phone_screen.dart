@@ -9,6 +9,7 @@ import '../../../infrastructure/telegram/telegram_exception.dart';
 import '../../network/presentation/connection_notice.dart';
 import '../data/auth_controller.dart';
 import 'auth_layout.dart';
+import '../../../core/l10n/app_strings.dart';
 
 class PhoneScreen extends ConsumerStatefulWidget {
   const PhoneScreen({super.key});
@@ -83,11 +84,11 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
       secondary: TextButton(
         onPressed: _qrBusy || _busy ? null : _useQr,
         child: _qrBusy
-            ? const SizedBox.square(
+            ? SizedBox.square(
                 dimension: 18,
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
-            : const Text('Sign in with a QR code instead'),
+            : Text(context.tr('Sign in with a QR code instead')),
       ),
       children: [
         TextField(

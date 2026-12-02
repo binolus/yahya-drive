@@ -17,6 +17,7 @@ import '../data/local_media.dart';
 import '../../viewer/presentation/decoded_by_phone.dart';
 import '../../viewer/presentation/pinch_zoom.dart';
 import 'backup_queue_screen.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// What [PhoneMediaViewer] shows: the phone's photos [assetIds], opening
 /// on [initial].
@@ -177,7 +178,7 @@ class _Bar extends ConsumerWidget {
             onPressed: canBackUpNow(backup.phase)
                 ? () {
                     controller.backUpNow(assetId);
-                    showSnack(context, 'Goes up next');
+                    showSnack(context, context.tr('Goes up next'));
                   }
                 : null,
             icon: const Icon(Icons.cloud_upload_outlined),

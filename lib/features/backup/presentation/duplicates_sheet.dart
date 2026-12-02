@@ -8,6 +8,7 @@ import '../../drive/data/drive_repository.dart';
 import '../../drive/domain/drive_models.dart';
 import '../data/backup_controller.dart';
 import '../../transfers/domain/transfer_error.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Photos backed up more than once.
 final duplicateBackupsProvider = FutureProvider.autoDispose<DuplicateBackups>(
@@ -22,7 +23,7 @@ Future<void> removeDuplicateBackups(BuildContext context, WidgetRef ref) async {
   final found = await ref.read(duplicateBackupsProvider.future);
   if (!context.mounted) return;
   if (found.isEmpty) {
-    showSnack(context, 'No photos were backed up twice');
+    showSnack(context, context.tr('No photos were backed up twice'));
     return;
   }
 
@@ -62,7 +63,7 @@ Future<void> removeDuplicateBackups(BuildContext context, WidgetRef ref) async {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Removing duplicates', style: context.text.titleMedium),
+                Text(context.tr('Removing duplicates'), style: context.text.titleMedium),
                 const SizedBox(height: Space.l),
                 LinearProgressIndicator(value: total == 0 ? null : done / total, minHeight: 4),
                 const SizedBox(height: Space.s),
@@ -110,12 +111,12 @@ class DuplicateBackupsTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final found = ref.watch(duplicateBackupsProvider).value;
-    if (found == null || found.isEmpty) return const SizedBox.shrink();
+    if (found == null || found.isEmpty) return SizedBox.shrink();
     return ListGroup(
       children: [
         ListTile(
           leading: Icon(Icons.auto_delete_outlined, color: context.colors.text2),
-          title: const Text('Remove duplicate backups'),
+          title: Text(context.tr('Remove duplicate backups')),
           subtitle: Text(
             found.extras.isEmpty
                 ? 'Merge the second ${BackupController.rootFolder} folder into the first'

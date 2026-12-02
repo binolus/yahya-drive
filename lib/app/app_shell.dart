@@ -35,6 +35,7 @@ import '../infrastructure/database/app_database.dart'
 import 'desktop_sidebar.dart';
 import 'launch_action.dart';
 import 'theme/tokens.dart';
+import '../core/l10n/app_strings.dart';
 
 /// Three places to be: Home, Files, Photos. Transfers is not a place, it is
 /// something happening, so it shows as a line above the bar while it
@@ -157,9 +158,7 @@ class _AppShellState extends ConsumerState<AppShell> {
     // shell listens rather than rebuild each time their count changes.
     ref.listen<EditNotice?>(editOutboxProvider.select((s) => s.notice), (_, notice) {
       if (notice == null) return;
-      showSnack(
-        context,
-        '"${notice.name}" changed on another device, so your ${notice.verb} was skipped.',
+      showSnack(context, '"${notice.name}" changed on another device, so your ${notice.verb} was skipped.',
       );
     });
     // Keeps the recent folders, and their targets in the system share
@@ -289,8 +288,8 @@ class _AppShellState extends ConsumerState<AppShell> {
       SystemNavigator.pop();
       return;
     }
-    _exitWindow = Timer(const Duration(seconds: 2), () {});
-    showSnack(context, 'Press back again to exit');
+    _exitWindow = Timer(Duration(seconds: 2), () {});
+    showSnack(context, context.tr('Press back again to exit'));
   }
 
   @override
@@ -691,7 +690,7 @@ class _BulkStrip extends ConsumerWidget {
       progressColor: waiting ? colors.text3 : null,
       trailing: TextButton(
         onPressed: (bulk?.stopping ?? false) ? null : edits.stop,
-        child: const Text('Stop'),
+        child: Text(context.tr('Stop')),
       ),
     );
 

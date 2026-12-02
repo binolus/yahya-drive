@@ -4,6 +4,7 @@ import '../../../app/theme/tokens.dart';
 import '../../../core/format/formatters.dart';
 import '../../../core/platform/app_platform.dart';
 import '../../../core/widgets/adaptive_sheet.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Asks before moving [count] files to the trash when [onPhone] of them are
 /// photos or videos this phone still has, and whether the phone's copies
@@ -66,7 +67,7 @@ class _TrashSheetState extends State<TrashSheet> {
     final onPhone = widget.onPhone;
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.l),
+        padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.l),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,7 +83,7 @@ class _TrashSheetState extends State<TrashSheet> {
               ].join(' '),
               style: context.text.bodyMedium,
             ),
-            const SizedBox(height: Space.m),
+            SizedBox(height: Space.m),
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
@@ -97,20 +98,20 @@ class _TrashSheetState extends State<TrashSheet> {
               value: _alsoPhone,
               onChanged: (value) => setState(() => _alsoPhone = value ?? false),
             ),
-            const SizedBox(height: Space.xl),
+            SizedBox(height: Space.xl),
             Row(
               children: [
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Cancel'),
+                    child: Text(context.tr('Cancel')),
                   ),
                 ),
-                const SizedBox(width: Space.m),
+                SizedBox(width: Space.m),
                 Expanded(
                   child: FilledButton(
                     onPressed: () => Navigator.pop(context, _alsoPhone),
-                    child: const Text('Move to Trash'),
+                    child: Text(context.tr('Move to Trash')),
                   ),
                 ),
               ],

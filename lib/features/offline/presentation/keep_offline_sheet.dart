@@ -10,6 +10,7 @@ import '../../../infrastructure/network/network_status.dart';
 import '../../drive/domain/drive_models.dart';
 import '../../transfers/data/transfer_policy.dart';
 import '../data/offline_sync.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// What keeping a folder offline takes, before anything downloads: how many
 /// files, how big, the room that needs, and whether the phone has it.
@@ -112,19 +113,19 @@ class KeepOfflineSheet extends ConsumerWidget {
 
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.l),
+        padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.l),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Keep "$folderName" on ${AppPlatform.thisDevice}?', style: context.text.titleMedium),
-            const SizedBox(height: 2),
+            SizedBox(height: 2),
             Text(
               '${Formatters.count(count, 'file')} · ${Formatters.bytes(bytes)}',
               style: context.text.bodyMedium?.copyWith(fontFeatures: tabularFigures),
             ),
-            const SizedBox(height: Space.l),
-            Text('New files added to it later follow on their own.', style: context.text.bodyMedium),
+            SizedBox(height: Space.l),
+            Text(context.tr('New files added to it later follow on their own.'), style: context.text.bodyMedium),
             const SizedBox(height: Space.s),
             if (free != null)
               Text(
@@ -136,31 +137,31 @@ class KeepOfflineSheet extends ConsumerWidget {
               ),
             if (onData != null)
               Padding(
-                padding: const EdgeInsets.only(top: Space.xs),
+                padding: EdgeInsets.only(top: Space.xs),
                 child: Text(onData, style: small?.copyWith(color: colors.text2)),
               ),
-            const SizedBox(height: Space.s),
+            SizedBox(height: Space.s),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Only over Wi-Fi'),
-              subtitle: const Text('For everything kept offline'),
+              title: Text(context.tr('Only over Wi-Fi')),
+              subtitle: Text(context.tr('For everything kept offline')),
               value: wifiOnly,
               onChanged: (on) => ref.read(offlineSyncProvider.notifier).setWifiOnly(on),
             ),
-            const SizedBox(height: Space.l),
+            SizedBox(height: Space.l),
             Row(
               children: [
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => Navigator.pop(context, false),
-                    child: const Text('Cancel'),
+                    child: Text(context.tr('Cancel')),
                   ),
                 ),
-                const SizedBox(width: Space.m),
+                SizedBox(width: Space.m),
                 Expanded(
                   child: FilledButton(
                     onPressed: estimate.tooBig ? null : () => Navigator.pop(context, true),
-                    child: const Text('Keep'),
+                    child: Text(context.tr('Keep')),
                   ),
                 ),
               ],

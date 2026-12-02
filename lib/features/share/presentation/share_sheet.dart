@@ -22,6 +22,7 @@ import '../../transfers/data/transfer_queue.dart';
 import '../../transfers/presentation/mobile_data_prompt.dart';
 import '../data/recent_destinations.dart';
 import '../data/share_intake.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// How the share sheet was closed.
 enum _Closed { uploaded, cancelled, freeUpSpace }
@@ -227,7 +228,7 @@ class _ShareSheetState extends ConsumerState<_ShareSheet> {
       await ref.read(shareIntakeProvider.notifier).clear(discard: true);
       if (!mounted) return;
       Navigator.pop(context, _Closed.uploaded);
-      showSnack(context, 'Nothing to upload');
+      showSnack(context, context.tr('Nothing to upload'));
       return;
     }
     await _enqueue(ref, resolved, folderId);
@@ -378,8 +379,8 @@ class _ShareSheetState extends ConsumerState<_ShareSheet> {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  subtitle: const Text('Folder'),
-                  trailing: const Text('Change'),
+                  subtitle: Text('Folder'),
+                  trailing: Text(context.tr('Change')),
                   onTap: () async {
                     final choice = await showFolderPicker(
                       context,
@@ -392,8 +393,8 @@ class _ShareSheetState extends ConsumerState<_ShareSheet> {
                 ),
               ),
               if (others.isNotEmpty) ...[
-                const SizedBox(height: Space.m),
-                Text('Recent', style: context.text.labelMedium),
+                SizedBox(height: Space.m),
+                Text(context.tr('Recent'), style: context.text.labelMedium),
                 const SizedBox(height: Space.s),
                 Wrap(
                   spacing: Space.s,
@@ -420,20 +421,20 @@ class _ShareSheetState extends ConsumerState<_ShareSheet> {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => Navigator.pop(context, _Closed.cancelled),
-                    child: const Text('Cancel'),
+                    child: Text(context.tr('Cancel')),
                   ),
                 ),
-                const SizedBox(width: Space.m),
+                SizedBox(width: Space.m),
                 Expanded(
                   child: noneFit
                       ? FilledButton(
                           onPressed: () =>
                               Navigator.pop(context, _Closed.freeUpSpace),
-                          child: const Text('Free up space'),
+                          child: Text(context.tr('Free up space')),
                         )
                       : FilledButton(
                           onPressed: _upload,
-                          child: const Text('Upload'),
+                          child: Text(context.tr('Upload')),
                         ),
                 ),
               ],

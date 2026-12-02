@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/theme/tokens.dart';
+import '../../core/l10n/app_strings.dart';
 
 /// A sentence and, when there is one, the action. Nothing decorative.
 class EmptyState extends StatelessWidget {
@@ -507,7 +508,7 @@ Future<bool> showConfirmDialog(
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(context.tr('Cancel')),
           ),
           TextButton(
             style: TextButton.styleFrom(

@@ -7,6 +7,7 @@ import '../../../core/format/formatters.dart';
 import '../../../core/widgets/common.dart';
 import '../../transfers/data/transfer_queue.dart';
 import '../data/free_up_space.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Offers to delete this phone's copies of photos and videos that are safely
 /// in the drive, keeping the newest for as long as the person chooses.
@@ -45,31 +46,31 @@ class _FreeUpSpaceSheet extends ConsumerWidget {
     final freeable = ref.watch(freeableProvider);
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.l),
+        padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.l),
         child: switch (freeable) {
           AsyncValue(:final value?) when value.isEmpty => Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Nothing to free up', style: context.text.titleMedium),
+              Text(context.tr('Nothing to free up'), style: context.text.titleMedium),
               const SizedBox(height: Space.s),
               Text(
                 describeFreeable(value, value, KeepWindow.nothing, DateTime.now()),
                 style: context.text.bodyMedium,
               ),
-              const SizedBox(height: Space.xl),
+              SizedBox(height: Space.xl),
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Close'),
+                  child: Text(context.tr('Close')),
                 ),
               ),
             ],
           ),
           AsyncValue(:final value?) => _Choice(all: value),
           AsyncError(:final error) => Padding(
-            padding: const EdgeInsets.symmetric(vertical: Space.xl),
+            padding: EdgeInsets.symmetric(vertical: Space.xl),
             child: Text('Couldn\'t check: $error'),
           ),
           _ => const Padding(
@@ -108,8 +109,8 @@ class _Choice extends ConsumerWidget {
           candidates.isEmpty ? 'Free up space' : label,
           style: context.text.titleMedium?.copyWith(fontFeatures: tabularFigures),
         ),
-        const SizedBox(height: Space.s),
-        Text('Keep on this phone', style: context.text.labelMedium),
+        SizedBox(height: Space.s),
+        Text(context.tr('Keep on this phone'), style: context.text.labelMedium),
         const SizedBox(height: Space.s),
         SizedBox(
           width: double.infinity,
@@ -129,20 +130,20 @@ class _Choice extends ConsumerWidget {
           style: context.text.bodyMedium?.copyWith(fontFeatures: tabularFigures),
         ),
         if (!candidates.isEmpty) ...[
-          const SizedBox(height: Space.s),
+          SizedBox(height: Space.s),
           TextButton(
-            style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 44)),
+            style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: Size(0, 44)),
             onPressed: () => context.push('/free-up'),
-            child: const Text('Show them'),
+            child: Text(context.tr('Show them')),
           ),
         ],
-        const SizedBox(height: Space.xl),
+        SizedBox(height: Space.xl),
         Row(
           children: [
             Expanded(
               child: OutlinedButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel'),
+                child: Text(context.tr('Cancel')),
               ),
             ),
             const SizedBox(width: Space.m),
@@ -157,9 +158,8 @@ class _Choice extends ConsumerWidget {
         // Android 11 and later confirm a delete once for each batch of 500,
         // which freeUpSpace sends one after another.
         if (candidates.count > 500) ...[
-          const SizedBox(height: Space.s),
-          Text(
-            'Android asks you to confirm, once per 500 items.',
+          SizedBox(height: Space.s),
+          Text(context.tr('Android asks you to confirm, once per 500 items.'),
             style: context.text.bodySmall,
           ),
         ],
@@ -180,12 +180,12 @@ class FreeUpSpaceTile extends ConsumerWidget {
     final keep = ref.watch(freeUpKeepProvider);
     // The gap below comes with the row, so a hidden row leaves none.
     return Padding(
-      padding: const EdgeInsets.only(bottom: Space.s),
+      padding: EdgeInsets.only(bottom: Space.s),
       child: ListGroup(
         children: [
           ListTile(
             leading: Icon(Icons.phonelink_erase_outlined, color: context.colors.text2),
-            title: const Text('Free up space on this phone'),
+            title: Text(context.tr('Free up space on this phone')),
             subtitle: Text(
               summarizeFreeable(candidates, keep, DateTime.now()),
               style: const TextStyle(fontFeatures: tabularFigures),

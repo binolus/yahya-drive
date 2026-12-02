@@ -5,6 +5,7 @@ import 'package:handy_tdlib/api.dart' as td;
 import '../../../infrastructure/telegram/telegram_client.dart';
 import '../data/auth_controller.dart';
 import 'auth_layout.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Sign-in states Telegrive leaves to the official app: creating a brand new
 /// Telegram account, or setting up a login email.
@@ -27,7 +28,7 @@ class UnsupportedAuthScreen extends ConsumerWidget {
       ),
       primary: FilledButton(
         onPressed: () => ref.read(authControllerProvider.notifier).editPhone(),
-        child: const Text('Use a different number'),
+        child: Text(context.tr('Use a different number')),
       ),
       children: const [],
     );

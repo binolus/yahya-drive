@@ -13,6 +13,7 @@ import '../../photos/presentation/media_grid.dart';
 import '../../transfers/data/transfer_queue.dart';
 import '../../transfers/domain/transfer_error.dart';
 import '../data/chat_media.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// The files in one Telegram chat, to pick and save into a drive folder.
 /// Telegram copies each one into the channel itself, so nothing is
@@ -283,7 +284,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
         message: describeTransferError(media.error),
         action: TextButton(
           onPressed: () => ref.invalidate(chatMediaProvider(_source)),
-          child: const Text('Try again'),
+          child: Text(context.tr('Try again')),
         ),
       );
     }
@@ -296,7 +297,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
         return EmptyState(
           title: 'This chat didn\'t load',
           message: error,
-          action: TextButton(onPressed: _retryPage, child: const Text('Try again')),
+          action: TextButton(onPressed: _retryPage, child: Text(context.tr('Try again'))),
         );
       }
       if (!state.complete) return const Center(child: CircularProgressIndicator());
@@ -360,11 +361,11 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
   Widget _end(ChatMediaState state) {
     if (state.pageError case final error?) {
       return Padding(
-        padding: const EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.s, Space.s),
+        padding: EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.s, Space.s),
         child: Row(
           children: [
             Expanded(child: Text(error, style: context.text.bodySmall)),
-            TextButton(onPressed: _retryPage, child: const Text('Try again')),
+            TextButton(onPressed: _retryPage, child: Text(context.tr('Try again'))),
           ],
         ),
       );
@@ -410,12 +411,12 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
               InkWell(
                 onTap: _saving ? null : _pickFolder,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(Space.gutter, Space.m, Space.m, Space.m),
+                  padding: EdgeInsets.fromLTRB(Space.gutter, Space.m, Space.m, Space.m),
                   child: Row(
                     children: [
                       Icon(Icons.folder_outlined, color: colors.text2),
-                      const SizedBox(width: Space.m),
-                      Text('Save to', style: context.text.bodyMedium),
+                      SizedBox(width: Space.m),
+                      Text(context.tr('Save to'), style: context.text.bodyMedium),
                       const SizedBox(width: Space.s),
                       Expanded(
                         child: Text(

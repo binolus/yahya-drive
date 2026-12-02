@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/widgets/brand_mark.dart';
 import '../data/app_lock.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Covers the app while it is locked. The app underneath keeps its place,
 /// and the back gesture can't reach it.
@@ -63,26 +64,25 @@ class _LockScreenState extends ConsumerState<_LockScreen> with WidgetsBindingObs
       color: colors.bg,
       child: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(Space.x3),
+          padding: EdgeInsets.all(Space.x3),
           child: Column(
             children: [
-              const Spacer(),
-              const BrandMark(size: 72),
-              const SizedBox(height: Space.xxl),
-              Text('Yahya Drive is locked', style: context.text.titleLarge),
-              const SizedBox(height: Space.s),
-              Text(
-                'Use your fingerprint, face or screen lock to open it.',
+              Spacer(),
+              BrandMark(size: 72),
+              SizedBox(height: Space.xxl),
+              Text(context.tr('Yahya Drive is locked'), style: context.text.titleLarge),
+              SizedBox(height: Space.s),
+              Text(context.tr('Use your fingerprint, face or screen lock to open it.'),
                 textAlign: TextAlign.center,
                 style: context.text.bodyMedium,
               ),
-              const Spacer(),
+              Spacer(),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
                   onPressed: _unlock,
-                  icon: const Icon(Icons.lock_open_rounded),
-                  label: const Text('Unlock'),
+                  icon: Icon(Icons.lock_open_rounded),
+                  label: Text(context.tr('Unlock')),
                 ),
               ),
             ],

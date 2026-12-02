@@ -20,6 +20,7 @@ import '../../transfers/domain/transfer_wait.dart';
 import '../data/takeout_import.dart';
 import '../domain/takeout_catalog.dart';
 import 'takeout_status.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Takeout, opened at Google Photos alone.
 final Uri takeoutAddress = Uri.parse('https://takeout.google.com/settings/takeout/custom/photos');
@@ -39,12 +40,12 @@ class TakeoutScreen extends ConsumerWidget {
     final parts = ref.watch(_partsProvider);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Google Photos'),
+        title: Text('Google Photos'),
         actions: [
           if (parts.value?.isNotEmpty ?? false)
             PopupMenuButton<String>(
               onSelected: (_) => _startOver(context, ref),
-              itemBuilder: (_) => const [PopupMenuItem(value: 'over', child: Text('Start over'))],
+              itemBuilder: (_) => [PopupMenuItem(value: 'over', child: Text(context.tr('Start over')))],
             ),
         ],
       ),
@@ -78,7 +79,7 @@ Future<void> addTakeoutParts(BuildContext context, WidgetRef ref) async {
       showSnack(context, added == 1 ? 'Added 1 part' : 'Added $added parts');
     }
   } on PlatformException {
-    if (context.mounted) showSnack(context, 'Couldn\'t open the file picker.');
+    if (context.mounted) showSnack(context, context.tr('Couldn\'t open the file picker.'));
   }
 }
 
@@ -121,7 +122,7 @@ class _Steps extends ConsumerWidget {
               'Google Photos is already picked. Choose Next step.',
               trailing: TextButton(
                 onPressed: () => launchUrl(takeoutAddress, mode: LaunchMode.externalApplication),
-                child: const Text('Open'),
+                child: Text(context.tr('Open')),
               ),
             ),
             step(2, 'Choose how to get it', 'Send download link via email, Export once, .zip and 2 GB.'),
@@ -134,12 +135,12 @@ class _Steps extends ConsumerWidget {
           ],
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(Space.gutter, Space.xl, Space.gutter, 0),
+          padding: EdgeInsets.fromLTRB(Space.gutter, Space.xl, Space.gutter, 0),
           child: SizedBox(
             width: double.infinity,
             child: FilledButton(
               onPressed: () => addTakeoutParts(context, ref),
-              child: const Text('Choose the downloaded parts'),
+              child: Text(context.tr('Choose the downloaded parts')),
             ),
           ),
         ),
@@ -172,7 +173,7 @@ class _Import extends ConsumerWidget {
       null => null,
       final p when p.finished => null,
       final p when p.left == p.blocked => null,
-      _ when state.running => OutlinedButton(onPressed: controller.pause, child: const Text('Pause')),
+      _ when state.running => OutlinedButton(onPressed: controller.pause, child: Text(context.tr('Pause'))),
       final p => FilledButton(
         onPressed: controller.start,
         child: Text(p.total - p.left > 0 ? 'Import ${Formatters.number(p.left)} more' : 'Import'),
@@ -231,7 +232,7 @@ class _Import extends ConsumerWidget {
                       '${Formatters.count(progress!.missing, 'photo or video', 'photos and videos')} '
                       '${progress.missing == 1 ? 'is' : 'are'} no longer in your drive',
                   detail: 'Imported, then deleted for good or removed in Telegram.',
-                  trailing: TextButton(onPressed: controller.importMissingAgain, child: const Text('Import again')),
+                  trailing: TextButton(onPressed: controller.importMissingAgain, child: Text(context.tr('Import again'))),
                 ),
               if (bulk != null)
                 StatusLine(
@@ -244,7 +245,7 @@ class _Import extends ConsumerWidget {
                       ? null
                       : TextButton(
                           onPressed: ref.read(bulkEditsProvider.notifier).stop,
-                          child: const Text('Stop'),
+                          child: Text(context.tr('Stop')),
                         ),
                 )
               else if (state.withoutPreview.count > 0)
@@ -263,7 +264,7 @@ class _Import extends ConsumerWidget {
                       state.withoutPreview,
                       ref.read(takeoutImportProvider.notifier).makePreviews,
                     ),
-                    child: const Text('Make previews'),
+                    child: Text(context.tr('Make previews')),
                   ),
                 ),
               if (bulk == null && (progress?.extraMotion ?? 0) > 0)
@@ -275,7 +276,7 @@ class _Import extends ConsumerWidget {
                   detail: 'The photos your phone backed up already hold the movement.',
                   trailing: TextButton(
                     onPressed: () => _trashExtraMotion(context, ref, progress.extraMotion),
-                    child: const Text('Move to trash'),
+                    child: Text(context.tr('Move to trash')),
                   ),
                 ),
               if (missing.isNotEmpty)
@@ -287,7 +288,7 @@ class _Import extends ConsumerWidget {
                       : 'Parts ${_list(missing)} aren\'t here',
                   detail: 'Download ${missing.length == 1 ? 'it' : 'them'} from Google\'s email and add '
                       '${missing.length == 1 ? 'it' : 'them'}.',
-                  trailing: TextButton(onPressed: () => addTakeoutParts(context, ref), child: const Text('Add')),
+                  trailing: TextButton(onPressed: () => addTakeoutParts(context, ref), child: Text(context.tr('Add'))),
                 ),
               if ((progress?.failed ?? 0) > 0)
                 StatusLine(
@@ -295,7 +296,7 @@ class _Import extends ConsumerWidget {
                   color: colors.danger,
                   text: '${Formatters.count(progress!.failed, 'photo or video', 'photos and videos')} didn\'t import',
                   detail: 'Each was tried three times.',
-                  trailing: TextButton(onPressed: controller.retryFailed, child: const Text('Try again')),
+                  trailing: TextButton(onPressed: controller.retryFailed, child: Text(context.tr('Try again'))),
                 ),
               if (state.phase == TakeoutPhase.waitingForRoom)
                 StatusLine(
@@ -303,19 +304,19 @@ class _Import extends ConsumerWidget {
                   text: 'Made room?',
                   trailing: TextButton(
                     onPressed: () => controller.schedule(immediate: true),
-                    child: const Text('Try again'),
+                    child: Text(context.tr('Try again')),
                   ),
                 ),
             ],
           ),
         ],
         if (state.flights.isNotEmpty) ...[
-          const SectionHeader('Now'),
+          SectionHeader('Now'),
           ListGroup(children: [for (final flight in state.flights) _FlightRow(flight, key: ValueKey(flight.key))]),
         ],
         SectionHeader(
           'Parts · ${Formatters.number(parts.length)}',
-          trailing: TextButton(onPressed: () => addTakeoutParts(context, ref), child: const Text('Add')),
+          trailing: TextButton(onPressed: () => addTakeoutParts(context, ref), child: Text(context.tr('Add'))),
         ),
         ListGroup(
           children: [
@@ -618,7 +619,7 @@ class _DeletedParts extends ConsumerWidget {
             await controller.removePart(part.id);
           }
         },
-        itemBuilder: (_) => const [PopupMenuItem(value: 'clear', child: Text('Clear from the list'))],
+        itemBuilder: (_) => [PopupMenuItem(value: 'clear', child: Text(context.tr('Clear from the list')))],
       ),
     );
   }
@@ -726,17 +727,17 @@ class _PartRow extends ConsumerWidget {
               );
               if (!confirmed) return;
               if (!await controller.deletePart(part.id) && context.mounted) {
-                showSnack(context, 'Yahya Drive couldn\'t delete it. Delete it in your files app.');
+                showSnack(context, context.tr('Yahya Drive couldn\'t delete it. Delete it in your files app.'));
               }
             case 'remove':
               await controller.removePart(part.id);
           }
         },
         itemBuilder: (_) => [
-          if (problem != null) const PopupMenuItem(value: 'again', child: Text('Choose again')),
+          if (problem != null) PopupMenuItem(value: 'again', child: Text(context.tr('Choose again'))),
           if (problem != TakeoutPartProblem.noAccess)
-            const PopupMenuItem(value: 'delete', child: Text('Delete from this phone')),
-          const PopupMenuItem(value: 'remove', child: Text('Remove from the import')),
+            PopupMenuItem(value: 'delete', child: Text(context.tr('Delete from this phone'))),
+          PopupMenuItem(value: 'remove', child: Text(context.tr('Remove from the import'))),
         ],
       ),
     );

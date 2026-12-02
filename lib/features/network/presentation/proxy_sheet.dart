@@ -14,6 +14,7 @@ import '../../../infrastructure/telegram/telegram_exception.dart';
 import '../../auth/presentation/auth_layout.dart';
 import '../data/proxies.dart';
 import '../domain/proxy_link.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// The proxy sheet: how Telegram is connected right now, a link or typed
 /// details to connect through a new proxy, and the saved ones to switch
@@ -180,11 +181,11 @@ class _ProxySheetState extends ConsumerState<ProxySheet> {
                 const SizedBox(height: Space.l),
               ],
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.gutter),
+                padding: EdgeInsets.symmetric(horizontal: Space.gutter),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Proxy', style: context.text.titleMedium),
+                    Text(context.tr('Proxy'), style: context.text.titleMedium),
                     const SizedBox(height: Space.s),
                     Text(
                       'Connect through a proxy when Telegram is blocked or very slow here. '
@@ -239,11 +240,11 @@ class _ProxySheetState extends ConsumerState<ProxySheet> {
                 child: ListGroup(
                   margin: EdgeInsets.zero,
                   children: [
-                    const RadioListTile<int>(
+                    RadioListTile<int>(
                       value: 0,
                       controlAffinity: ListTileControlAffinity.leading,
-                      title: Text('Direct connection'),
-                      subtitle: Text('No proxy'),
+                      title: Text(context.tr('Direct connection')),
+                      subtitle: Text(context.tr('No proxy')),
                     ),
                     for (final entry in entries)
                       RadioListTile<int>(
@@ -262,7 +263,7 @@ class _ProxySheetState extends ConsumerState<ProxySheet> {
                               onTap: () => _change(
                                 () => ref.read(proxiesProvider.notifier).remove(entry.id),
                               ),
-                              child: const Text('Remove'),
+                              child: Text(context.tr('Remove')),
                             ),
                           ],
                         ),
@@ -397,21 +398,21 @@ class _Offer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: Space.gutter),
+      padding: EdgeInsets.symmetric(horizontal: Space.gutter),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Connect through this proxy?', style: context.text.titleMedium),
+          Text(context.tr('Connect through this proxy?'), style: context.text.titleMedium),
           const SizedBox(height: Space.xs),
           Text(
             '${link.label} · ${link.kind.label}',
             style: context.text.bodyMedium?.copyWith(fontFeatures: tabularFigures),
           ),
           FormError(error),
-          const SizedBox(height: Space.l),
+          SizedBox(height: Space.l),
           BusyButton(label: 'Connect', busy: busy, onPressed: onConnect),
-          const SizedBox(height: Space.xs),
-          TextButton(onPressed: busy ? null : onNotNow, child: const Text('Not now')),
+          SizedBox(height: Space.xs),
+          TextButton(onPressed: busy ? null : onNotNow, child: Text(context.tr('Not now'))),
         ],
       ),
     );

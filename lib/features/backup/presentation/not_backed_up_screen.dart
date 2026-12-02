@@ -8,6 +8,7 @@ import '../../../core/widgets/common.dart';
 import '../../files/presentation/file_actions.dart';
 import '../data/backup_controller.dart';
 import 'phone_asset_row.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Every photo that hasn't reached the drive: the ones out of tries, each
 /// with the reason and Retry or Skip, then how many still wait and for
@@ -24,13 +25,13 @@ class NotBackedUpScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Not backed up'),
+        title: Text(context.tr('Not backed up')),
         actions: [
           TextButton(
             onPressed: failed == null || failed.isEmpty
                 ? null
                 : () => FileActions.guarded(context, controller.retryFailed),
-            child: const Text('Retry all'),
+            child: Text(context.tr('Retry all')),
           ),
           const SizedBox(width: Space.s),
         ],
@@ -66,12 +67,12 @@ class NotBackedUpScreen extends ConsumerWidget {
                                   context,
                                   () => controller.retryOne(record.assetId),
                                 ),
-                                child: const Text('Retry'),
+                                child: Text(context.tr('Retry')),
                               ),
                               TextButton(
                                 style: _compact(context),
                                 onPressed: () => _skip(context, controller, record.assetId),
-                                child: const Text('Skip'),
+                                child: Text(context.tr('Skip')),
                               ),
                             ],
                           ),
@@ -116,7 +117,7 @@ class NotBackedUpScreen extends ConsumerWidget {
                             TextButton(
                               style: _compact(context),
                               onPressed: () => FileActions.guarded(context, controller.unskipAll),
-                              child: const Text('Bring back'),
+                              child: Text(context.tr('Bring back')),
                             ),
                           ],
                         ),

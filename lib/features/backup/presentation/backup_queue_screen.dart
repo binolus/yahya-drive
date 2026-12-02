@@ -17,6 +17,7 @@ import 'backup_card.dart';
 import 'backup_pause_sheet.dart';
 import 'phone_asset_row.dart';
 import 'phone_media_viewer.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// What photo backup is working through, live. Waiting has what is going
 /// up now, each with how far it has got, then everything still to go,
@@ -60,9 +61,9 @@ class _BackupQueueScreenState extends ConsumerState<BackupQueueScreen> {
           },
           child: Scaffold(
             appBar: _selection.active
-                ? mediaSelectionAppBar(context, selection: _selection, files: backedUp ?? const [])
+                ? mediaSelectionAppBar(context, selection: _selection, files: backedUp ?? [])
                 : AppBar(
-                    title: const Text('Backup queue'),
+                    title: Text(context.tr('Backup queue')),
                     actions: [
                       if (backup.enabled)
                         backup.phase == BackupPhase.paused

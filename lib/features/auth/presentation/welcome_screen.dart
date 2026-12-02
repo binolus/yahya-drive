@@ -10,6 +10,7 @@ import '../../../core/widgets/brand_mark.dart';
 import '../../../core/widgets/file_visuals.dart';
 import '../../../infrastructure/storage/preferences.dart';
 import '../data/auth_controller.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Says plainly what Telegrive is and where the files go, then gets out of
 /// the way. A phone opens on it; a computer opens on the QR code instead,
@@ -36,12 +37,11 @@ class WelcomeScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const BrandLockup(markSize: 36),
-                  const Spacer(),
-                  const _Glimpse(),
-                  const Spacer(),
-                  Text(
-                    'Your files, kept in your own Telegram.',
+                  BrandLockup(markSize: 36),
+                  Spacer(),
+                  _Glimpse(),
+                  Spacer(),
+                  Text(context.tr('Your files, kept in your own Telegram.'),
                     style: context.text.headlineMedium,
                   ),
                   const SizedBox(height: Space.l),
@@ -67,18 +67,17 @@ class WelcomeScreen extends ConsumerWidget {
                         fontFeatures: tabularFigures,
                       ),
                     ),
-                    const SizedBox(height: Space.xxl),
+                    SizedBox(height: Space.xxl),
                   ],
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton(
                       onPressed: () => ref.read(authControllerProvider.notifier).startSignIn(),
-                      child: const Text('Sign in with Telegram'),
+                      child: Text(context.tr('Sign in with Telegram')),
                     ),
                   ),
-                  const SizedBox(height: Space.l),
-                  Text(
-                    'Independent app, not affiliated with Telegram.',
+                  SizedBox(height: Space.l),
+                  Text(context.tr('Independent app, not affiliated with Telegram.'),
                     style: context.text.bodySmall?.copyWith(
                       color: colors.text3,
                     ),

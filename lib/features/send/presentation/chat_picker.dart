@@ -10,6 +10,7 @@ import '../../../core/widgets/adaptive_sheet.dart';
 import '../../../core/widgets/common.dart';
 import '../../drive/data/previews.dart';
 import '../data/telegram_chats.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// The chats picked, and the message to send before the files; an empty
 /// message means none.
@@ -225,7 +226,7 @@ class _SourceRow extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: chat.canSave ? null : TextStyle(color: context.colors.text3),
       ),
-      subtitle: chat.canSave ? null : const Text('Saving is turned off in this chat'),
+      subtitle: chat.canSave ? null : Text(context.tr('Saving is turned off in this chat')),
       onTap: chat.canSave ? () => Navigator.pop<TelegramChat>(context, chat) : null,
     );
   }

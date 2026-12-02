@@ -11,6 +11,7 @@ import '../../files/presentation/file_actions.dart';
 import '../../files/presentation/file_location.dart';
 import '../../files/presentation/file_tiles.dart';
 import '../data/pending_deletes.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// What was deleted in the last 30 days, to restore or delete for good.
 class TrashScreen extends ConsumerWidget {
@@ -31,12 +32,12 @@ class TrashScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Trash'),
+        title: Text(context.tr('Trash')),
         actions: [
           if (contents != null && !contents.isEmpty)
             TextButton(
               onPressed: () => FileActions.emptyTrash(context, ref, contents),
-              child: const Text('Empty trash'),
+              child: Text(context.tr('Empty trash')),
             ),
           const SizedBox(width: Space.s),
         ],
@@ -140,10 +141,10 @@ class TrashScreen extends ConsumerWidget {
                   style: context.text.titleSmall,
                 ),
               ),
-              const Divider(height: 1),
+              Divider(height: 1),
               ListTile(
                 leading: Icon(Icons.restore_rounded, color: colors.text2),
-                title: const Text('Restore'),
+                title: Text(context.tr('Restore')),
                 onTap: () => run(
                   () => FileActions.restore(
                     context,
@@ -158,8 +159,7 @@ class TrashScreen extends ConsumerWidget {
                   Icons.delete_forever_outlined,
                   color: colors.danger,
                 ),
-                title: Text(
-                  'Delete for good',
+                title: Text(context.tr('Delete for good'),
                   style: context.text.bodyLarge?.copyWith(color: colors.danger),
                 ),
                 onTap: () => run(

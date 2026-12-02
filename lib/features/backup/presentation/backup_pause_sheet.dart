@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/format/formatters.dart';
 import '../data/backup_controller.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// When a pause "until tomorrow morning" ends: eight o'clock the day after
 /// [now].
@@ -27,12 +28,12 @@ Future<void> showBackupPauseSheet(BuildContext context, WidgetRef ref) async {
       );
       return SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.l),
+          padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.l),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Pause backup', style: context.text.titleMedium),
+              Text(context.tr('Pause backup'), style: context.text.titleMedium),
               const SizedBox(height: Space.s),
               Text(
                 'Uploads under way stop where they are and carry on when backup '

@@ -2,6 +2,11 @@
 
 All notable changes in **Yahya Drive** are documented here.
 
+## v1.3.1
+
+### Improved
+- **Bahasa Indonesia UI yang lebih menyeluruh**: hampir seluruh teks pada layar, sheet, dan dialog kini diterjemahkan memakai bahasa Indonesia baku sesuai panduan EYD.
+- Istilah produk dan teknis (Yahya Drive, Telegram, File Explorer, Send to, WebDAV, SHA-256) sengaja dipertahankan apa adanya.
 ## v1.3.0
 
 ### Added

@@ -9,6 +9,7 @@ import '../../files/presentation/file_actions.dart';
 import '../../files/presentation/file_tiles.dart';
 import '../../lock/data/app_lock.dart';
 import '../data/private_space.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// The private folders, and the files made private on their own, from
 /// Settings › Private, behind the phone's lock.
@@ -18,11 +19,11 @@ class PrivateScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final folders = ref.watch(privateTopFoldersProvider);
-    final files = ref.watch(privateFilesProvider).value ?? const [];
+    final files = ref.watch(privateFilesProvider).value ?? [];
     return PrivateGate(
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Private'),
+          title: Text(context.tr('Private')),
           actions: [
             // Trash lists what is in Private only while it is open, so
             // the way to it from here is the one that shows it.
@@ -134,9 +135,7 @@ class _PrivateGateState extends ConsumerState<PrivateGate> {
     final lock = ref.read(appLockProvider.notifier);
     if (!await lock.canConfirm()) {
       if (mounted) {
-        showSnack(
-          context,
-          'Set up ${AppPlatform.unlockMethods} on ${AppPlatform.thisDevice} to use Private.',
+        showSnack(context, 'Set up ${AppPlatform.unlockMethods} on ${AppPlatform.thisDevice} to use Private.',
         );
       }
       return;
@@ -160,12 +159,12 @@ class _PrivateGateState extends ConsumerState<PrivateGate> {
       });
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Private')),
+      appBar: AppBar(title: Text(context.tr('Private'))),
       body: EmptyState(
         icon: Icons.lock_outline_rounded,
         title: 'Private is locked',
         message: 'It opens with ${AppPlatform.unlockMethods}.',
-        action: FilledButton(onPressed: _unlock, child: const Text('Unlock')),
+        action: FilledButton(onPressed: _unlock, child: Text(context.tr('Unlock'))),
       ),
     );
   }

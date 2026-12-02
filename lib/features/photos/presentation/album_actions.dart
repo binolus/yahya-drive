@@ -12,6 +12,7 @@ import '../../drive/domain/drive_models.dart';
 import '../../files/data/bulk_edits.dart';
 import '../../files/presentation/file_actions.dart';
 import '../../trash/data/pending_deletes.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Making, filling and tidying photo albums.
 abstract final class AlbumActions {
@@ -92,9 +93,7 @@ abstract final class AlbumActions {
     } catch (e) {
       debugPrint('[Albums] Could not lift "$name" to the top: $e');
       if (context.mounted) {
-        showSnack(
-          context,
-          'Couldn\'t move "$name" to the top of Albums: ${FileActions.failureOf(e)}',
+        showSnack(context, 'Couldn\'t move "$name" to the top of Albums: ${FileActions.failureOf(e)}',
           queue: true,
         );
       }
@@ -208,8 +207,8 @@ class _AlbumPicker extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.s),
-              child: Text('Add to album', style: context.text.titleMedium),
+              padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.s),
+              child: Text(context.tr('Add to album'), style: context.text.titleMedium),
             ),
             ListTile(
               leading: SizedBox.square(
@@ -222,7 +221,7 @@ class _AlbumPicker extends ConsumerWidget {
                   child: Icon(Icons.add_rounded, color: context.colors.text2),
                 ),
               ),
-              title: const Text('New album'),
+              title: Text(context.tr('New album')),
               onTap: () => Navigator.pop(context, AlbumActions._newAlbum),
             ),
             Flexible(

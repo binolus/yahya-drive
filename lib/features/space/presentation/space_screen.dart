@@ -21,6 +21,7 @@ import '../../files/presentation/file_tiles.dart';
 import '../../offline/data/offline_sync.dart';
 import '../../transfers/data/transfer_queue.dart';
 import '../data/phone_usage.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Where the space goes. First the drive, which Telegram stores: its
 /// biggest files, which can be moved or put in the trash from here, its
@@ -76,7 +77,7 @@ class _SpaceScreenState extends ConsumerState<SpaceScreen> {
         if (!didPop) _clearSelection();
       },
       child: Scaffold(
-        appBar: _selecting ? _selectionBar(files) : AppBar(title: const Text('Space')),
+        appBar: _selecting ? _selectionBar(files) : AppBar(title: Text(context.tr('Space'))),
         // Built whole rather than as rows come into view, so it can open at
         // this phone's figures however long the lists above them are.
         body: SingleChildScrollView(
@@ -182,12 +183,11 @@ class _DriveTotal extends StatelessWidget {
   Widget build(BuildContext context) {
     const figures = TextStyle(fontFeatures: tabularFigures);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, 0),
+      padding: EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            '${Formatters.bytes(summary.bytes)} in your drive',
+          Text('${Formatters.bytes(summary.bytes)} in your drive',
             style: context.text.titleMedium?.merge(figures),
           ),
           const SizedBox(height: Space.xs),
@@ -243,11 +243,11 @@ class _TrashRow extends ConsumerWidget {
     if (totals == null || totals.$1 == 0) return const SizedBox.shrink();
     final (count, bytes) = totals;
     return Padding(
-      padding: const EdgeInsets.only(top: Space.xxl),
+      padding: EdgeInsets.only(top: Space.xxl),
       child: ListGroup(
         children: [
           ListTile(
-            title: const Text('Trash'),
+            title: Text(context.tr('Trash')),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -316,7 +316,7 @@ class _OnThisPhone extends ConsumerWidget {
                     ),
               action: TextButton(
                 onPressed: busy ? null : () => _clearOpenedFiles(context, ref),
-                child: const Text('Clear'),
+                child: Text(context.tr('Clear')),
               ),
             ),
             _UsageRow(
@@ -329,7 +329,7 @@ class _OnThisPhone extends ConsumerWidget {
                   () => clearThumbnails(ref),
                   success: 'Thumbnails cleared',
                 ),
-                child: const Text('Clear'),
+                child: Text(context.tr('Clear')),
               ),
             ),
             if (measured != null && measured.leftovers > 0)
@@ -343,7 +343,7 @@ class _OnThisPhone extends ConsumerWidget {
                     () => clearLeftovers(ref),
                     success: 'Leftovers cleared',
                   ),
-                  child: const Text('Clear'),
+                  child: Text(context.tr('Clear')),
                 ),
               ),
             _UsageRow(
@@ -366,7 +366,7 @@ class _OnThisPhone extends ConsumerWidget {
                     : 'Safely in your drive. Free up keeps the last ${keep.label}.',
                 action: TextButton(
                   onPressed: () => showFreeUpSpace(context, ref),
-                  child: const Text('Free up'),
+                  child: Text(context.tr('Free up')),
                 ),
               ),
             _UsageRow(

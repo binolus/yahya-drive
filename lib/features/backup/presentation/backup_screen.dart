@@ -28,6 +28,7 @@ import 'backup_pause_sheet.dart';
 import 'duplicates_sheet.dart';
 import 'free_up_space_sheet.dart';
 import 'watched_folder_sheets.dart';
+import '../../../core/l10n/app_strings.dart';
 
 final _deviceFoldersProvider = FutureProvider.autoDispose<List<DeviceFolder>>(
   (ref) => ref.read(backupControllerProvider.notifier).deviceFolders(),
@@ -59,11 +60,11 @@ class BackupScreen extends ConsumerWidget {
     // Photo backup's Mobile data choice governs the watched folders too, so
     // the group shows while either is in use.
     final when = [
-      const SectionHeader('When'),
+      SectionHeader('When'),
       ListGroup(
         children: [
           ListTile(
-            title: const Text('Mobile data'),
+            title: Text(context.tr('Mobile data')),
             subtitle: Text(
               [
                 mobileData.explanation(folders: watching),
@@ -94,7 +95,7 @@ class BackupScreen extends ConsumerWidget {
           ),
           if (backup.enabled)
             SwitchListTile(
-              title: const Text('Small copies first on mobile data'),
+              title: Text(context.tr('Small copies first on mobile data')),
               subtitle: Text(
                 'About 300 KB a photo, so new photos are safe straight away. '
                 'Originals follow on Wi-Fi${withinLimit ? ' or within your monthly limit' : ''}.',
@@ -110,7 +111,7 @@ class BackupScreen extends ConsumerWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Photo backup')),
+      appBar: AppBar(title: Text(context.tr('Photo backup'))),
       body: ListView(
         padding: const EdgeInsets.only(bottom: Space.x4),
         children: [
@@ -190,7 +191,7 @@ class BackupScreen extends ConsumerWidget {
                       'outside this phone.',
                   trailing: TextButton(
                     onPressed: controller.retryMissing,
-                    child: const Text('Back up again'),
+                    child: Text(context.tr('Back up again')),
                   ),
                 ),
               ],
@@ -203,19 +204,18 @@ class BackupScreen extends ConsumerWidget {
             if (folders) const _WatchedFolders(),
             if (TakeoutFiles.supported) const _FromGoogle(),
             const SizedBox(height: Space.xxl),
-            const DuplicateBackupsTile(),
-            const SizedBox(height: Space.m),
+            DuplicateBackupsTile(),
+            SizedBox(height: Space.m),
             ListGroup(
               children: [
                 if (backup.phase != BackupPhase.paused)
                   ListTile(
-                    title: const Text('Pause backup'),
-                    subtitle: const Text('For an hour, until tomorrow, or until you resume it'),
+                    title: Text(context.tr('Pause backup')),
+                    subtitle: Text(context.tr('For an hour, until tomorrow, or until you resume it')),
                     onTap: () => showBackupPauseSheet(context, ref),
                   ),
                 ListTile(
-                  title: Text(
-                    'Turn off backup',
+                  title: Text(context.tr('Turn off backup'),
                     style: context.text.bodyLarge?.copyWith(color: colors.danger),
                   ),
                   onTap: () async {
@@ -276,11 +276,11 @@ class _WhileClosed extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionHeader('While the app is closed'),
+        SectionHeader('While the app is closed'),
         ListGroup(
           children: [
             SwitchListTile(
-              title: const Text('Back up on its own'),
+              title: Text(context.tr('Back up on its own')),
               subtitle: Text(
                 prefs.backupMobileData == BackupMobileData.off
                     ? 'When the phone is charging and on Wi-Fi.'
@@ -315,7 +315,7 @@ class _WhileClosed extends ConsumerWidget {
                       await BackupWorker.schedule();
                       recheck();
                     },
-                    child: const Text('Fix'),
+                    child: Text(context.tr('Fix')),
                   ),
                 )
               else
@@ -337,7 +337,7 @@ class _WhileClosed extends ConsumerWidget {
                       await BatterySettings.open();
                       recheck();
                     },
-                    child: const Text('Open'),
+                    child: Text(context.tr('Open')),
                   ),
                 ),
               if (!health.notificationsOk)
@@ -350,7 +350,7 @@ class _WhileClosed extends ConsumerWidget {
                       await AppNotifications.openSettings();
                       recheck();
                     },
-                    child: const Text('Turn on'),
+                    child: Text(context.tr('Turn on')),
                   ),
                 ),
             ],
@@ -406,8 +406,8 @@ class _WhatToBackUp extends ConsumerWidget {
             children: open
                 ? [
                     SwitchListTile(
-                      title: const Text('Videos'),
-                      subtitle: const Text('Photos are always included'),
+                      title: Text(context.tr('Videos')),
+                      subtitle: Text(context.tr('Photos are always included')),
                       value: prefs.backupVideos,
                       onChanged: (value) async {
                         await controller.setIncludeVideos(value);
@@ -445,13 +445,13 @@ class _FolderList extends ConsumerWidget {
     final controller = ref.read(backupControllerProvider.notifier);
 
     final header = Padding(
-      padding: const EdgeInsets.fromLTRB(Space.gutter, Space.l, Space.gutter, Space.xs),
+      padding: EdgeInsets.fromLTRB(Space.gutter, Space.l, Space.gutter, Space.xs),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Folders on this phone', style: context.text.titleSmall),
-          const SizedBox(height: 2),
-          Text('New folders are backed up and shown in Photos.', style: context.text.bodySmall),
+          Text(context.tr('Folders on this phone'), style: context.text.titleSmall),
+          SizedBox(height: 2),
+          Text(context.tr('New folders are backed up and shown in Photos.'), style: context.text.bodySmall),
         ],
       ),
     );
@@ -463,8 +463,8 @@ class _FolderList extends ConsumerWidget {
           header,
           if (value.isEmpty)
             Padding(
-              padding: const EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.l),
-              child: Text('No photo folders found.', style: context.text.bodyMedium),
+              padding: EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.l),
+              child: Text(context.tr('No photo folders found.'), style: context.text.bodyMedium),
             ),
           for (final (folder, mode) in [
             for (final folder in value) (folder, controller.modeOf(folder.name)),
@@ -511,8 +511,8 @@ class _FolderList extends ConsumerWidget {
         children: [
           header,
           Padding(
-            padding: const EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.l),
-            child: Text('Allow photo access to choose folders.', style: context.text.bodyMedium),
+            padding: EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.l),
+            child: Text(context.tr('Allow photo access to choose folders.'), style: context.text.bodyMedium),
           ),
         ],
       ),
@@ -540,7 +540,7 @@ class _FolderSync extends ConsumerWidget {
     final any = ref.watch(watchedFolderViewsProvider.select((v) => v.value?.isNotEmpty ?? false));
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Folder sync'),
+        title: Text(context.tr('Folder sync')),
         actions: [
           if (!paused && any)
             IconButton(
@@ -563,7 +563,7 @@ class _FolderSync extends ConsumerWidget {
                     icon: Icons.pause_circle_outline_rounded,
                     text: 'Folder sync is paused',
                     detail: 'Nothing new goes up, and what was going waits in Transfers.',
-                    trailing: TextButton(onPressed: folders.resume, child: const Text('Resume')),
+                    trailing: TextButton(onPressed: folders.resume, child: Text(context.tr('Resume'))),
                   ),
                 ],
               ),
@@ -608,7 +608,7 @@ class _WatchedFolders extends ConsumerWidget {
                 for (final view in views) _WatchedFolderRow(view, key: ValueKey(view.row.id)),
                 ListTile(
                   leading: Icon(Icons.add_rounded, color: colors.text2),
-                  title: const Text('Add a folder'),
+                  title: Text(context.tr('Add a folder')),
                   subtitle: views.isEmpty
                       ? Text(
                           AppPlatform.isDesktop
@@ -649,7 +649,7 @@ class _WatchedFolderRow extends ConsumerWidget {
           detail: 'Yahya Drive can\'t read this folder any more.',
           trailing: TextButton(
             onPressed: () => chooseWatchedFolderAgain(context, ref, view),
-            child: const Text('Choose again'),
+            child: Text(context.tr('Choose again')),
           ),
           onTap: open,
         );
@@ -665,7 +665,7 @@ class _WatchedFolderRow extends ConsumerWidget {
               await ref.read(watchedFoldersProvider.notifier).useMobileData();
               ref.invalidate(preferencesProvider);
             },
-            child: const Text('Use data'),
+            child: Text(context.tr('Use data')),
           ),
           onTap: open,
         );
@@ -706,7 +706,7 @@ class _WatchedFolderRow extends ConsumerWidget {
           trailing: status.failed > 0
               ? TextButton(
                   onPressed: () => ref.read(watchedFoldersProvider.notifier).retryFailed(view.row.id),
-                  child: const Text('Retry'),
+                  child: Text(context.tr('Retry')),
                 )
               : null,
           onTap: open,
@@ -769,12 +769,12 @@ class _FromGoogle extends ConsumerWidget {
         ListGroup(
           children: [
             if (started)
-              const TakeoutStatusLine()
+              TakeoutStatusLine()
             else
               ListTile(
                 leading: Icon(Icons.photo_library_outlined, color: colors.text2),
-                title: const Text('Import from Google Photos'),
-                subtitle: const Text('Bring in your library, albums and all, with Google Takeout.'),
+                title: Text(context.tr('Import from Google Photos')),
+                subtitle: Text(context.tr('Bring in your library, albums and all, with Google Takeout.')),
                 onTap: () => context.push('/takeout'),
               ),
           ],

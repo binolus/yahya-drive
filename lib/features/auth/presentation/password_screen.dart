@@ -8,6 +8,7 @@ import '../../../infrastructure/telegram/telegram_client.dart';
 import '../../../infrastructure/telegram/telegram_exception.dart';
 import '../data/auth_controller.dart';
 import 'auth_layout.dart';
+import '../../../core/l10n/app_strings.dart';
 
 class PasswordScreen extends ConsumerStatefulWidget {
   const PasswordScreen({super.key});
@@ -55,14 +56,13 @@ class _PasswordScreenState extends ConsumerState<PasswordScreen> {
 
     return AuthLayout(
       title: 'Two-step verification',
-      subtitle: const Text(
-        'Your account has an extra password. Enter it to finish signing in.',
+      subtitle: Text(context.tr('Your account has an extra password. Enter it to finish signing in.'),
       ),
       onBack: _busy ? null : useAnother,
       primary: BusyButton(label: 'Unlock', busy: _busy, onPressed: _submit),
       secondary: TextButton(
         onPressed: _busy ? null : useAnother,
-        child: const Text('Wrong account? Use another'),
+        child: Text(context.tr('Wrong account? Use another')),
       ),
       children: [
         TextField(

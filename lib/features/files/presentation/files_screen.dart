@@ -24,6 +24,7 @@ import 'file_actions.dart';
 import 'file_selection_bar.dart';
 import 'file_tiles.dart';
 import 'marquee_selection.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// The folder browser. `folderId == null` is the drive root.
 class FilesScreen extends ConsumerStatefulWidget {
@@ -610,14 +611,14 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
                       }
                     },
                     itemBuilder: (_) => [
-                      const PopupMenuItem(
+                      PopupMenuItem(
                         value: _FilesMenu.select,
-                        child: Text('Select'),
+                        child: Text(context.tr('Select')),
                       ),
                       if (widget.folderId == null)
-                        const PopupMenuItem(
+                        PopupMenuItem(
                           value: _FilesMenu.trash,
-                          child: Text('Trash'),
+                          child: Text(context.tr('Trash')),
                         ),
                     ],
                   ),
@@ -695,7 +696,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
                             ref,
                             folderId: widget.folderId,
                           ),
-                          child: const Text('Upload files'),
+                          child: Text(context.tr('Upload files')),
                         ),
                       ),
                     )
@@ -882,9 +883,8 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
       if (searching && forwarded.isEmpty)
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.l),
-            child: Text(
-              'No forwarded file has "$_forwardedQuery" in its name.',
+            padding: EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.l),
+            child: Text('No forwarded file has "$_forwardedQuery" in its name.',
               style: context.text.bodyMedium,
             ),
           ),
@@ -1221,7 +1221,7 @@ class _InPrivate extends StatelessWidget {
         title: 'This folder is in Private',
         action: FilledButton(
           onPressed: () => context.push('/private/$folderId'),
-          child: const Text('Open in Private'),
+          child: Text(context.tr('Open in Private')),
         ),
       ),
     );

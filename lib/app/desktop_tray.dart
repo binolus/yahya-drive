@@ -17,6 +17,7 @@ import '../features/transfers/data/transfer_queue.dart';
 import '../infrastructure/database/tables.dart';
 import '../infrastructure/storage/preferences.dart';
 import 'router.dart';
+import '../core/l10n/app_strings.dart';
 
 /// Telegrive in a Mac's menu bar, Windows' notification area or a Linux
 /// tray, while Keep running in the background is on. Closing the window
@@ -227,14 +228,14 @@ class DesktopTray with TrayListener, WindowListener {
     return showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Keep Yahya Drive running?'),
+        title: Text(context.tr('Keep Yahya Drive running?')),
         content: Text(
           'Yahya Drive can stay in the ${AppPlatform.tray} with its window closed, syncing your '
           'folders and finishing transfers. You can change this in Settings.',
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Quit')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Keep running')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(context.tr('Quit'))),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(context.tr('Keep running'))),
         ],
       ),
     );

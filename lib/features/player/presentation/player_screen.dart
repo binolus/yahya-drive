@@ -25,6 +25,7 @@ import '../data/play_positions.dart';
 import '../data/playback.dart';
 import '../data/stream_server.dart';
 import 'player_controls.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Keeps the length a player found for [file] in the index when the drive
 /// doesn't know it yet, so its rows and tiles can say it from now on. It
@@ -684,11 +685,11 @@ class _Problem extends ConsumerWidget {
               style: const TextStyle(color: Colors.white),
             ),
             if (file != null) ...[
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
               FilledButton.tonal(
                 onPressed: () =>
                     FileActions.playInAnotherApp(context, ref, file!),
-                child: const Text('Open with another app'),
+                child: Text(context.tr('Open with another app')),
               ),
             ],
           ],

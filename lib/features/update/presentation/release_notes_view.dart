@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../app/theme/tokens.dart';
+import '../../../core/l10n/app_strings.dart';
 
 enum _BlockKind { h1, h2, h3, bullet, paragraph }
 
@@ -43,8 +44,7 @@ class ReleaseNotesView extends StatelessWidget {
     final text = context.text;
 
     if (blocks.isEmpty) {
-      return Text(
-        'A new portable Windows build of Yahya Drive is available.',
+      return Text(context.tr('A new portable Windows build of Yahya Drive is available.'),
         style: text.bodyMedium?.copyWith(color: colors.text2),
       );
     }
@@ -315,16 +315,15 @@ Future<void> showChangelogDialog(
               ),
               child: Icon(Icons.history_rounded, size: 20, color: colors.accent),
             ),
-            const SizedBox(width: Space.m),
+            SizedBox(width: Space.m),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Changelog', style: text.titleMedium),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Current version: v$currentVersion',
+                  Text(context.tr('Changelog'), style: text.titleMedium),
+                  SizedBox(height: 2),
+                  Text('Current version: v$currentVersion',
                     style: text.bodySmall?.copyWith(color: colors.text2),
                   ),
                 ],
@@ -356,9 +355,8 @@ Future<void> showChangelogDialog(
                   }
                   if (snapshot.hasError || !snapshot.hasData) {
                     return Padding(
-                      padding: const EdgeInsets.all(Space.l),
-                      child: Text(
-                        'Could not load the changelog.',
+                      padding: EdgeInsets.all(Space.l),
+                      child: Text(context.tr('Could not load the changelog.'),
                         style: text.bodyMedium?.copyWith(color: colors.text2),
                       ),
                     );
@@ -381,7 +379,7 @@ Future<void> showChangelogDialog(
         actions: [
           FilledButton.tonal(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Close'),
+            child: Text(context.tr('Close')),
           ),
         ],
       );

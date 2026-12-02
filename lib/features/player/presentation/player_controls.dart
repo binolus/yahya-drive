@@ -7,6 +7,7 @@ import '../../../app/theme/tokens.dart';
 import '../../../core/format/formatters.dart';
 import '../../drive/domain/drive_models.dart';
 import '../../files/presentation/file_actions.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// The player's chrome: the title row with Back and More at the top, the
 /// skip and play buttons in the middle, with Previous and Next around them
@@ -306,13 +307,12 @@ class _ResumeLineState extends State<_ResumeLine> {
           if (!visible && mounted) setState(() => _shown = null);
         },
         child: shown == null
-            ? const SizedBox.shrink()
+            ? SizedBox.shrink()
             : Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                padding: EdgeInsets.fromLTRB(16, 0, 16, 4),
                 child: Row(
                   children: [
-                    Text(
-                      'Resumed from ${Formatters.length(shown)}',
+                    Text('Resumed from ${Formatters.length(shown)}',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.7),
                         fontSize: 14,
@@ -325,10 +325,10 @@ class _ResumeLineState extends State<_ResumeLine> {
                       style: TextButton.styleFrom(
                         foregroundColor: Colors.white,
                         disabledForegroundColor: Colors.white,
-                        minimumSize: const Size(48, 36),
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        minimumSize: Size(48, 36),
+                        padding: EdgeInsets.symmetric(horizontal: 8),
                       ),
-                      child: const Text('Start over'),
+                      child: Text(context.tr('Start over')),
                     ),
                   ],
                 ),

@@ -10,6 +10,7 @@ import '../../files/presentation/file_tiles.dart';
 import '../../private/data/private_space.dart';
 import '../data/edit_outbox.dart';
 import '../domain/drive_models.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// The changes made on this phone that are still to reach Telegram, in the
 /// order they go, each saying what changed or why it couldn't be sent. A
@@ -25,17 +26,17 @@ class WaitingChangesScreen extends ConsumerWidget {
     final privateOpen = ref.watch(privateSpaceProvider);
     final inPrivate = privateOpen
         ? 0
-        : (ref.watch(pendingEditsProvider).value ?? const <PendingEditView>[])
+        : (ref.watch(pendingEditsProvider).value ?? <PendingEditView>[])
               .where((change) => change.inPrivate)
               .length;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Waiting changes'),
+        title: Text(context.tr('Waiting changes')),
         actions: [
           if (failed > 0)
             TextButton(
               onPressed: ref.read(editOutboxProvider.notifier).retryFailed,
-              child: const Text('Try again'),
+              child: Text(context.tr('Try again')),
             ),
           const SizedBox(width: Space.s),
         ],

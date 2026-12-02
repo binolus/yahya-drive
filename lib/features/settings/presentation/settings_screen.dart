@@ -149,13 +149,13 @@ class SettingsScreen extends ConsumerWidget {
                 ],
               ),
             ),
-          const _NotificationsOff(),
-          const SectionHeader('Drive'),
+          _NotificationsOff(),
+          SectionHeader('Drive'),
           ListGroup(
             children: [
               if (AppPlatform.isMobile)
                 ListTile(
-                  title: const Text('Photo backup'),
+                  title: Text(context.tr('Photo backup')),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -193,7 +193,7 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () => context.push('/trash'),
               ),
               ListTile(
-                title: const Text('Stored in Telegram'),
+                title: Text(context.tr('Stored in Telegram')),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -209,7 +209,7 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () => context.push('/space'),
               ),
               ListTile(
-                title: const Text('Download everything'),
+                title: Text(context.tr('Download everything')),
                 subtitle: Text('Every file, onto ${AppPlatform.thisDevice}'),
                 trailing: Icon(Icons.download_rounded, size: 20, color: colors.text3),
                 onTap: summary == null || summary.fileCount == 0
@@ -223,12 +223,12 @@ class SettingsScreen extends ConsumerWidget {
               ),
               ListTile(
                 title: Text(session?.channelTitle ?? 'Drive channel'),
-                subtitle: const Text('The private channel that holds your files'),
+                subtitle: Text(context.tr('The private channel that holds your files')),
                 trailing: Icon(Icons.open_in_new_rounded, size: 20, color: colors.text3),
                 onTap: openSession == null ? null : () => _openChannel(context, ref, openSession),
               ),
               ListTile(
-                title: const Text('Rebuild index'),
+                title: Text(context.tr('Rebuild index')),
                 subtitle: Text(
                   sync.running
                       ? 'Reading the channel · ${Formatters.count(sync.scanned, 'item')}'
@@ -254,7 +254,7 @@ class SettingsScreen extends ConsumerWidget {
                       },
               ),
               ListTile(
-                title: const Text('Check my drive'),
+                title: Text(context.tr('Check my drive')),
                 subtitle: Text(
                   checkupLastRun == null
                       ? 'Channel, index, backup and account'
@@ -287,7 +287,7 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ),
                 SwitchListTile(
-                  title: const Text('Big transfers wait for Wi-Fi'),
+                  title: Text(context.tr('Big transfers wait for Wi-Fi')),
                   // A non-breaking hyphen, so a wrapped line never ends in 'Wi-'.
                   subtitle: const Text(
                     'Uploads and downloads of 200 MB or more pause on mobile data and '
@@ -306,12 +306,12 @@ class SettingsScreen extends ConsumerWidget {
           ListGroup(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(Space.gutter, Space.l, Space.gutter, Space.l),
+                padding: EdgeInsets.fromLTRB(Space.gutter, Space.l, Space.gutter, Space.l),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Theme', style: context.text.titleSmall),
-                    const SizedBox(height: Space.m),
+                    Text(context.tr('Theme'), style: context.text.titleSmall),
+                    SizedBox(height: Space.m),
                     SizedBox(
                       width: double.infinity,
                       child: SegmentedButton<ThemeMode>(
@@ -330,11 +330,11 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.m),
+                padding: EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.m),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Accent color', style: context.text.titleSmall),
+                    Text(context.tr('Accent color'), style: context.text.titleSmall),
                     const SizedBox(height: Space.m),
                     Wrap(
                       spacing: Space.m,
@@ -379,12 +379,12 @@ class SettingsScreen extends ConsumerWidget {
               ),
               if (AppPlatform.isDesktop)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.m),
+                  padding: EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.m),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(context.tr('Language'), style: context.text.titleSmall),
-                      const SizedBox(height: Space.m),
+                      SizedBox(height: Space.m),
                       SizedBox(
                         width: double.infinity,
                         child: SegmentedButton<String>(
@@ -415,8 +415,7 @@ class SettingsScreen extends ConsumerWidget {
               ),
               SwitchListTile(
                 title: Text(context.tr('Show Recent on Home')),
-                subtitle: const Text(
-                  'Files you opened, shared or added lately, and what you were playing',
+                subtitle: Text(context.tr('Files you opened, shared or added lately, and what you were playing'),
                 ),
                 value: prefs.homeShowsRecent,
                 onChanged: (on) async {
@@ -426,11 +425,11 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
-          const SectionHeader('Search'),
+          SectionHeader('Search'),
           ListGroup(
             children: [
               SwitchListTile(
-                title: const Text('Search inside documents'),
+                title: Text(context.tr('Search inside documents')),
                 subtitle: Text(
                   indexer.running && indexer.left > 0
                       ? 'Reading · ${Formatters.count(indexer.left, 'file')} to go'
@@ -446,27 +445,25 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
-          const SectionHeader('Security'),
+          SectionHeader('Security'),
           ListGroup(
             children: [
               if (AppPlatform.canLock) ...[
                 SwitchListTile(
-                  title: const Text('App lock'),
+                  title: Text(context.tr('App lock')),
                   subtitle: Text('Ask for ${AppPlatform.unlockMethods} to open Yahya Drive'),
                   value: lock.enabled,
                   onChanged: (on) async {
                     final done = await ref.read(appLockProvider.notifier).setEnabled(on);
                     if (!done && on && context.mounted) {
-                      showSnack(
-                        context,
-                        'Set up a screen lock on ${AppPlatform.thisDevice} first, then try again.',
+                      showSnack(context, 'Set up a screen lock on ${AppPlatform.thisDevice} first, then try again.',
                       );
                     }
                   },
                 ),
                 if (lock.enabled)
                   ListTile(
-                    title: const Text('Lock'),
+                    title: Text(context.tr('Lock')),
                     trailing: PopupMenuButton<LockAfter>(
                       initialValue: lock.after,
                       onSelected: (after) => ref.read(appLockProvider.notifier).setAfter(after),
@@ -484,14 +481,14 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ),
                 ListTile(
-                  title: const Text('Private'),
+                  title: Text(context.tr('Private')),
                   subtitle: Text('Folders and files that open only with ${AppPlatform.unlockMethods}'),
                   trailing: Icon(Icons.chevron_right_rounded, color: colors.text3),
                   onTap: () => context.push('/private'),
                 ),
               ],
               ListTile(
-                title: const Text('This session'),
+                title: Text(context.tr('This session')),
                 subtitle: Text(
                   '${currentSession ?? '${AppConfig.appName} $appVersion'}. '
                   'Ending it in Telegram signs you out here; your files stay in the channel.',
@@ -499,8 +496,8 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               ListTile(
-                title: const Text('Delete account if away for'),
-                subtitle: const Text('Your drive goes with it.'),
+                title: Text(context.tr('Delete account if away for')),
+                subtitle: Text(context.tr('Your drive goes with it.')),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -516,11 +513,11 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
-          const SectionHeader('Connection'),
+          SectionHeader('Connection'),
           ListGroup(
             children: [
               ListTile(
-                title: const Text('Proxy'),
+                title: Text(context.tr('Proxy')),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -537,7 +534,7 @@ class SettingsScreen extends ConsumerWidget {
             children: [
               if (AppPlatform.isDesktop)
                 ListTile(
-                  title: const Text('Download to'),
+                  title: Text(context.tr('Download to')),
                   subtitle: Text(DeviceStorage.location),
                   trailing: IconButton(
                     onPressed: () async => FileManager.open((await DeviceStorage.desktopRoot()).path),
@@ -548,7 +545,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               if (AppPlatform.isDesktop)
                 SwitchListTile(
-                  title: const Text('Keep running when the window closes'),
+                  title: Text(context.tr('Keep running when the window closes')),
                   subtitle: Text(
                     prefs.keepRunning
                         ? 'In the ${AppPlatform.tray}, syncing folders and finishing transfers, '
@@ -584,9 +581,8 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               if (Platform.isWindows && AppPlatform.isDesktop)
                 SwitchListTile(
-                  title: const Text('Show in Windows "Send to" menu'),
-                  subtitle: const Text(
-                    'Right-click files or folders in File Explorer › Send to › Yahya Drive to upload.',
+                  title: Text(context.tr('Show in Windows "Send to" menu')),
+                  subtitle: Text(context.tr('Right-click files or folders in File Explorer › Send to › Yahya Drive to upload.'),
                   ),
                   value: ref.watch(_windowsSendToProvider).value ?? false,
                   onChanged: (on) async {
@@ -608,7 +604,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               if (AppPlatform.isDesktop)
                 SwitchListTile(
-                  title: const Text('Stay awake for transfers'),
+                  title: Text(context.tr('Stay awake for transfers')),
                   subtitle: Text(
                     'This computer doesn\'t go to sleep on its own while files go up or come down. '
                     'The screen still turns off.',
@@ -621,7 +617,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               if (pickerSupported)
                 SwitchListTile(
-                  title: const Text('Show the drive in other apps'),
+                  title: Text(context.tr('Show the drive in other apps')),
                   subtitle: Text(
                     lock.enabled
                         ? 'Off while app lock is on.'
@@ -637,9 +633,8 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               if (AppPlatform.isMobile)
                 SwitchListTile(
-                  title: const Text('Save memory'),
-                  subtitle: Text(
-                    'Fewer transfers at once, a smaller image cache and plain previews.$memoryReason',
+                  title: Text(context.tr('Save memory')),
+                  subtitle: Text('Fewer transfers at once, a smaller image cache and plain previews.$memoryReason',
                     style: context.text.bodySmall?.copyWith(fontFeatures: tabularFigures),
                   ),
                   value: saveMemory,
@@ -667,22 +662,22 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
-          if (AppPlatform.isDesktop) const DriveMountSection(),
-          const SectionHeader('About'),
+          if (AppPlatform.isDesktop) DriveMountSection(),
+          SectionHeader('About'),
           ListGroup(
             children: [
-              const ListTile(
+              ListTile(
                 title: Text('Yahya Drive'),
-                subtitle: Text('Fork of Telegrive by Binolus'),
+                subtitle: Text(context.tr('Fork of Telegrive by Binolus')),
               ),
               ListTile(
-                title: const Text('How Yahya Drive works'),
+                title: Text(context.tr('How Yahya Drive works')),
                 trailing: Icon(Icons.chevron_right_rounded, color: colors.text3),
                 onTap: () => _showHowItWorks(context),
               ),
               ListTile(
                 title: Text(context.tr('Version')),
-                subtitle: const Text('Independent, not affiliated with Telegram'),
+                subtitle: Text(context.tr('Independent, not affiliated with Telegram')),
                 trailing: trailingValue(appVersion),
               ),
               if (Platform.isWindows && AppPlatform.isDesktop)
@@ -696,13 +691,13 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ListTile(
                 title: Text(context.tr('Changelog')),
-                subtitle: const Text("What's new in each release"),
+                subtitle: Text(context.tr('What\'s new in each release')),
                 trailing: Icon(Icons.chevron_right_rounded, color: colors.text3),
                 onTap: () => showChangelogDialog(context, currentVersion: appVersion),
               ),
               ListTile(
                 title: Text(context.tr('Open-source licenses')),
-                subtitle: const Text('What Yahya Drive is built with'),
+                subtitle: Text(context.tr('What Yahya Drive is built with')),
                 trailing: Icon(Icons.chevron_right_rounded, color: colors.text3),
                 onTap: () => showLicensePage(
                   context: context,
@@ -718,13 +713,13 @@ class SettingsScreen extends ConsumerWidget {
               ),
               ListTile(
                 title: Text(context.tr('Source code')),
-                subtitle: const Text('Upstream Telegrive on GitHub'),
+                subtitle: Text(context.tr('Upstream Telegrive on GitHub')),
                 trailing: Icon(Icons.open_in_new_rounded, size: 20, color: colors.text3),
                 onTap: () => launchUrl(AppConfig.sourceCode, mode: LaunchMode.externalApplication),
               ),
               ListTile(
-                title: const Text('Report a problem'),
-                subtitle: const Text('On GitHub, with this version filled in'),
+                title: Text(context.tr('Report a problem')),
+                subtitle: Text(context.tr('On GitHub, with this version filled in')),
                 trailing: Icon(Icons.open_in_new_rounded, size: 20, color: colors.text3),
                 onTap: () => launchUrl(
                   AppConfig.problemReport(appVersion),
@@ -733,12 +728,11 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: Space.xxl),
+          SizedBox(height: Space.xxl),
           ListGroup(
             children: [
               ListTile(
-                title: Text(
-                  'Sign out',
+                title: Text(context.tr('Sign out'),
                   style: context.text.bodyLarge?.copyWith(color: colors.danger),
                 ),
                 onTap: () async {
@@ -808,11 +802,11 @@ class SettingsScreen extends ConsumerWidget {
         );
         return SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.xxl),
+            padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.xxl),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('How Yahya Drive works', style: context.text.titleMedium),
+                Text(context.tr('How Yahya Drive works'), style: context.text.titleMedium),
                 const SizedBox(height: Space.l),
                 point(
                   'Your drive is a private channel',
@@ -866,9 +860,9 @@ class _MonthlyLimit extends ConsumerWidget {
     final limit = data.limit;
     final figures = context.text.bodySmall?.copyWith(fontFeatures: tabularFigures);
     return ListTile(
-      title: const Text('Monthly limit'),
+      title: Text(context.tr('Monthly limit')),
       subtitle: limit == null
-          ? const Text('None. Set one to keep backup inside your data plan.')
+          ? Text(context.tr('None. Set one to keep backup inside your data plan.'))
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -901,7 +895,7 @@ class _MonthlyLimit extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (limit == null)
-            Text('Off', style: context.text.bodyMedium?.copyWith(fontFeatures: tabularFigures)),
+            Text(context.tr('Off'), style: context.text.bodyMedium?.copyWith(fontFeatures: tabularFigures)),
           Icon(Icons.chevron_right_rounded, color: colors.text3),
         ],
       ),
@@ -940,20 +934,20 @@ class _NotificationsOffState extends ConsumerState<_NotificationsOff> {
   @override
   Widget build(BuildContext context) {
     final enabled = ref.watch(notificationsEnabledProvider).value ?? true;
-    if (enabled) return const SizedBox.shrink();
+    if (enabled) return SizedBox.shrink();
     return ListGroup(
-      margin: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, 0),
+      margin: EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, 0),
       children: [
         ListTile(
           leading: Icon(Icons.notifications_off_outlined, color: context.colors.text2),
-          title: const Text('Notifications are off'),
-          subtitle: const Text(
+          title: Text(context.tr('Notifications are off')),
+          subtitle: Text(
             'Turn them on to see upload progress and when new photos are waiting '
             'to be backed up.',
           ),
           trailing: TextButton(
             onPressed: AppNotifications.openSettings,
-            child: const Text('Turn on'),
+            child: Text(context.tr('Turn on')),
           ),
         ),
       ],

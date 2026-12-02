@@ -13,6 +13,7 @@ import '../../../infrastructure/storage/preferences.dart';
 import '../../network/data/mobile_data.dart';
 import '../../transfers/data/transfer_queue.dart';
 import '../data/backup_controller.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Where backup stands, said in one line — on Photos, Transfers and the
 /// Backup queue. It opens the queue while there are photos waiting or some
@@ -59,29 +60,29 @@ class BackupStatusLine extends ConsumerWidget {
     return switch (backup.phase) {
       BackupPhase.off => TextButton(
         onPressed: () => enableBackup(context, ref),
-        child: const Text('Turn on'),
+        child: Text(context.tr('Turn on')),
       ),
       BackupPhase.needsPermission => TextButton(
         onPressed: () async {
           if (!await controller.enable()) await PhotoManager.openSetting();
         },
-        child: const Text('Allow'),
+        child: Text(context.tr('Allow')),
       ),
       BackupPhase.waitingForWifi => TextButton(
         onPressed: () => controller.setMobileData(BackupMobileData.all),
-        child: const Text('Use data'),
+        child: Text(context.tr('Use data')),
       ),
       BackupPhase.waitingForBudget => TextButton(
         onPressed: controller.useDataAnyway,
-        child: const Text('Use data anyway'),
+        child: Text(context.tr('Use data anyway')),
       ),
       BackupPhase.stopped => TextButton(
         onPressed: () => controller.schedule(immediate: true),
-        child: const Text('Retry'),
+        child: Text(context.tr('Retry')),
       ),
       BackupPhase.paused => TextButton(
         onPressed: controller.resume,
-        child: const Text('Resume'),
+        child: Text(context.tr('Resume')),
       ),
       _ => null,
     };
@@ -155,11 +156,10 @@ class BackupStatusPanel extends ConsumerWidget {
                 ),
               ),
               if (backup.total > 0) ...[
-                const SizedBox(height: Space.s),
+                SizedBox(height: Space.s),
                 Padding(
-                  padding: const EdgeInsets.only(left: 34),
-                  child: Text(
-                    '${Formatters.number(backup.done)} of ${Formatters.number(backup.total)}',
+                  padding: EdgeInsets.only(left: 34),
+                  child: Text('${Formatters.number(backup.done)} of ${Formatters.number(backup.total)}',
                     style: meta,
                   ),
                 ),
@@ -189,9 +189,7 @@ class BackupStatusPanel extends ConsumerWidget {
 Future<void> enableBackup(BuildContext context, WidgetRef ref) async {
   final ok = await ref.read(backupControllerProvider.notifier).enable();
   if (!ok && context.mounted) {
-    showSnack(
-      context,
-      'Backup needs access to your photos.',
+    showSnack(context, context.tr('Backup needs access to your photos.'),
       actionLabel: 'Settings',
       onAction: PhotoManager.openSetting,
     );

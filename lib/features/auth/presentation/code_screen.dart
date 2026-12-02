@@ -9,6 +9,7 @@ import '../../../infrastructure/telegram/telegram_client.dart';
 import '../../../infrastructure/telegram/telegram_exception.dart';
 import '../data/auth_controller.dart';
 import 'auth_layout.dart';
+import '../../../core/l10n/app_strings.dart';
 
 class CodeScreen extends ConsumerStatefulWidget {
   const CodeScreen({super.key});
@@ -121,7 +122,7 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
       primary: BusyButton(label: 'Continue', busy: _busy, onPressed: _submit),
       secondary: TextButton(
         onPressed: () => ref.read(authControllerProvider.notifier).editPhone(),
-        child: const Text('Wrong number? Change it'),
+        child: Text(context.tr('Wrong number? Change it')),
       ),
       children: [
         TextField(

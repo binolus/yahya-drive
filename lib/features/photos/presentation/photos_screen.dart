@@ -16,6 +16,7 @@ import '../../lock/data/app_lock.dart';
 import '../data/photos_visibility.dart';
 import 'media_grid.dart';
 import 'media_selection_bar.dart';
+import '../../../core/l10n/app_strings.dart';
 
 enum _PhotosMenu { select, fromChat, download, duplicates }
 
@@ -86,10 +87,10 @@ class _PhotosScreenState extends ConsumerState<PhotosScreen> {
         },
         child: Scaffold(
           appBar: _selection.active
-              ? mediaSelectionAppBar(context, selection: _selection, files: files ?? const [])
+              ? mediaSelectionAppBar(context, selection: _selection, files: files ?? [])
               : AppBar(
                   toolbarHeight: 64,
-                  title: Text('Photos', style: context.text.headlineSmall),
+                  title: Text(context.tr('Photos'), style: context.text.headlineSmall),
                   actions: [
                     // Pull-to-refresh needs a finger; a computer has a button.
                     if (AppPlatform.isDesktop)
@@ -139,18 +140,18 @@ class _PhotosScreenState extends ConsumerState<PhotosScreen> {
                         _PhotosMenu.duplicates => removeDuplicateBackups(context, ref),
                       },
                       itemBuilder: (_) => [
-                        const PopupMenuItem(
+                        PopupMenuItem(
                           value: _PhotosMenu.select,
-                          child: Text('Select photos'),
+                          child: Text(context.tr('Select photos')),
                         ),
-                        const PopupMenuItem(
+                        PopupMenuItem(
                           value: _PhotosMenu.fromChat,
-                          child: Text('Save photos from a Telegram chat'),
+                          child: Text(context.tr('Save photos from a Telegram chat')),
                         ),
                         if (AppPlatform.isMobile)
-                          const PopupMenuItem(
+                          PopupMenuItem(
                             value: _PhotosMenu.duplicates,
-                            child: Text('Remove duplicate backups'),
+                            child: Text(context.tr('Remove duplicate backups')),
                           ),
                         if (files != null && files.isNotEmpty)
                           PopupMenuItem(
@@ -241,14 +242,14 @@ class _ShowRow extends ConsumerWidget {
             ),
             const SizedBox(width: Space.s),
           ],
-          const Spacer(),
+          Spacer(),
           PopupMenuButton<bool>(
             tooltip: 'Order',
             initialValue: view.oldestFirst,
             onSelected: choice.setOldestFirst,
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: false, child: Text('Newest first')),
-              PopupMenuItem(value: true, child: Text('Oldest first')),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: false, child: Text(context.tr('Newest first'))),
+              PopupMenuItem(value: true, child: Text(context.tr('Oldest first'))),
             ],
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: Space.s, vertical: Space.xs),

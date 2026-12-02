@@ -61,6 +61,7 @@ import 'file_tiles.dart';
 import 'folder_picker.dart';
 import 'phone_folder_upload.dart';
 import 'trash_sheet.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// One item of a bulk change that mixes files and folders: how to make the
 /// change, and how to take it back.
@@ -172,9 +173,7 @@ abstract final class FileActions {
     }
     void noPlayer() {
       if (context.mounted) {
-        showSnack(
-          context,
-          'No app on ${AppPlatform.thisDevice} can play this. Install a video player, or download it first.',
+        showSnack(context, 'No app on ${AppPlatform.thisDevice} can play this. Install a video player, or download it first.',
         );
       }
     }
@@ -263,7 +262,7 @@ abstract final class FileActions {
     ).wait;
     if (!context.mounted) return false;
     if (items.isEmpty) {
-      showSnack(context, 'There are no files in here yet.');
+      showSnack(context, context.tr('There are no files in here yet.'));
       return false;
     }
 
@@ -483,7 +482,7 @@ abstract final class FileActions {
           );
     if (!context.mounted) return false;
     if (bundle.fileCount == 0) {
-      showSnack(context, 'There are no files in here yet.');
+      showSnack(context, context.tr('There are no files in here yet.'));
       return false;
     }
 
@@ -563,7 +562,7 @@ abstract final class FileActions {
       picked = await _pickFiles(mediaOnly: mediaOnly);
     } catch (e) {
       if (context.mounted) {
-        showSnack(context, 'Couldn\'t open the file picker.');
+        showSnack(context, context.tr('Couldn\'t open the file picker.'));
       }
       return;
     }
@@ -666,7 +665,7 @@ abstract final class FileActions {
     );
     if (!context.mounted) return;
     if (resolved.isEmpty) {
-      showSnack(context, 'Nothing to upload');
+      showSnack(context, context.tr('Nothing to upload'));
       return;
     }
     final going = resolved.length == 1
@@ -900,9 +899,7 @@ abstract final class FileActions {
     } on PlatformException {
       if (!context.mounted) return;
       if (scan && canPhoto) {
-        showSnack(
-          context,
-          'This phone can\'t scan documents right now.',
+        showSnack(context, context.tr('This phone can\'t scan documents right now.'),
           actionLabel: 'Take a photo',
           onAction: () {
             if (context.mounted) {
@@ -911,9 +908,9 @@ abstract final class FileActions {
           },
         );
       } else if (scan) {
-        showSnack(context, 'This phone can\'t scan documents right now.');
+        showSnack(context, context.tr('This phone can\'t scan documents right now.'));
       } else {
-        showSnack(context, 'Couldn\'t open the camera.');
+        showSnack(context, context.tr('Couldn\'t open the camera.'));
       }
       return;
     }
@@ -1396,7 +1393,7 @@ abstract final class FileActions {
     }
     if (!context.mounted) return false;
     if (moving.isEmpty && folders.isEmpty) {
-      showSnack(context, 'Nothing moved');
+      showSnack(context, context.tr('Nothing moved'));
       return false;
     }
 
@@ -1584,13 +1581,11 @@ abstract final class FileActions {
     required bool private,
   }) async {
     final repository = ref.read(driveRepositoryProvider);
-    final what = _describe(files, const []);
+    final what = _describe(files, []);
     if (private) {
       if (!await ref.read(appLockProvider.notifier).canConfirm()) {
         if (context.mounted) {
-          showSnack(
-            context,
-            'Set up ${AppPlatform.unlockMethods} on ${AppPlatform.thisDevice} to use Private.',
+          showSnack(context, 'Set up ${AppPlatform.unlockMethods} on ${AppPlatform.thisDevice} to use Private.',
           );
         }
         return false;
@@ -1648,9 +1643,7 @@ abstract final class FileActions {
     if (private) {
       if (!await lock.canConfirm()) {
         if (context.mounted) {
-          showSnack(
-            context,
-            'Set up ${AppPlatform.unlockMethods} on ${AppPlatform.thisDevice} to use Private.',
+          showSnack(context, 'Set up ${AppPlatform.unlockMethods} on ${AppPlatform.thisDevice} to use Private.',
           );
         }
         return false;
@@ -2324,13 +2317,13 @@ abstract final class FileActions {
                 // back.
                 if (previous != null)
                   Padding(
-                    padding: const EdgeInsets.only(top: Space.xs),
+                    padding: EdgeInsets.only(top: Space.xs),
                     child: TextButton(
                       onPressed: () {
                         Navigator.pop(sheetContext);
                         restore(context, ref, files: [previous]);
                       },
-                      child: const Text('Restore previous version'),
+                      child: Text(context.tr('Restore previous version')),
                     ),
                   ),
                 const SizedBox(height: Space.l),
@@ -2341,8 +2334,8 @@ abstract final class FileActions {
                       Navigator.pop(sheetContext);
                       showInTelegram(context, ref, file);
                     },
-                    icon: const Icon(Icons.telegram),
-                    label: const Text('Show in Telegram'),
+                    icon: Icon(Icons.telegram),
+                    label: Text(context.tr('Show in Telegram')),
                   ),
                 ),
               ],
@@ -2683,9 +2676,7 @@ class _DownloadDialogState extends ConsumerState<_DownloadDialog> {
         if (error is SendCancelled) {
           showSnack(context, 'Cancelled ${widget.file.name}');
         } else if (error is! DriveException || error.message != 'Signed out.') {
-          showSnack(
-            context,
-            'Download failed: ${error is DriveException ? error.message : error}',
+          showSnack(context, 'Download failed: ${error is DriveException ? error.message : error}',
           );
         }
       },
@@ -2756,12 +2747,11 @@ class _DownloadDialogState extends ConsumerState<_DownloadDialog> {
               color: waiting ? context.colors.text3 : null,
             ),
           ),
-          const SizedBox(height: Space.s),
+          SizedBox(height: Space.s),
           if (waitingUntil != null)
             Countdown(
               until: waitingUntil,
-              builder: (context, left) => Text(
-                'Waiting for Telegram · ${Formatters.countdown(left)}',
+              builder: (context, left) => Text('Waiting for Telegram · ${Formatters.countdown(left)}',
                 style: detailStyle,
               ),
             )
@@ -2789,17 +2779,15 @@ class _DownloadDialogState extends ConsumerState<_DownloadDialog> {
               ref.read(transferQueueProvider.notifier).remove(item.id);
             }
           },
-          child: const Text('Cancel'),
+          child: Text(context.tr('Cancel')),
         ),
         TextButton(
           onPressed: () {
             Navigator.of(context).pop();
-            showSnack(
-              context,
-              'Still downloading. You\'ll find it in Transfers.',
+            showSnack(context, context.tr('Still downloading. You\'ll find it in Transfers.'),
             );
           },
-          child: const Text('Hide'),
+          child: Text(context.tr('Hide')),
         ),
       ],
     );
@@ -2904,15 +2892,14 @@ class _SaveSheetState extends State<_SaveSheet> {
                 fontFeatures: tabularFigures,
               ),
             ),
-            const SizedBox(height: Space.l),
+            SizedBox(height: Space.l),
             if (media > 0 && AppPlatform.isMobile)
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text('Photos and videos to $library'),
                 subtitle: media == items.length
                     ? null
-                    : Text(
-                        '${Formatters.number(media)} of these',
+                    : Text('${Formatters.number(media)} of these',
                         style: context.text.bodySmall?.copyWith(
                           fontFeatures: tabularFigures,
                         ),
@@ -2937,9 +2924,8 @@ class _SaveSheetState extends State<_SaveSheet> {
               ),
             if (onData)
               Padding(
-                padding: const EdgeInsets.only(top: Space.xs),
-                child: Text(
-                  'You\'re on mobile data. This uses ${Formatters.bytes(bytes)} of it.',
+                padding: EdgeInsets.only(top: Space.xs),
+                child: Text('You\'re on mobile data. This uses ${Formatters.bytes(bytes)} of it.',
                   style: context.text.bodySmall?.copyWith(
                     color: colors.text2,
                     fontFeatures: tabularFigures,
@@ -2955,11 +2941,11 @@ class _SaveSheetState extends State<_SaveSheet> {
                           onPressed: tooBig
                               ? null
                               : () => choose(wifiOnly: true),
-                          child: const Text('Later, on Wi-Fi'),
+                          child: Text(context.tr('Later, on Wi-Fi')),
                         )
                       : OutlinedButton(
                           onPressed: () => Navigator.pop(context),
-                          child: const Text('Cancel'),
+                          child: Text(context.tr('Cancel')),
                         ),
                 ),
                 const SizedBox(width: Space.m),
@@ -3182,14 +3168,13 @@ class _ClashSheetState extends State<_ClashSheet> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(
+              padding: EdgeInsets.fromLTRB(
                 Space.gutter,
                 0,
                 Space.gutter,
                 Space.m,
               ),
-              child: Text(
-                '"${widget.name}" is already in ${widget.folderName}',
+              child: Text('"${widget.name}" is already in ${widget.folderName}',
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: context.text.titleMedium,

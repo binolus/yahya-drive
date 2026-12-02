@@ -6,6 +6,7 @@ import '../../../core/format/formatters.dart';
 import '../../backup/data/backup_controller.dart';
 import '../../network/data/mobile_data.dart';
 import '../../network/domain/data_period.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// The limits on offer, in bytes, with 0 for none. Binary multiples, so
 /// each reads as a round number wherever sizes are shown.
@@ -24,12 +25,12 @@ Future<void> showDataLimitSheet(BuildContext context, WidgetRef ref) {
     builder: (context) => StatefulBuilder(
       builder: (context, setState) => SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.l),
+          padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.l),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Monthly mobile data limit', style: context.text.titleMedium),
+              Text(context.tr('Monthly mobile data limit'), style: context.text.titleMedium),
               const SizedBox(height: Space.s),
               Text(
                 'Photo backup stays inside it and carries on over Wi-Fi. Files you '
@@ -54,10 +55,10 @@ Future<void> showDataLimitSheet(BuildContext context, WidgetRef ref) {
                   ],
                 ),
               ),
-              const SizedBox(height: Space.s),
+              SizedBox(height: Space.s),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Renews on'),
+                title: Text(context.tr('Renews on')),
                 trailing: DropdownButton<int>(
                   value: renewDay,
                   underline: const SizedBox.shrink(),
@@ -87,7 +88,7 @@ Future<void> showDataLimitSheet(BuildContext context, WidgetRef ref) {
                     await mobileData.setLimit(limit == 0 ? null : limit, renewDay);
                     backup.schedule(immediate: true);
                   },
-                  child: const Text('Save'),
+                  child: Text(context.tr('Save')),
                 ),
               ),
             ],

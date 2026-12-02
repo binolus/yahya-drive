@@ -16,6 +16,7 @@ import '../data/photos_visibility.dart';
 import 'album_actions.dart';
 import 'media_grid.dart';
 import 'media_selection_bar.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Favorites and Videos, then the albums people made, newest first.
 class AlbumsScreen extends ConsumerWidget {
@@ -27,13 +28,13 @@ class AlbumsScreen extends ConsumerWidget {
     // An album being deleted leaves the list at once, while its Undo lasts.
     final hidden = ref.watch(pendingDeletesProvider.select((s) => s.hiddenIds));
     // Favorites and Videos leave out what the Photos tab keeps out.
-    final media = ref.watch(photosTimelineProvider).value ?? const <DriveFile>[];
+    final media = ref.watch(photosTimelineProvider).value ?? <DriveFile>[];
     final favorites = media.where((f) => f.starred).toList();
     final videos = media.where((f) => f.kind == FileKind.video).toList();
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Albums'),
+        title: Text(context.tr('Albums')),
         actions: [
           if (phoneAlbumsSupported)
             IconButton(
@@ -46,8 +47,8 @@ class AlbumsScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'albums-fab',
         onPressed: () => AlbumActions.create(context, ref),
-        icon: const Icon(Icons.add_rounded),
-        label: const Text('New album'),
+        icon: Icon(Icons.add_rounded),
+        label: Text(context.tr('New album')),
       ),
       body: AsyncView(
         value: albums,
@@ -196,7 +197,7 @@ class _AlbumScreenState extends ConsumerState<AlbumScreen> {
                             _selection.begin();
                           case _AlbumMenu.send:
                             if (files == null || files.isEmpty) {
-                              showSnack(context, 'This album is empty.');
+                              showSnack(context, context.tr('This album is empty.'));
                             } else {
                               await FileActions.sendToChats(
                                 context,
@@ -222,13 +223,13 @@ class _AlbumScreenState extends ConsumerState<AlbumScreen> {
                           value: _AlbumMenu.select,
                           child: Text('Select $noun'),
                         ),
-                        if (album != null) ...const [
+                        if (album != null) ...[
                           PopupMenuItem(
                             value: _AlbumMenu.send,
-                            child: Text('Send album in Telegram'),
+                            child: Text(context.tr('Send album in Telegram')),
                           ),
-                          PopupMenuItem(value: _AlbumMenu.rename, child: Text('Rename album')),
-                          PopupMenuItem(value: _AlbumMenu.delete, child: Text('Delete album')),
+                          PopupMenuItem(value: _AlbumMenu.rename, child: Text(context.tr('Rename album'))),
+                          PopupMenuItem(value: _AlbumMenu.delete, child: Text(context.tr('Delete album'))),
                         ],
                       ],
                     ),
@@ -328,7 +329,7 @@ class _AddToAlbumScreenState extends ConsumerState<AddToAlbumScreen> {
                         setState(() => _adding = false);
                       }
                     },
-              child: const Text('Add'),
+              child: Text(context.tr('Add')),
             ),
             const SizedBox(width: Space.s),
           ],

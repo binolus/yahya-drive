@@ -15,6 +15,7 @@ import '../../files/presentation/file_actions.dart';
 import '../../files/presentation/file_location.dart';
 import '../../files/presentation/file_tiles.dart';
 import '../../photos/presentation/media_grid.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// [rest] is what is left of the query once a date is taken off it, and
 /// [literal] the query as typed.
@@ -139,7 +140,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final chips = [
       if (scopeFolder != null)
         FilterChip(
-          avatar: const Icon(Icons.folder_outlined, size: 16),
+          avatar: Icon(Icons.folder_outlined, size: 16),
           label: Text('In ${scopeFolder.name}'),
           selected: _scoped,
           showCheckmark: false,

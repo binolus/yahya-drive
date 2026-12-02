@@ -29,6 +29,7 @@ import '../../transfers/data/transfer_queue.dart';
 import 'decoded_by_phone.dart';
 import 'pinch_zoom.dart';
 import 'vertical_swipe.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Full-screen viewer. Opened from the Photos timeline, an album, a folder
 /// or a list of files it swipes through every photo and video there; opened
@@ -377,8 +378,7 @@ class _ViewerBar extends ConsumerWidget {
                 ),
               ),
               if (position case final p?)
-                Text(
-                  ' · ${Formatters.number(p.index + 1)} of ${Formatters.number(p.count)}',
+                Text(' · ${Formatters.number(p.index + 1)} of ${Formatters.number(p.count)}',
                   style: meta,
                 ),
             ],
@@ -890,7 +890,7 @@ class _VideoPageState extends ConsumerState<_VideoPage> {
                 action: FilledButton.tonal(
                   onPressed: () =>
                       FileActions.openExternally(context, ref, file),
-                  child: const Text('Open with another app'),
+                  child: Text(context.tr('Open with another app')),
                 ),
               ),
             if (_ready && value != null)

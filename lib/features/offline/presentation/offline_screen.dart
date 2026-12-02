@@ -12,6 +12,7 @@ import '../../files/presentation/file_actions.dart';
 import '../../files/presentation/file_tiles.dart';
 import '../../transfers/data/transfer_queue.dart';
 import '../data/offline_sync.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Everything this phone keeps for use without a connection, one row per
 /// file or folder kept, each saying how far along it is, with one line on
@@ -26,7 +27,7 @@ class OfflineScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Available offline'),
+        title: Text(context.tr('Available offline')),
         actions: [
           if (anything)
             PopupMenuButton<_Menu>(
@@ -34,8 +35,8 @@ class OfflineScreen extends ConsumerWidget {
               onSelected: (choice) => switch (choice) {
                 _Menu.removeAll => _removeAll(context, ref),
               },
-              itemBuilder: (_) => const [
-                PopupMenuItem(value: _Menu.removeAll, child: Text('Remove all')),
+              itemBuilder: (_) => [
+                PopupMenuItem(value: _Menu.removeAll, child: Text(context.tr('Remove all'))),
               ],
             ),
         ],
@@ -139,7 +140,7 @@ class _Summary extends ConsumerWidget {
         progress: o.progress,
         trailing: TextButton(
           onPressed: () => queue.pauseAll(_isOffline),
-          child: const Text('Pause'),
+          child: Text(context.tr('Pause')),
         ),
       ),
       _Phase.paused => StatusLine(
@@ -149,7 +150,7 @@ class _Summary extends ConsumerWidget {
         detail: '${Formatters.count(o.paused, 'file')} · ${Formatters.bytes(o.pausedLeft)} to go',
         trailing: TextButton(
           onPressed: () => queue.resumeAll(_isOffline),
-          child: const Text('Resume'),
+          child: Text(context.tr('Resume')),
         ),
       ),
       _Phase.needRoom => StatusLine(
@@ -166,7 +167,7 @@ class _Summary extends ConsumerWidget {
         detail: '${Formatters.count(o.waiting, 'file')} · ${Formatters.bytes(o.waitingLeft)} to go',
         trailing: TextButton(
           onPressed: () => queue.useMobileData(o.waitingTransferIds),
-          child: const Text('Download now'),
+          child: Text(context.tr('Download now')),
         ),
       ),
       _Phase.kept => StatusLine(
@@ -187,8 +188,8 @@ class _WifiOnlySwitch extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return SwitchListTile(
-      title: const Text('Only over Wi-Fi'),
-      subtitle: const Text('For everything kept offline'),
+      title: Text(context.tr('Only over Wi-Fi')),
+      subtitle: Text(context.tr('For everything kept offline')),
       value: ref.watch(offlineSyncProvider),
       onChanged: (on) => ref.read(offlineSyncProvider.notifier).setWifiOnly(on),
     );
@@ -211,7 +212,7 @@ class _PinRow extends ConsumerWidget {
             onPressed: () => ref
                 .read(transferQueueProvider.notifier)
                 .retryAll((row) => pin.failedTransferIds.contains(row.id)),
-            child: const Text('Retry'),
+            child: Text(context.tr('Retry')),
           )
         : null;
     final subtitleColor = failed ? colors.danger : null;
@@ -318,10 +319,10 @@ class _PinRow extends ConsumerWidget {
                   style: context.text.titleSmall,
                 ),
               ),
-              const Divider(height: 1),
+              Divider(height: 1),
               ListTile(
                 leading: Icon(Icons.offline_pin_rounded, color: colors.text2),
-                title: const Text('Stop keeping offline'),
+                title: Text(context.tr('Stop keeping offline')),
                 onTap: () => run(
                   () => FileActions.setOffline(
                     lasting,
@@ -335,7 +336,7 @@ class _PinRow extends ConsumerWidget {
               if (folder != null)
                 ListTile(
                   leading: Icon(Icons.folder_open_outlined, color: colors.text2),
-                  title: const Text('Open folder'),
+                  title: Text(context.tr('Open folder')),
                   onTap: () => run(() async => context.go('/files/${folder.id}')),
                 ),
             ],

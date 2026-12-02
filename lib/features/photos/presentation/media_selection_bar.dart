@@ -7,6 +7,7 @@ import '../../drive/domain/drive_models.dart';
 import '../../files/presentation/file_actions.dart';
 import 'album_actions.dart';
 import 'media_grid.dart';
+import '../../../core/l10n/app_strings.dart';
 
 enum _More { star, photos, private, removeFromAlbum, selectAll, deselectAll }
 
@@ -90,13 +91,13 @@ Widget mediaSelectionActions(
           child: Text(allHidden ? 'Show in Photos' : 'Hide from Photos'),
         ),
       if (!none && AppPlatform.canLock)
-        const PopupMenuItem(value: _More.private, child: Text('Move to Private')),
+        PopupMenuItem(value: _More.private, child: Text(context.tr('Move to Private'))),
       if (!none && albumId != null)
-        const PopupMenuItem(value: _More.removeFromAlbum, child: Text('Remove from album')),
+        PopupMenuItem(value: _More.removeFromAlbum, child: Text(context.tr('Remove from album'))),
       if (allPicked)
-        const PopupMenuItem(value: _More.deselectAll, child: Text('Deselect all'))
+        PopupMenuItem(value: _More.deselectAll, child: Text(context.tr('Deselect all')))
       else
-        const PopupMenuItem(value: _More.selectAll, child: Text('Select all')),
+        PopupMenuItem(value: _More.selectAll, child: Text(context.tr('Select all'))),
     ],
     onMore: (choice) {
       switch (choice) {

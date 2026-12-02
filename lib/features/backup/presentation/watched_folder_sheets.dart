@@ -13,6 +13,7 @@ import '../../files/presentation/file_actions.dart';
 import '../../files/presentation/folder_picker.dart';
 import '../data/phone_folders.dart';
 import '../data/watched_folders.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// What the person settled on in a watched folder's sheet. [inPhotos] is
 /// null when the Show in Photos choice is left as it stands.
@@ -48,7 +49,7 @@ Future<void> showAddWatchedFolder(BuildContext context, WidgetRef ref) async {
   }
   if (answer == null || !context.mounted) return;
   final picked = answer;
-  final watched = ref.read(watchedFolderViewsProvider).value ?? const [];
+  final watched = ref.read(watchedFolderViewsProvider).value ?? [];
   if (watched.any((view) => view.row.treeUri == picked.uri)) {
     showSnack(context, '${picked.name} is already on the list.');
     return;
@@ -294,7 +295,7 @@ class _WatchedFolderSheetState extends ConsumerState<_WatchedFolderSheet> {
 
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.l),
+        padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.l),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -307,8 +308,8 @@ class _WatchedFolderSheetState extends ConsumerState<_WatchedFolderSheet> {
               alignment: Alignment.topLeft,
               child: _meta(context, matching),
             ),
-            const SizedBox(height: Space.l),
-            Text('What to upload', style: context.text.labelMedium),
+            SizedBox(height: Space.l),
+            Text(context.tr('What to upload'), style: context.text.labelMedium),
             RadioGroup<WatchFilter>(
               groupValue: _filter,
               onChanged: (value) => setState(() => _filter = value ?? _filter),
@@ -325,7 +326,7 @@ class _WatchedFolderSheetState extends ConsumerState<_WatchedFolderSheet> {
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Include subfolders'),
+              title: Text(context.tr('Include subfolders')),
               value: _subfolders,
               onChanged: (value) {
                 setState(() {
@@ -346,15 +347,15 @@ class _WatchedFolderSheetState extends ConsumerState<_WatchedFolderSheet> {
                 ),
                 leading: Icon(Icons.folder_outlined, color: colors.text2),
                 title: Text(_destination, maxLines: 1, overflow: TextOverflow.ellipsis),
-                subtitle: const Text('Drive folder'),
-                trailing: const Text('Change'),
+                subtitle: Text(context.tr('Drive folder')),
+                trailing: Text(context.tr('Change')),
                 onTap: _changeDestination,
               ),
             ),
             if (_rootRefused)
               Padding(
-                padding: const EdgeInsets.only(top: Space.s),
-                child: Text('Pick a folder inside Files.', style: context.text.bodySmall),
+                padding: EdgeInsets.only(top: Space.s),
+                child: Text(context.tr('Pick a folder inside Files.'), style: context.text.bodySmall),
               ),
             AnimatedSize(
               duration: _motion,
@@ -362,10 +363,10 @@ class _WatchedFolderSheetState extends ConsumerState<_WatchedFolderSheet> {
               alignment: Alignment.topLeft,
               child: _filter == WatchFilter.everything
                   ? Padding(
-                      padding: const EdgeInsets.only(top: Space.s),
+                      padding: EdgeInsets.only(top: Space.s),
                       child: SwitchListTile(
                         contentPadding: EdgeInsets.zero,
-                        title: const Text('Show in Photos'),
+                        title: Text(context.tr('Show in Photos')),
                         subtitle: Text(
                           standing.by != null
                               ? 'Kept out with "${standing.by}". Show that folder in '
@@ -401,26 +402,25 @@ class _WatchedFolderSheetState extends ConsumerState<_WatchedFolderSheet> {
                         onChanged: (value) => setState(() => _includeExisting = value),
                       ),
                     )
-                  : const SizedBox(width: double.infinity),
+                  : SizedBox(width: double.infinity),
             ),
             if (!_adding) ...[
-              const SizedBox(height: Space.s),
+              SizedBox(height: Space.s),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(
-                  'Stop uploading this folder',
+                title: Text(context.tr('Stop uploading this folder'),
                   style: context.text.bodyLarge?.copyWith(color: colors.danger),
                 ),
                 onTap: _stop,
               ),
             ],
-            const SizedBox(height: Space.xl),
+            SizedBox(height: Space.xl),
             Row(
               children: [
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Cancel'),
+                    child: Text(context.tr('Cancel')),
                   ),
                 ),
                 const SizedBox(width: Space.m),
@@ -457,13 +457,13 @@ class _WatchedFolderSheetState extends ConsumerState<_WatchedFolderSheet> {
   /// and their size.
   Widget _meta(BuildContext context, (int, int, int)? matching) {
     if (_unreadable) {
-      return Text('Yahya Drive can\'t read this folder.', style: context.text.bodyMedium);
+      return Text(context.tr('Yahya Drive can\'t read this folder.'), style: context.text.bodyMedium);
     }
     if (matching == null) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Counting files…', style: context.text.bodyMedium),
+          Text(context.tr('Counting files…'), style: context.text.bodyMedium),
           const SizedBox(height: Space.s),
           ClipRRect(
             borderRadius: BorderRadius.circular(2),
@@ -487,8 +487,7 @@ class _WatchedFolderSheetState extends ConsumerState<_WatchedFolderSheet> {
           style: tabular,
         ),
         if (_truncated)
-          Text(
-            'Only the first ${Formatters.number(PhoneFolders.listLimit)} files are checked.',
+          Text('Only the first ${Formatters.number(PhoneFolders.listLimit)} files are checked.',
             style: context.text.bodySmall,
           ),
       ],

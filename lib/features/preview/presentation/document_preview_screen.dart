@@ -19,6 +19,7 @@ import '../../files/presentation/file_actions.dart';
 import '../../player/data/stream_server.dart';
 import '../../transfers/data/transfer_queue.dart';
 import '../data/pdf_block_cache.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Reads a PDF or a text file inside the app, and nothing leaves the app.
 /// A PDF is read from the drive a range at a time, so its first page shows
@@ -222,7 +223,7 @@ class _CantShow extends ConsumerWidget {
     message: message,
     action: FilledButton.tonal(
       onPressed: () => FileActions.openExternally(context, ref, file),
-      child: const Text('Open with another app'),
+      child: Text(context.tr('Open with another app')),
     ),
   );
 }

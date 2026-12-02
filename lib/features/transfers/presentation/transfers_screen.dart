@@ -21,6 +21,7 @@ import '../../takeout/presentation/takeout_status.dart';
 import '../data/transfer_queue.dart';
 import '../domain/transfer_error.dart';
 import '../domain/transfer_wait.dart';
+import '../../../core/l10n/app_strings.dart';
 
 class TransfersScreen extends ConsumerWidget {
   const TransfersScreen({super.key});
@@ -84,12 +85,12 @@ class TransfersScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Transfers'),
+        title: Text(context.tr('Transfers')),
         actions: [
           if (state.finished.isNotEmpty)
             TextButton(
               onPressed: () => ref.read(transferQueueProvider.notifier).clearFinished(),
-              child: const Text('Clear finished'),
+              child: Text(context.tr('Clear finished')),
             ),
           const SizedBox(width: Space.s),
         ],
@@ -131,7 +132,7 @@ class TransfersScreen extends ConsumerWidget {
                               trailing: TextButton(
                                 onPressed: () =>
                                     queue.useMobileData(waitingForWifi.map((t) => t.id)),
-                                child: const Text('Use mobile data'),
+                                child: Text(context.tr('Use mobile data')),
                               ),
                             ),
                             ListGroup(
@@ -171,7 +172,7 @@ class TransfersScreen extends ConsumerWidget {
                                   r.status == TransferStatus.failed &&
                                   r.origin != TransferOrigin.backup,
                             ),
-                            child: const Text('Retry all'),
+                            child: Text(context.tr('Retry all')),
                           ),
                   ),
                   ListGroup(children: [for (final item in finished) _FinishedRow(item: item)]),
@@ -223,7 +224,7 @@ class _SaveGroup extends ConsumerWidget {
         );
         if (confirmed) await queue.cancelSaves();
       },
-      child: const Text('Stop'),
+      child: Text(context.tr('Stop')),
     );
 
     if (!moving && room.isNotEmpty) {
@@ -259,7 +260,7 @@ class _SaveGroup extends ConsumerWidget {
           children: [
             TextButton(
               onPressed: () => queue.useMobileData(held.map((t) => t.id)),
-              child: const Text('Use data'),
+              child: Text(context.tr('Use data')),
             ),
             stop,
           ],
@@ -276,7 +277,7 @@ class _SaveGroup extends ConsumerWidget {
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextButton(onPressed: () => queue.resumeAll(isSave), child: const Text('Resume')),
+            TextButton(onPressed: () => queue.resumeAll(isSave), child: Text(context.tr('Resume'))),
             stop,
           ],
         ),
@@ -336,7 +337,7 @@ class _SaveGroup extends ConsumerWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          TextButton(onPressed: () => queue.pauseAll(isSave), child: const Text('Pause')),
+          TextButton(onPressed: () => queue.pauseAll(isSave), child: Text(context.tr('Pause'))),
           stop,
         ],
       ),
@@ -388,7 +389,7 @@ class _CopyGroup extends ConsumerWidget {
         );
         if (confirmed) await queue.cancelCopies();
       },
-      child: const Text('Stop'),
+      child: Text(context.tr('Stop')),
     );
     final text = 'Saving from Telegram · ${Formatters.number(saved)} of ${Formatters.number(total)}';
     final progress = total == 0 ? 0.0 : saved / total;
@@ -512,8 +513,7 @@ class _ActiveRow extends ConsumerWidget {
                             )
                           : Countdown(
                               until: waitingUntil,
-                              builder: (context, left) => Text(
-                                'Waiting for Telegram · ${Formatters.countdown(left)}',
+                              builder: (context, left) => Text('Waiting for Telegram · ${Formatters.countdown(left)}',
                                 maxLines: 1,
                                 style: detailStyle,
                               ),

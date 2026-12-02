@@ -39,6 +39,7 @@ import '../../takeout/data/takeout_import.dart';
 import '../../takeout/presentation/takeout_status.dart';
 import '../../transfers/data/transfer_queue.dart';
 import 'drive_health.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// What is in the drive and what is happening to it. What this phone was
 /// partway through playing first, when there is anything; then where the
@@ -67,8 +68,8 @@ class HomeScreen extends ConsumerWidget {
     final offline = ref.watch(offlineUsageProvider).value;
     final starredRow = starred > 0
         ? ListTile(
-            leading: const Icon(Icons.star_outline_rounded),
-            title: const Text('Starred'),
+            leading: Icon(Icons.star_outline_rounded),
+            title: Text(context.tr('Starred')),
             trailing: Text(
               Formatters.number(starred),
               style: context.text.bodyMedium?.copyWith(
@@ -215,12 +216,12 @@ class _SeeAll extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextButton(
       style: TextButton.styleFrom(
-        minimumSize: const Size(0, 32),
-        padding: const EdgeInsets.symmetric(horizontal: Space.s),
+        minimumSize: Size(0, 32),
+        padding: EdgeInsets.symmetric(horizontal: Space.s),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
       onPressed: onPressed,
-      child: const Text('See all'),
+      child: Text(context.tr('See all')),
     );
   }
 }
@@ -240,10 +241,10 @@ class _Header extends ConsumerWidget {
           // so the page is named for itself, as Files is.
           if (AppPlatform.isDesktop)
             Padding(
-              padding: const EdgeInsets.only(top: Space.s, bottom: Space.xs),
+              padding: EdgeInsets.only(top: Space.s, bottom: Space.xs),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text('Home', style: context.text.headlineSmall),
+                child: Text(context.tr('Home'), style: context.text.headlineSmall),
               ),
             )
           else
@@ -293,11 +294,10 @@ class _Header extends ConsumerWidget {
                   height: 44,
                   child: Row(
                     children: [
-                      const SizedBox(width: Space.m),
+                      SizedBox(width: Space.m),
                       Icon(Icons.search_rounded, color: colors.text3, size: 22),
-                      const SizedBox(width: Space.m),
-                      Text(
-                        'Search files and folders',
+                      SizedBox(width: Space.m),
+                      Text(context.tr('Search files and folders'),
                         style: context.text.bodyLarge?.copyWith(
                           color: colors.text3,
                         ),
@@ -420,33 +420,33 @@ class _Activity extends ConsumerWidget {
       trailing: switch (health.action) {
         HealthAction.turnOn => TextButton(
           onPressed: () => enableBackup(context, ref),
-          child: const Text('Turn on'),
+          child: Text(context.tr('Turn on')),
         ),
         HealthAction.allow => TextButton(
           onPressed: () async {
             if (!await controller.enable()) await PhotoManager.openSetting();
           },
-          child: const Text('Allow'),
+          child: Text(context.tr('Allow')),
         ),
         HealthAction.useData => TextButton(
           onPressed: () => controller.setMobileData(BackupMobileData.all),
-          child: const Text('Use data'),
+          child: Text(context.tr('Use data')),
         ),
         HealthAction.useDataAnyway => TextButton(
           onPressed: controller.useDataAnyway,
-          child: const Text('Use data anyway'),
+          child: Text(context.tr('Use data anyway')),
         ),
         HealthAction.retryBackup => TextButton(
           onPressed: () => controller.schedule(immediate: true),
-          child: const Text('Retry'),
+          child: Text(context.tr('Retry')),
         ),
         HealthAction.resumeBackup => TextButton(
           onPressed: controller.resume,
-          child: const Text('Resume'),
+          child: Text(context.tr('Resume')),
         ),
         HealthAction.retryFailed => TextButton(
           onPressed: controller.retryFailed,
-          child: const Text('Retry'),
+          child: Text(context.tr('Retry')),
         ),
         HealthAction.retryTransfers => TextButton(
           onPressed: () => queue.retryAll(
@@ -454,45 +454,45 @@ class _Activity extends ConsumerWidget {
                 r.status == TransferStatus.failed &&
                 r.origin != TransferOrigin.backup,
           ),
-          child: const Text('Retry'),
+          child: Text(context.tr('Retry')),
         ),
         HealthAction.resumeTransfers => TextButton(
           onPressed: () => queue.resumeAll(
             (r) => r.origin != TransferOrigin.backup && r.origin != TransferOrigin.takeout,
           ),
-          child: const Text('Resume'),
+          child: Text(context.tr('Resume')),
         ),
         HealthAction.useDataForTransfers => TextButton(
           onPressed: () => queue.useMobileData(
             transfersWaitingForWifi(ref.read(transferQueueProvider))
                 .map((t) => t.id),
           ),
-          child: const Text('Use data'),
+          child: Text(context.tr('Use data')),
         ),
         HealthAction.freeUpSpace => TextButton(
           onPressed: () => showFreeUpSpace(context, ref),
-          child: const Text('Free up space'),
+          child: Text(context.tr('Free up space')),
         ),
         HealthAction.freeUp => TextButton(
           onPressed: () => showFreeUpSpace(context, ref),
-          child: const Text('Free up'),
+          child: Text(context.tr('Free up')),
         ),
         HealthAction.useProxy => TextButton(
           onPressed: () => showProxySheet(context),
-          child: const Text('Use a proxy'),
+          child: Text(context.tr('Use a proxy')),
         ),
         HealthAction.changeProxy => TextButton(
           onPressed: () => showProxySheet(context),
-          child: const Text('Change proxy'),
+          child: Text(context.tr('Change proxy')),
         ),
         HealthAction.dismissFiling => IconButton(
           onPressed: ref.read(forwardFilerProvider.notifier).clear,
-          icon: const Icon(Icons.close_rounded),
+          icon: Icon(Icons.close_rounded),
           tooltip: 'Dismiss',
         ),
         HealthAction.retryOpening => TextButton(
           onPressed: ref.read(driveSetupProvider.notifier).run,
-          child: const Text('Retry'),
+          child: Text(context.tr('Retry')),
         ),
         HealthAction.restartTelegram => TextButton(
           onPressed: () {
@@ -501,7 +501,7 @@ class _Activity extends ConsumerWidget {
             // A failure comes back on this line through fatalError.
             client.start().ignore();
           },
-          child: const Text('Try again'),
+          child: Text(context.tr('Try again')),
         ),
         HealthAction.none => null,
       },
@@ -603,12 +603,12 @@ class _NothingYet extends ConsumerWidget {
         children: [
           FilledButton(
             onPressed: () => FileActions.upload(context, ref),
-            child: const Text('Upload files'),
+            child: Text(context.tr('Upload files')),
           ),
-          const SizedBox(height: Space.s),
+          SizedBox(height: Space.s),
           TextButton(
             onPressed: () => FileActions.saveFromChat(context, ref),
-            child: const Text('Save from a Telegram chat'),
+            child: Text(context.tr('Save from a Telegram chat')),
           ),
         ],
       ),
@@ -737,9 +737,9 @@ class _OfflineRow extends StatelessWidget {
         child: Row(
           children: [
             Icon(Icons.offline_pin_outlined, size: 22, color: colors.text2),
-            const SizedBox(width: Space.l),
+            SizedBox(width: Space.l),
             Expanded(
-              child: Text('Available offline', style: context.text.titleSmall),
+              child: Text(context.tr('Available offline'), style: context.text.titleSmall),
             ),
             Text(
               '${Formatters.count(count, 'file')} · ${Formatters.bytes(bytes)}',

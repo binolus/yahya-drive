@@ -11,6 +11,7 @@ import '../../../core/widgets/common.dart';
 import '../../../infrastructure/storage/preferences.dart';
 import '../data/drive_mount.dart';
 import '../data/drive_mount_controller.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// The biggest file Windows lets through the drive letter, or null off
 /// Windows or when it can't be read.
@@ -76,7 +77,7 @@ class DriveMountSection extends ConsumerWidget {
               ),
             if (Platform.isWindows)
               ListTile(
-                title: const Text('Drive letter'),
+                title: Text(context.tr('Drive letter')),
                 subtitle: Text(
                   prefs.mountDriveLetter == null
                       ? 'Automatic (first free letter) · Shown as Yahya Drive in This PC'
@@ -97,7 +98,7 @@ class DriveMountSection extends ConsumerWidget {
                 onTap: () => _chooseDriveLetter(context, ref, mount),
               ),
             SwitchListTile(
-              title: const Text('Mount Yahya Drive on startup'),
+              title: Text(context.tr('Mount Yahya Drive on startup')),
               subtitle: Text('Automatically mount the drive in $where whenever Yahya Drive opens.'),
               value: prefs.mountAtStart,
               onChanged: (on) async {
@@ -106,27 +107,26 @@ class DriveMountSection extends ConsumerWidget {
               },
             ),
             ListTile(
-              title: const Text('Copy address'),
-              subtitle: const Text('For VLC, Kodi or rclone on this computer'),
+              title: Text(context.tr('Copy address')),
+              subtitle: Text(context.tr('For VLC, Kodi or rclone on this computer')),
               trailing: Icon(Icons.copy_rounded, size: 20, color: colors.text3),
               onTap: () async {
                 final address = await controller.address();
                 await Clipboard.setData(ClipboardData(text: address.toString()));
-                if (context.mounted) showSnack(context, 'Address copied');
+                if (context.mounted) showSnack(context, context.tr('Address copied'));
               },
             ),
             if (limit != null && limit < DriveMount.windowsMaxLimit)
               ListTile(
-                title: const Text('Allow files up to 4 GB'),
-                subtitle: const Text(
-                  'Windows lets files of 50 MB at most through a drive letter. Changing that asks for your permission.',
+                title: Text(context.tr('Allow files up to 4 GB')),
+                subtitle: Text(context.tr('Windows lets files of 50 MB at most through a drive letter. Changing that asks for your permission.'),
                 ),
                 onTap: () async {
                   try {
                     await DriveMount.raiseWindowsFileLimit();
                   } catch (e) {
                     debugPrint('[Mount] $e');
-                    if (context.mounted) showSnack(context, 'Windows didn\'t change the limit.');
+                    if (context.mounted) showSnack(context, context.tr('Windows didn\'t change the limit.'));
                   }
                   ref.invalidate(_windowsLimitProvider);
                 },
@@ -174,7 +174,7 @@ class DriveMountSection extends ConsumerWidget {
     final picked = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Drive letter'),
+        title: Text(context.tr('Drive letter')),
         contentPadding: const EdgeInsets.only(top: Space.s, bottom: Space.s),
         content: SizedBox(
           width: 320,
@@ -187,7 +187,7 @@ class DriveMountSection extends ConsumerWidget {
                   currentPref == null ? Icons.radio_button_checked : Icons.radio_button_off,
                   size: 18,
                 ),
-                title: const Text('Automatic (first free letter)'),
+                title: Text(context.tr('Automatic (first free letter)')),
                 onTap: () => Navigator.pop(dialogContext, autoSentinel),
               ),
               for (final letter in DriveMount.selectableLetters)
@@ -220,7 +220,7 @@ class DriveMountSection extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
+            child: Text(context.tr('Cancel')),
           ),
         ],
       ),

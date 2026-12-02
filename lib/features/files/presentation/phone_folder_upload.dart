@@ -22,6 +22,7 @@ import '../../transfers/presentation/mobile_data_prompt.dart';
 import '../data/folder_upload_plan.dart';
 import '../data/phone_picks.dart';
 import 'file_actions.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Where a file of a folder going up is read from: a copy made as its
 /// upload starts, as from Android's picker, or the file itself, where it
@@ -52,7 +53,7 @@ abstract final class PhoneFolderUpload {
         path = await FilePicker.getDirectoryPath(dialogTitle: 'Upload a folder');
       } catch (e) {
         debugPrint('[Folder upload] Picking: $e');
-        if (context.mounted) showSnack(context, 'Couldn\'t open the folder picker.');
+        if (context.mounted) showSnack(context, context.tr('Couldn\'t open the folder picker.'));
         return;
       }
       if (path == null || !context.mounted) return;
@@ -66,7 +67,7 @@ abstract final class PhoneFolderUpload {
     } catch (e) {
       debugPrint('[Folder upload] Picking: $e');
       if (context.mounted) {
-        showSnack(context, 'Couldn\'t open the folder picker.');
+        showSnack(context, context.tr('Couldn\'t open the folder picker.'));
       }
       return;
     }
@@ -226,7 +227,7 @@ abstract final class PhoneFolderUpload {
       return;
     }
     if (queued == 0) {
-      showSnack(context, 'Nothing to upload');
+      showSnack(context, context.tr('Nothing to upload'));
       return;
     }
     final router = GoRouter.of(context);
@@ -298,14 +299,13 @@ abstract final class PhoneFolderUpload {
             child: AlertDialog(
               content: Row(
                 children: [
-                  const SizedBox.square(
+                  SizedBox.square(
                     dimension: 24,
                     child: CircularProgressIndicator(strokeWidth: 3),
                   ),
-                  const SizedBox(width: Space.l),
+                  SizedBox(width: Space.l),
                   Expanded(
-                    child: Text(
-                      'Reading "$name"…',
+                    child: Text('Reading "$name"…',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),

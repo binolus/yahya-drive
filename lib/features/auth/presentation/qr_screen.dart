@@ -14,6 +14,7 @@ import '../../../infrastructure/telegram/telegram_client.dart';
 import '../../network/presentation/connection_notice.dart';
 import '../data/auth_controller.dart';
 import 'auth_layout.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Sign in by approving from a device that is already signed in. TDLib
 /// rotates the link every ~30 s; the screen follows along.
@@ -72,14 +73,14 @@ class _QrScreenState extends ConsumerState<QrScreen> {
                   mode: LaunchMode.externalApplication,
                 );
                 if (!opened && context.mounted) {
-                  showSnack(context, 'Telegram isn\'t installed on this device.');
+                  showSnack(context, context.tr('Telegram isn\'t installed on this device.'));
                 }
               },
         child: Text('Confirm in Telegram on ${AppPlatform.thisDevice}'),
       ),
       secondary: TextButton(
         onPressed: () => ref.read(authControllerProvider.notifier).usePhoneNumber(),
-        child: const Text('Use phone number instead'),
+        child: Text(context.tr('Use phone number instead')),
       ),
       children: [
         if (endedAt != null) ...[
@@ -127,19 +128,17 @@ class _QrScreenState extends ConsumerState<QrScreen> {
             ),
           ),
         ),
-        const SizedBox(height: Space.m),
+        SizedBox(height: Space.m),
         Center(
-          child: Text(
-            'The code refreshes by itself.',
+          child: Text(context.tr('The code refreshes by itself.'),
             style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
           ),
         ),
-        const ConnectionNotice(margin: EdgeInsets.only(top: Space.l)),
+        ConnectionNotice(margin: EdgeInsets.only(top: Space.l)),
         if (desktop) ...[
-          const SizedBox(height: Space.xl),
+          SizedBox(height: Space.xl),
           Center(
-            child: Text(
-              'Independent app, not affiliated with Telegram.',
+            child: Text(context.tr('Independent app, not affiliated with Telegram.'),
               style: theme.textTheme.bodySmall?.copyWith(color: context.colors.text3),
             ),
           ),

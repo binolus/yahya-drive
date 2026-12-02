@@ -8,6 +8,7 @@ import '../../auth/data/auth_controller.dart';
 import '../../drive/data/drive_sync.dart';
 import '../../network/presentation/connection_notice.dart';
 import '../data/drive_setup.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Shown between sign-in and the drive. For a returning user it is a blink;
 /// the first time on a device it narrates finding (or creating) the channel
@@ -93,15 +94,15 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
                           child: OutlinedButton(
                             onPressed: () =>
                                 ref.read(authControllerProvider.notifier).signOut(),
-                            child: const Text('Sign out'),
+                            child: Text(context.tr('Sign out')),
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        SizedBox(width: 12),
                         Expanded(
                           child: FilledButton(
                             onPressed: () =>
                                 ref.read(driveSetupProvider.notifier).run(),
-                            child: const Text('Retry'),
+                            child: Text(context.tr('Retry')),
                           ),
                         ),
                       ],

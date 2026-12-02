@@ -20,6 +20,7 @@ import 'file_location.dart';
 import 'file_selection_bar.dart';
 import 'file_tiles.dart';
 import 'marquee_selection.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// The last files this phone opened, shared or sent, most recent first.
 final recentOpenedProvider = StreamProvider.autoDispose<List<RecentEntry>>(
@@ -319,14 +320,14 @@ class _FileListScreenState extends ConsumerState<FileListScreen> {
                   Space.xs,
                 ),
                 child: SegmentedButton<RecentMode>(
-                  segments: const [
+                  segments: [
                     ButtonSegment(
                       value: RecentMode.opened,
-                      label: Text('Opened'),
+                      label: Text(context.tr('Opened')),
                     ),
                     ButtonSegment(
                       value: RecentMode.added,
-                      label: Text('Added'),
+                      label: Text(context.tr('Added')),
                     ),
                   ],
                   selected: {mode},

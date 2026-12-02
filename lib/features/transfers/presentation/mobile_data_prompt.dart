@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../app/theme/tokens.dart';
 import '../../../core/format/formatters.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// What someone chose when asked about starting a transfer on mobile data.
 enum DataChoice {
@@ -29,16 +30,16 @@ Future<DataChoice?> askAboutMobileData(
 }) => showDialog<DataChoice>(
   context: context,
   builder: (context) => AlertDialog(
-    title: const Text('You\'re on mobile data'),
+    title: Text(context.tr('You\'re on mobile data')),
     content: Text(
       '$doing uses ${Formatters.bytes(bytes)} of your data. '
       '${files == 1 ? 'It' : 'They'} can wait for Wi-Fi instead.',
-      style: const TextStyle(fontFeatures: tabularFigures),
+      style: TextStyle(fontFeatures: tabularFigures),
     ),
     actions: [
       TextButton(
         onPressed: () => Navigator.of(context).pop(DataChoice.later),
-        child: const Text('Later, on Wi-Fi'),
+        child: Text(context.tr('Later, on Wi-Fi')),
       ),
       TextButton(
         onPressed: () => Navigator.of(context).pop(DataChoice.now),

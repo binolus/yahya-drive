@@ -6,6 +6,7 @@ import '../../../core/platform/app_platform.dart';
 import '../../../core/widgets/common.dart';
 import '../../../infrastructure/storage/preferences.dart';
 import '../data/backup_controller.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Asks once, right after the drive first opens: "Back up your photos?"
 Future<void> maybeAskToBackUp(BuildContext context, WidgetRef ref) async {
@@ -32,12 +33,12 @@ class _BackupPromptSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(Space.gutter, Space.xs, Space.gutter, Space.l),
+        padding: EdgeInsets.fromLTRB(Space.gutter, Space.xs, Space.gutter, Space.l),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Back up this phone\'s photos?', style: context.text.headlineSmall),
+            Text(context.tr('Back up this phone\'s photos?'), style: context.text.headlineSmall),
             const SizedBox(height: Space.m),
             Text(
               'Yahya Drive copies your photos and videos to your drive in full '
@@ -59,15 +60,15 @@ class _BackupPromptSheet extends ConsumerWidget {
                     );
                   }
                 },
-                child: const Text('Turn on backup'),
+                child: Text(context.tr('Turn on backup')),
               ),
             ),
-            const SizedBox(height: Space.s),
+            SizedBox(height: Space.s),
             SizedBox(
               width: double.infinity,
               child: TextButton(
                 onPressed: () => Navigator.of(context).pop(),
-                child: const Text('Not now'),
+                child: Text(context.tr('Not now')),
               ),
             ),
           ],

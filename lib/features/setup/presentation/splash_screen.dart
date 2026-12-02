@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/app_phase.dart';
 import '../../../core/widgets/brand_mark.dart';
 import '../../../infrastructure/telegram/telegram_client.dart';
+import '../../../core/l10n/app_strings.dart';
 
 class SplashScreen extends ConsumerWidget {
   const SplashScreen({super.key});
@@ -43,7 +44,7 @@ class SplashScreen extends ConsumerWidget {
                       client.fatalError.value = null;
                       client.start();
                     },
-                    child: const Text('Try again'),
+                    child: Text(context.tr('Try again')),
                   ),
                 ],
               ],

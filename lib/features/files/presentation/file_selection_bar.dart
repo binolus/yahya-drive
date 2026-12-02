@@ -14,6 +14,7 @@ import '../../drive/domain/drive_models.dart';
 import '../data/clipboard_files.dart';
 import 'file_actions.dart';
 import 'phone_folder_upload.dart';
+import '../../../core/l10n/app_strings.dart';
 
 enum _More { star, photos, private, selectAll, deselectAll }
 
@@ -103,9 +104,9 @@ Widget fileSelectionActions(
           child: Text(allPrivate ? 'Take out of Private' : 'Move to Private'),
         ),
       if (allSelected)
-        const PopupMenuItem(value: _More.deselectAll, child: Text('Deselect all'))
+        PopupMenuItem(value: _More.deselectAll, child: Text(context.tr('Deselect all')))
       else
-        const PopupMenuItem(value: _More.selectAll, child: Text('Select all')),
+        PopupMenuItem(value: _More.selectAll, child: Text(context.tr('Select all'))),
     ],
     onMore: (choice) {
       switch (choice) {
@@ -375,9 +376,7 @@ Future<void> showFolderBackgroundContextMenu(
                   final paths = await ClipboardFiles.read();
                   if (!context.mounted) return;
                   if (paths.isEmpty) {
-                    showSnack(
-                      context,
-                      'Nothing to paste. Copy files in ${AppPlatform.fileManager}, then paste here to upload.',
+                    showSnack(context, 'Nothing to paste. Copy files in ${AppPlatform.fileManager}, then paste here to upload.',
                     );
                     return;
                   }

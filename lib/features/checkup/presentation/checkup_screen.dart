@@ -15,6 +15,7 @@ import '../../drive/data/drive_sync.dart';
 import '../../drive/presentation/make_previews.dart';
 import '../../files/presentation/file_actions.dart';
 import '../data/drive_checkup.dart';
+import '../../../core/l10n/app_strings.dart';
 
 /// Looks the drive over and says, one sentence per check, whether the
 /// channel, the index, split files, photo backup, the trash, previews and
@@ -34,7 +35,7 @@ class CheckupScreen extends ConsumerWidget {
     final figures = context.text.bodySmall?.copyWith(fontFeatures: tabularFigures);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Check my drive')),
+      appBar: AppBar(title: Text(context.tr('Check my drive'))),
       body: ListView(
         padding: readableListPadding(context, bottom: Space.x4),
         children: [
@@ -67,10 +68,9 @@ class CheckupScreen extends ConsumerWidget {
             switchOutCurve: Curves.easeOut,
             child: switch (report) {
               AsyncError() when value == null => Padding(
-                key: const ValueKey('failed'),
-                padding: const EdgeInsets.symmetric(horizontal: Space.gutter),
-                child: Text(
-                  'The check-up didn\'t finish. Check again in a moment.',
+                key: ValueKey('failed'),
+                padding: EdgeInsets.symmetric(horizontal: Space.gutter),
+                child: Text(context.tr('The check-up didn\'t finish. Check again in a moment.'),
                   style: context.text.bodyMedium,
                 ),
               ),
@@ -86,10 +86,10 @@ class CheckupScreen extends ConsumerWidget {
             },
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(Space.gutter, Space.xxl, Space.gutter, 0),
+            padding: EdgeInsets.fromLTRB(Space.gutter, Space.xxl, Space.gutter, 0),
             child: OutlinedButton(
               onPressed: running ? null : () => ref.invalidate(driveCheckupProvider),
-              child: const Text('Check again'),
+              child: Text(context.tr('Check again')),
             ),
           ),
         ],
@@ -263,13 +263,13 @@ class CheckupScreen extends ConsumerWidget {
                       await FileActions.guarded(context, () => checkup.deleteParts(file.id));
                     }
                   },
-                  child: const Text('Delete parts'),
+                  child: Text(context.tr('Delete parts')),
                 ),
               ],
             ),
           if (rest > 0)
             Padding(
-              padding: const EdgeInsets.fromLTRB(
+              padding: EdgeInsets.fromLTRB(
                 Space.gutter + _CheckRow.iconColumn,
                 Space.s,
                 Space.gutter,
@@ -289,7 +289,7 @@ class CheckupScreen extends ConsumerWidget {
               finding.severity,
               'Photo backup is off',
               fixes: [
-                TextButton(onPressed: () => context.push('/backup'), child: const Text('Turn on')),
+                TextButton(onPressed: () => context.push('/backup'), child: Text(context.tr('Turn on'))),
               ],
             ),
           ];
@@ -358,7 +358,7 @@ class CheckupScreen extends ConsumerWidget {
               fixes: [
                 TextButton(
                   onPressed: () => context.push('/trash'),
-                  child: const Text('Open Trash'),
+                  child: Text(context.tr('Open Trash')),
                 ),
               ],
             ),
@@ -390,7 +390,7 @@ class CheckupScreen extends ConsumerWidget {
                   (count: finding.count, bytes: finding.bytes),
                   checkup.makePreviews,
                 ),
-                child: const Text('Make previews'),
+                child: Text(context.tr('Make previews')),
               ),
             ],
           ),
@@ -411,7 +411,7 @@ class CheckupScreen extends ConsumerWidget {
               fixes: [
                 TextButton(
                   onPressed: () => _openTelegramSettings(context),
-                  child: const Text('Open Telegram'),
+                  child: Text(context.tr('Open Telegram')),
                 ),
               ],
             ),
@@ -434,7 +434,7 @@ class CheckupScreen extends ConsumerWidget {
               fixes: [
                 TextButton(
                   onPressed: () => showAccountTtlSheet(context, ref, days),
-                  child: const Text('Change'),
+                  child: Text(context.tr('Change')),
                 ),
               ],
             ),
@@ -470,9 +470,7 @@ class CheckupScreen extends ConsumerWidget {
       opened = await launchUrl(Uri.parse('tg://settings'), mode: LaunchMode.externalApplication);
     } catch (_) {}
     if (!opened && context.mounted) {
-      showSnack(
-        context,
-        'In Telegram, open Settings › Privacy and Security › Two-Step Verification.',
+      showSnack(context, context.tr('In Telegram, open Settings › Privacy and Security › Two-Step Verification.'),
       );
     }
   }
@@ -487,12 +485,12 @@ Future<void> showAccountTtlSheet(BuildContext context, WidgetRef ref, int curren
     useRootNavigator: true,
     builder: (sheet) => SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.l),
+        padding: EdgeInsets.fromLTRB(Space.gutter, 0, Space.gutter, Space.l),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Delete account if away for', style: sheet.text.titleMedium),
+            Text(context.tr('Delete account if away for'), style: sheet.text.titleMedium),
             const SizedBox(height: Space.s),
             Text(
               'Telegram deletes an account that hasn\'t been used for this long, '
