@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -6,12 +7,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/format/formatters.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/platform/app_platform.dart';
 import '../../../core/platform/file_manager.dart';
 import '../../../core/platform/open_at_login.dart';
+import '../../../core/platform/portable_paths.dart';
 import '../../../core/platform/windows_send_to.dart';
 import '../../../core/widgets/adaptive_sheet.dart';
 import '../../../core/widgets/brand_mark.dart';
@@ -67,6 +71,10 @@ class SettingsScreen extends ConsumerWidget {
     final sync = ref.watch(driveSyncProvider);
     final summary = ref.watch(storageSummaryProvider).value;
     final themeMode = ref.watch(themeModeProvider);
+    final language = ref.watch(languageProvider);
+    final accent = ref.watch(accentColorProvider);
+    final trueBlack = ref.watch(trueBlackProvider);
+    final compact = ref.watch(compactDensityProvider);
     final viewMode = ref.watch(browsePreferencesProvider.select((p) => p.viewMode));
     final cache = ref.watch(cacheSizeProvider);
     final hidden = ref.watch(pendingDeletesProvider.select((s) => s.hiddenIds));
@@ -98,7 +106,7 @@ class SettingsScreen extends ConsumerWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(context.tr('Settings'))),
       body: ListView(
         padding: readableListPadding(context, bottom: Space.x4),
         children: [
@@ -169,12 +177,12 @@ class SettingsScreen extends ConsumerWidget {
                   onTap: () => context.push('/backup'),
                 ),
               ListTile(
-                title: const Text('Transfers'),
+                title: Text(context.tr('Transfers')),
                 trailing: Icon(Icons.chevron_right_rounded, color: colors.text3),
                 onTap: () => context.push('/transfers'),
               ),
               ListTile(
-                title: const Text('Trash'),
+                title: Text(context.tr('Trash')),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -307,10 +315,10 @@ class SettingsScreen extends ConsumerWidget {
                     SizedBox(
                       width: double.infinity,
                       child: SegmentedButton<ThemeMode>(
-                        segments: const [
-                          ButtonSegment(value: ThemeMode.system, label: Text('System')),
-                          ButtonSegment(value: ThemeMode.light, label: Text('Light')),
-                          ButtonSegment(value: ThemeMode.dark, label: Text('Dark')),
+                        segments: [
+                          ButtonSegment(value: ThemeMode.system, label: Text(context.tr('System'))),
+                          ButtonSegment(value: ThemeMode.light, label: Text(context.tr('Light'))),
+                          ButtonSegment(value: ThemeMode.dark, label: Text(context.tr('Dark'))),
                         ],
                         selected: {themeMode},
                         showSelectedIcon: false,
@@ -321,13 +329,92 @@ class SettingsScreen extends ConsumerWidget {
                   ],
                 ),
               ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.m),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Accent color', style: context.text.titleSmall),
+                    const SizedBox(height: Space.m),
+                    Wrap(
+                      spacing: Space.m,
+                      children: [
+                        for (var i = 0; i < AppTheme.accents.length; i++)
+                          Semantics(
+                            label: ['Blue', 'Green', 'Purple', 'Amber', 'Red'][i],
+                            child: GestureDetector(
+                              onTap: () => ref.read(accentColorProvider.notifier).set(i),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 150),
+                                width: 34,
+                                height: 34,
+                                decoration: BoxDecoration(
+                                  color: themeMode == ThemeMode.light ||
+                                          (themeMode == ThemeMode.system &&
+                                              MediaQuery.platformBrightnessOf(context) == Brightness.light)
+                                      ? AppTheme.accents[i]
+                                      : AppTheme.darkAccents[i],
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: accent == i ? colors.text : Colors.transparent,
+                                    width: 2,
+                                  ),
+                                ),
+                                child: accent == i
+                                    ? const Icon(Icons.check_rounded, size: 18, color: Colors.white)
+                                    : null,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
               SwitchListTile(
-                title: const Text('Show files as a grid'),
+                title: Text(context.tr('True black in dark theme')),
+                subtitle: Text(context.tr('Pure black background, easier on OLED screens')),
+                value: trueBlack,
+                onChanged: (on) => ref.read(trueBlackProvider.notifier).set(on),
+              ),
+              if (AppPlatform.isDesktop)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.m),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(context.tr('Language'), style: context.text.titleSmall),
+                      const SizedBox(height: Space.m),
+                      SizedBox(
+                        width: double.infinity,
+                        child: SegmentedButton<String>(
+                          segments: [
+                            ButtonSegment(value: 'system', label: Text(context.tr('System'))),
+                            ButtonSegment(value: 'en', label: Text('English')),
+                            ButtonSegment(value: 'id', label: Text('Bahasa Indonesia')),
+                          ],
+                          selected: {language},
+                          showSelectedIcon: false,
+                          onSelectionChanged: (value) =>
+                              ref.read(languageProvider.notifier).set(value.first),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SwitchListTile(
+                  title: Text(context.tr('Compact density')),
+                  subtitle: Text(context.tr('Tighter rows in file lists')),
+                  value: compact,
+                  onChanged: (on) => ref.read(compactDensityProvider.notifier).set(on),
+                ),
+              SwitchListTile(
+                title: Text(context.tr('Show files as a grid')),
                 value: viewMode == ViewMode.grid,
                 onChanged: (_) => ref.read(browsePreferencesProvider.notifier).toggleViewMode(),
               ),
               SwitchListTile(
-                title: const Text('Show Recent on Home'),
+                title: Text(context.tr('Show Recent on Home')),
                 subtitle: const Text(
                   'Files you opened, shared or added lately, and what you were playing',
                 ),
@@ -476,7 +563,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               if (AppPlatform.isDesktop)
                 SwitchListTile(
-                  title: const Text('Open at login'),
+                  title: Text(context.tr('Open at login')),
                   subtitle: Text(
                     prefs.keepRunning
                         ? 'Starts in the ${AppPlatform.tray}, with no window, and syncs your folders.'
@@ -559,7 +646,7 @@ class SettingsScreen extends ConsumerWidget {
                   onChanged: ref.read(saveMemoryProvider.notifier).set,
                 ),
               ListTile(
-                title: const Text('Available offline'),
+                title: Text(context.tr('Available offline')),
                 subtitle: Text(switch (offline) {
                   AsyncData(value: (final count, final bytes)) when count > 0 =>
                     '${Formatters.count(count, 'file')} · ${Formatters.bytes(bytes)}',
@@ -594,20 +681,27 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () => _showHowItWorks(context),
               ),
               ListTile(
-                title: const Text('Version'),
+                title: Text(context.tr('Version')),
                 subtitle: const Text('Independent, not affiliated with Telegram'),
                 trailing: trailingValue(appVersion),
               ),
               if (Platform.isWindows && AppPlatform.isDesktop)
                 UpdateTile(currentVersion: appVersion),
+              if (AppPlatform.isDesktop)
+                ListTile(
+                  title: Text(context.tr('Open app folder')),
+                  subtitle: Text(context.tr('Where Yahya Drive keeps its settings and files')),
+                  trailing: Icon(Icons.folder_open_outlined, color: colors.text3),
+                  onTap: () => unawaited(FileManager.open(PortablePaths.home)),
+                ),
               ListTile(
-                title: const Text('Changelog'),
+                title: Text(context.tr('Changelog')),
                 subtitle: const Text("What's new in each release"),
                 trailing: Icon(Icons.chevron_right_rounded, color: colors.text3),
                 onTap: () => showChangelogDialog(context, currentVersion: appVersion),
               ),
               ListTile(
-                title: const Text('Open-source licenses'),
+                title: Text(context.tr('Open-source licenses')),
                 subtitle: const Text('What Yahya Drive is built with'),
                 trailing: Icon(Icons.chevron_right_rounded, color: colors.text3),
                 onTap: () => showLicensePage(
@@ -623,7 +717,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               ListTile(
-                title: const Text('Source code'),
+                title: Text(context.tr('Source code')),
                 subtitle: const Text('Upstream Telegrive on GitHub'),
                 trailing: Icon(Icons.open_in_new_rounded, size: 20, color: colors.text3),
                 onTap: () => launchUrl(AppConfig.sourceCode, mode: LaunchMode.externalApplication),

@@ -2,6 +2,19 @@
 
 All notable changes in **Yahya Drive** are documented here.
 
+## v1.3.0
+
+### Added
+- **Instant wake from tray / Send to**: the portable launcher wakes the running instance over loopback IPC in native C++ before loading the Flutter engine, so reopening Yahya Drive is near-instant.
+- **Appearance settings**: accent color picker, **True black in dark theme** (OLED), and **Compact density** toggle for desktop file lists.
+- **Bahasa Indonesia UI**: choose System, English, or Bahasa Indonesia in Settings; navigation, settings, and the window title follow the chosen language.
+- **Open app folder**: a new Settings › About row opens the folder holding data/, cache/, downloads/ and runtime/.
+- **Screenshots** section in README.md.
+
+### Improved
+- **Faster cold start**: mpv (VideoPlayerMediaKit) is initialized only when a video or audio is played or probed, and the login / Send to registry and shortcut checks now run only when the launcher path changes.
+- **Empty-space click clears selection**: a plain left-click on empty space in Files, Starred, Recent and Category views ends selection (Ctrl/Shift-drag still extends it).
+- Upstream sync: cherry-picked 32d7a93 so an upload held for Wi-Fi stays held while its run saves progress.
 ## v1.2.1
 
 ### Added

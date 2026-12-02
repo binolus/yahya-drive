@@ -12,6 +12,7 @@ import '../../../app/theme/tokens.dart';
 import '../../../core/files/file_kind.dart';
 import '../../../core/format/formatters.dart';
 import '../../../core/platform/app_platform.dart';
+import '../../../infrastructure/media/video_initializer.dart';
 import '../../../core/widgets/file_visuals.dart';
 import '../../../infrastructure/database/app_database.dart';
 import '../../../infrastructure/storage/preferences.dart';
@@ -139,6 +140,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   /// Lets go of the file playing now, saving where it stopped, and starts
   /// [file] from its saved point when it has one.
   Future<void> _open(DriveFile file) async {
+    VideoInitializer.ensure();
     final generation = ++_generation;
     final old = _controller;
     final oldFile = _file;

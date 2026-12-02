@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:video_player_media_kit/video_player_media_kit.dart';
 
 import 'app/app.dart';
 import 'app/desktop_tray.dart';
@@ -33,11 +32,6 @@ Future<void> main(List<String> args) async {
   // Phones draw behind the status and navigation bars; computers have
   // neither, and their engines don't take the call.
   if (AppPlatform.isMobile) await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  // A computer plays video and audio through mpv, which plays what the
-  // phones' players don't (mkv, HEVC and the like), and is the only player
-  // Windows and Linux have.
-  VideoPlayerMediaKit.ensureInitialized(macOS: true, windows: true, linux: true);
-  registerBundledLicenses();
 
   final cliUploadPaths = AppPlatform.isDesktop
       ? DesktopUploadIntake.extractPaths(args)
@@ -66,10 +60,14 @@ Future<void> main(List<String> args) async {
         OpenAtLogin.startedHidden(args) &&
         Preferences(prefs).keepRunning,
   );
-  // Keep login and Windows Send to entries pointing at the app's current path.
-  if (AppPlatform.isDesktop) {
-    unawaited(OpenAtLogin.refresh());
-    unawaited(WindowsSendTo.refresh());
+  // Keep login and Windows Send to entries pointing at the app's current
+  // path. Both checks spawn a helper process, so they only run when the
+  // launcher actually moved (a fresh install or an update).
+  if (AppPlatform.isDesktop && prefs.getString('launcher_path') != PortablePaths.executable) {
+    unawaited(() async {
+      await Future.wait([OpenAtLogin.refresh(), WindowsSendTo.refresh()]);
+      await prefs.setString('launcher_path', PortablePaths.executable);
+    }());
   }
   DeviceStorage.desktopFolder = Preferences(prefs).downloadFolder;
   final container = ProviderContainer(
@@ -125,6 +123,7 @@ void _request(ProviderContainer container, LaunchRequest? request) {
 /// after it is up is still carried out, and Android keeps the tap that
 /// launched the app for asking about later.
 Future<void> _initBackground(ProviderContainer container) async {
+  registerBundledLicenses();
   await BackupWorker.initialize();
   await AppNotifications.initialize(
     onResponse: (response) {

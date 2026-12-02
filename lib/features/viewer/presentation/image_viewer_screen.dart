@@ -12,6 +12,7 @@ import '../../../app/theme/tokens.dart';
 import '../../../core/files/file_kind.dart';
 import '../../../core/format/formatters.dart';
 import '../../../core/platform/app_platform.dart';
+import '../../../infrastructure/media/video_initializer.dart';
 import '../../../core/platform/desktop_input.dart';
 import '../../backup/data/backup_controller.dart';
 import '../../backup/data/local_media.dart';
@@ -755,6 +756,7 @@ class _VideoPageState extends ConsumerState<_VideoPage> {
 
   Future<void> _play() async {
     if (_controller != null || _starting) return;
+    VideoInitializer.ensure();
     setState(() {
       _starting = true;
       _error = null;

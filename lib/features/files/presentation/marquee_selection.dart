@@ -42,6 +42,7 @@ class MarqueeSelectionArea extends StatefulWidget {
     required this.currentSelection,
     required this.onSelectionChanged,
     this.onDragOut,
+    this.onBackgroundTap,
     this.dragOutEnabled = false,
     required this.child,
   });
@@ -50,6 +51,9 @@ class MarqueeSelectionArea extends StatefulWidget {
   final Set<String> Function() currentSelection;
   final ValueChanged<Set<String>> onSelectionChanged;
   final Future<void> Function(String itemKey)? onDragOut;
+
+  /// A plain left-click on empty space, with no modifier and no drag.
+  final VoidCallback? onBackgroundTap;
   final bool dragOutEnabled;
   final Widget child;
 
@@ -82,6 +86,7 @@ class _MarqueeSelectionAreaState extends State<MarqueeSelectionArea> {
   _DragMode _mode = _DragMode.idle;
   int? _activePointer;
   String? _dragItemKey;
+  bool _downOnItem = false;
   Offset _downLocal = Offset.zero;
   Offset _downContent = Offset.zero;
   Offset _currentLocal = Offset.zero;
@@ -172,6 +177,7 @@ class _MarqueeSelectionAreaState extends State<MarqueeSelectionArea> {
     _lastEmitted = {...widget.currentSelection()};
 
     final hit = _hitTestItem(local);
+    _downOnItem = hit != null;
     if (hit != null && hit.isDragSource && widget.dragOutEnabled && widget.onDragOut != null) {
       _mode = _DragMode.pendingDragOut;
       _dragItemKey = hit.id;
@@ -290,7 +296,12 @@ class _MarqueeSelectionAreaState extends State<MarqueeSelectionArea> {
 
   void _onPointerEnd(PointerEvent event) {
     if (event.pointer != _activePointer) return;
+    final plainBackgroundClick = _mode == _DragMode.pendingMarquee &&
+        !_downOnItem &&
+        !DesktopInput.addingClick &&
+        !DesktopInput.runClick;
     _reset();
+    if (plainBackgroundClick) widget.onBackgroundTap?.call();
   }
 
   void _reset() {

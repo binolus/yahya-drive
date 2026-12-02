@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:window_manager/window_manager.dart';
 
 import '../core/config/app_config.dart';
+import '../core/l10n/app_strings.dart';
 import '../core/platform/app_platform.dart';
 import '../features/drive/domain/drive_models.dart';
 import '../features/files/presentation/file_location.dart';
@@ -57,7 +58,7 @@ abstract final class WindowTitle {
       DesktopNavigation.transfers,
       DesktopNavigation.settings,
     ]) {
-      if (place.path != '/home' && place.isCurrentAt(location)) return place.label;
+      if (place.path != '/home' && place.isCurrentAt(location)) return AppStrings.t(place.label);
     }
     for (final MapEntry(key: path, value: name) in _pages.entries) {
       if (location == path || location.startsWith('$path/')) return name;

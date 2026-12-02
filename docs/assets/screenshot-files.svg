@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="Ilustrasi tampilan Files Yahya Drive di Windows">
+  <rect width="1200" height="720" fill="#0f1115"/>
+  <rect x="0" y="28" width="1200" height="692" fill="#111317"/>
+  <rect x="0" y="28" width="256" height="692" fill="#171a20"/>
+  <rect x="24" y="96" width="20" height="20" rx="5" fill="#8fa9ff"/>
+  <text x="54" y="112" fill="#eceff4" font-family="Segoe UI,Arial" font-size="15" font-weight="600">Yahya Drive</text>
+  <rect x="24" y="134" width="208" height="38" rx="10" fill="#8fa9ff" opacity="0.18"/>
+  <text x="128" y="158" fill="#eceff4" font-family="Segoe UI,Arial" font-size="14" text-anchor="middle">+ New</text>
+  <g fill="#a3aab6" font-family="Segoe UI,Arial" font-size="14">
+    <text x="54" y="208">⌕  Search</text>
+    <text x="54" y="246" fill="#eceff4">⌂  Home</text>
+    <text x="54" y="284" fill="#eceff4" font-weight="600">▣  Files</text>
+    <text x="54" y="322">▧  Photos</text>
+    <text x="54" y="374">☆  Starred</text>
+    <text x="54" y="412">◷  Recent</text>
+    <text x="54" y="450">▤  Albums</text>
+    <text x="54" y="488">✓  Available offline</text>
+    <text x="54" y="526">⇅  Folder sync</text>
+    <text x="54" y="578">△  Trash</text>
+  </g>
+  <rect x="256" y="28" width="1" height="692" fill="#232831"/>
+  <text x="292" y="76" fill="#eceff4" font-family="Segoe UI,Arial" font-size="17" font-weight="600">Files</text>
+  <text x="292" y="132" fill="#a3aab6" font-family="Segoe UI,Arial" font-size="13">4 folders · 1 file · 2.5 KB</text>
+  <rect x="280" y="148" width="880" height="1" fill="#232831"/>
+  <g fill="#737b88" font-family="Segoe UI,Arial" font-size="12">
+    <text x="300" y="174">Name ↑</text><text x="860" y="174">Kind</text><text x="1020" y="174">Size</text><text x="1110" y="174">Modified</text>
+  </g>
+  <rect x="280" y="184" width="880" height="1" fill="#232831"/>
+  <g font-family="Segoe UI,Arial" font-size="14" fill="#a3aab6">
+    <text x="300" y="221">▣  Catat Sehat</text><text x="860" y="221">Folder</text><text x="1110" y="221">Nov 28</text>
+    <text x="300" y="272">▣  Morphe Patched Apps</text><text x="860" y="272">Folder</text><text x="1110" y="272">Nov 7</text>
+    <text x="300" y="323">▣  Photo backup</text><text x="860" y="323">Folder</text><text x="1110" y="323">Oct 28</text>
+    <text x="300" y="374">▣  Tes</text><text x="860" y="374">Folder</text><text x="1110" y="374">Nov 28</text>
+  </g>
+  <rect x="280" y="394" width="880" height="52" fill="#1f2a47"/>
+  <rect x="296" y="408" width="24" height="24" rx="6" fill="#8fa9ff"/>
+  <path d="M302 420 l5 5 l9 -11" stroke="#fff" stroke-width="2.5" fill="none"/>
+  <text x="336" y="426" fill="#eceff4" font-family="Segoe UI,Arial" font-size="14">Hermes.lnk</text>
+  <text x="860" y="426" fill="#a3aab6" font-family="Segoe UI,Arial" font-size="14">LNK file</text>
+  <text x="1020" y="426" fill="#a3aab6" font-family="Segoe UI,Arial" font-size="14">2.5 KB</text>
+  <text x="1110" y="426" fill="#a3aab6" font-family="Segoe UI,Arial" font-size="14">10:06 PM</text>
+  <text x="1190" y="20" text-anchor="end" fill="#737b88" font-family="Segoe UI,Arial" font-size="12">Ilustrasi tampilan — Yahya Drive for Windows</text>
+</svg>

@@ -10,8 +10,11 @@
 #define NOMINMAX
 #include <windows.h>
 #include <shellapi.h>
+#include <winsock2.h>
+#include <ws2tcpip.h>
 
 #include <cstdint>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <cwchar>
@@ -236,6 +239,94 @@ bool ParsePid(const wchar_t* text, DWORD* out) {
   return true;
 }
 
+// Reads the port the running instance published for its loopback IPC. A
+// second copy can wake it (and hand over Send to paths) without loading the
+// Flutter engine at all.
+bool ReadInstancePort(const std::wstring& home, int* port) {
+  std::wstring path = home + L"\\data\\tdlib\\instance.port";
+  HANDLE file = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE,
+                            nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+  if (file == INVALID_HANDLE_VALUE) return false;
+  char text[32] = {};
+  DWORD read = 0;
+  bool got = ReadFile(file, text, sizeof(text) - 1, &read, nullptr) && read > 0;
+  CloseHandle(file);
+  if (!got) return false;
+  int parsed = std::atoi(text);
+  if (parsed <= 0 || parsed > 65535) return false;
+  *port = parsed;
+  return true;
+}
+
+std::string JsonEscape(const std::wstring& value) {
+  int bytes = WideCharToMultiByte(CP_UTF8, 0, value.data(), static_cast<int>(value.size()),
+                                  nullptr, 0, nullptr, nullptr);
+  if (bytes <= 0) return {};
+  std::string utf8(static_cast<size_t>(bytes), '\0');
+  WideCharToMultiByte(CP_UTF8, 0, value.data(), static_cast<int>(value.size()),
+                      utf8.data(), bytes, nullptr, nullptr);
+  std::string out;
+  out.reserve(utf8.size() + 8);
+  for (unsigned char c : utf8) {
+    switch (c) {
+      case '"': out += "\\\""; break;
+      case '\\': out += "\\\\"; break;
+      case '\n': out += "\\n"; break;
+      case '\r': out += "\\r"; break;
+      case '\t': out += "\\t"; break;
+      default:
+        if (c < 0x20) {
+          char hex[7];
+          std::snprintf(hex, sizeof(hex), "\\u%04x", c);
+          out += hex;
+        } else {
+          out.push_back(static_cast<char>(c));
+        }
+    }
+  }
+  return out;
+}
+
+std::string WakeMessage(const std::vector<std::wstring>& args) {
+  if (args.empty()) return "show\n";
+  std::string json = "{\"action\":\"upload\",\"paths\":[";
+  bool first = true;
+  for (const auto& arg : args) {
+    if (arg.empty()) continue;
+    if (!first) json += ',';
+    first = false;
+    json += '\"' + JsonEscape(arg) + '\"';
+  }
+  json += "]}\n";
+  return json;
+}
+
+// Wakes the instance already running in the tray. Returns false when no
+// instance answers, so the caller starts a new one as usual.
+bool TryWakeHolder(const std::wstring& home, const std::vector<std::wstring>& args) {
+  int port = 0;
+  if (!ReadInstancePort(home, &port)) return false;
+
+  WSADATA wsa{};
+  if (WSAStartup(MAKEWORD(2, 2), &wsa) != 0) return false;
+  bool woke = false;
+  SOCKET socket_fd = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+  if (socket_fd != INVALID_SOCKET) {
+    sockaddr_in address{};
+    address.sin_family = AF_INET;
+    address.sin_port = htons(static_cast<u_short>(port));
+    inet_pton(AF_INET, "127.0.0.1", &address.sin_addr);
+    if (connect(socket_fd, reinterpret_cast<sockaddr*>(&address), sizeof(address)) == 0) {
+      std::string message = WakeMessage(args);
+      int sent = send(socket_fd, message.data(), static_cast<int>(message.size()), 0);
+      woke = sent == static_cast<int>(message.size());
+    }
+    closesocket(socket_fd);
+  }
+  WSACleanup();
+  return woke;
+}
+
 // Quotes an argument for CreateProcessW so spaces, quotes, and trailing
 // backslashes (such as drive roots from Windows Send to) survive intact.
 std::wstring QuoteCommandLineArg(const std::wstring& arg) {
@@ -280,6 +371,11 @@ int APIENTRY wWinMain(HINSTANCE, HINSTANCE, wchar_t*, int) {
     passArgs.emplace_back(argv[i]);
   }
   if (argv) LocalFree(argv);
+
+  // An app already in the tray wakes instantly: no payload unpack, no
+  // Flutter engine. A hidden start or an in-app update must still launch a
+  // fresh copy, so they never take this path.
+  if (!hidden && waitPid == 0 && TryWakeHolder(home, passArgs)) return 0;
 
   // When started by an in-app update, wait for the old app process to finish
   // flushing TDLib and unmounting WebDAV before cleaning up and launching.

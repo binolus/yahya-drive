@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+
+import '../core/l10n/app_strings.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -54,6 +56,8 @@ class DesktopMenuBar extends ConsumerWidget {
       DesktopNavigation.go(context, ref, place);
     });
     String? folder(BuildContext context) => DesktopNavigation.openFolder(GoRouter.of(context));
+    final localeContext = rootNavigatorKey.currentContext;
+    String navLabel(String source) => localeContext?.tr(source) ?? source;
 
     PlatformMenuItem item(String label, VoidCallback? onSelected, [MenuSerializableShortcut? shortcut]) =>
         PlatformMenuItem(label: label, onSelected: onSelected, shortcut: shortcut);
@@ -174,13 +178,13 @@ class DesktopMenuBar extends ConsumerWidget {
             PlatformMenuItemGroup(
               members: [
                 for (final (index, p) in DesktopNavigation.places.indexed)
-                  item(p.label, place(p), keys(LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + index))),
-                for (final p in DesktopNavigation.morePlaces) item(p.label, place(p)),
+                  item(navLabel(p.label), place(p), keys(LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + index))),
+                for (final p in DesktopNavigation.morePlaces) item(navLabel(p.label), place(p)),
               ],
             ),
             PlatformMenuItemGroup(
               members: [
-                item(DesktopNavigation.transfers.label, place(DesktopNavigation.transfers)),
+                item(navLabel(DesktopNavigation.transfers.label), place(DesktopNavigation.transfers)),
                 item(
                   'Search',
                   whenOpen((context) {

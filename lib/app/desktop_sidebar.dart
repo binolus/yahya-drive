@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../core/l10n/app_strings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -29,6 +31,8 @@ class SidebarPlace {
   final int? branch;
 
   bool isCurrentAt(String location) => location == path || location.startsWith('$path/');
+
+  String labelOf(BuildContext context) => context.tr(label);
 }
 
 /// How the sidebar moves between places without piling pages up: a tab is
@@ -221,7 +225,7 @@ class _SidebarRow extends StatelessWidget {
                 const SizedBox(width: Space.m),
                 Expanded(
                   child: Text(
-                    place.label,
+                    place.labelOf(context),
                     style: context.text.bodyMedium?.copyWith(
                       color: selected ? colors.text : colors.text2,
                       fontWeight: selected ? FontWeight.w600 : null,

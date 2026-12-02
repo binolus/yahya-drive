@@ -10,8 +10,64 @@ import 'tokens.dart';
 abstract final class AppTheme {
   static const String fontFamily = 'IBMPlexSans';
 
-  static ThemeData light() => _build(AppColors.light, Brightness.light);
-  static ThemeData dark() => _build(AppColors.dark, Brightness.dark);
+  /// The accent choices in Settings, paired so each stays legible on its
+  /// own surface. Index 0 is the palette Yahya Drive shipped with.
+  static const List<Color> accents = [
+    Color(0xFF2356E0), // Blue
+    Color(0xFF12805C), // Green
+    Color(0xFF8B4CB8), // Purple
+    Color(0xFFB35B12), // Amber
+    Color(0xFFC13535), // Red
+  ];
+  static const List<Color> darkAccents = [
+    Color(0xFF8FA9FF),
+    Color(0xFF6CD3A4),
+    Color(0xFFD6A6FF),
+    Color(0xFFFFC46B),
+    Color(0xFFFF9E94),
+  ];
+
+  static Color accentAt(int index, {required bool dark}) {
+    final list = dark ? darkAccents : accents;
+    return list[index % list.length];
+  }
+
+  static ThemeData light({int accentIndex = 0, bool compact = false}) {
+    final accent = accentAt(accentIndex, dark: false);
+    return _build(
+      AppColors.light.copyWith(
+        accent: accent,
+        accentSoft: Color.lerp(accent, AppColors.light.surface, 0.86)!,
+      ),
+      Brightness.light,
+      compact: compact,
+    );
+  }
+
+  static ThemeData dark({
+    int accentIndex = 0,
+    bool trueBlack = false,
+    bool compact = false,
+  }) {
+    final base = AppColors.dark;
+    final surfaces = trueBlack
+        ? base.copyWith(
+            bg: Colors.black,
+            surface: const Color(0xFF080808),
+            surface2: const Color(0xFF141414),
+            line: const Color(0xFF242424),
+          )
+        : base;
+    final accent = accentAt(accentIndex, dark: true);
+    return _build(
+      surfaces.copyWith(
+        accent: accent,
+        accentSoft: Color.lerp(accent, surfaces.surface, 0.82)!,
+      ),
+      Brightness.dark,
+      compact: compact,
+    );
+  }
 
   static TextTheme _text(AppColors c) {
     TextStyle style(double size, FontWeight weight, double height, [Color? color]) =>
@@ -39,7 +95,7 @@ abstract final class AppTheme {
     );
   }
 
-  static ThemeData _build(AppColors c, Brightness brightness) {
+  static ThemeData _build(AppColors c, Brightness brightness, {required bool compact}) {
     final isDark = brightness == Brightness.dark;
     final text = _text(c);
 
@@ -84,7 +140,7 @@ abstract final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       // Tighter on a computer, where a pointer is finer than a finger.
-      visualDensity: AppPlatform.isDesktop ? VisualDensity.compact : VisualDensity.standard,
+      visualDensity: compact ? VisualDensity.compact : VisualDensity.standard,
       brightness: brightness,
       colorScheme: scheme,
       fontFamily: fontFamily,

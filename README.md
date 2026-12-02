@@ -28,6 +28,12 @@
 
 ---
 
+## Screenshots
+
+Ilustrasi tampilan desktop Windows (klik kanan, marquee selection, dan drag-out ke File Explorer tersedia mulai rilis v1.2.0):
+
+![Yahya Drive Files on Windows](docs/assets/screenshot-files.svg)
+
 ## Key Features
 
 - **Single Portable File (`YahyaDrive.exe`)**: drop it into any folder on your PC or external drive. All settings, previews, and downloaded files stay beside the executable instead of spreading across Windows.

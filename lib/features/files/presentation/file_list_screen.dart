@@ -179,6 +179,7 @@ class _FileListScreenState extends ConsumerState<FileListScreen> {
           onContextMenu: onFileContextMenu,
           onMarqueeSelection: _applyMarquee,
           onDragOut: onDragOut,
+          onBackgroundTap: _clearSelection,
           from: switch (widget.mode) {
             FileListMode.kind => 'kind:${kind!.name}',
             FileListMode.starred => 'starred',
@@ -387,6 +388,7 @@ class _Files extends ConsumerStatefulWidget {
     required this.onContextMenu,
     required this.onMarqueeSelection,
     required this.onDragOut,
+    required this.onBackgroundTap,
     this.folders = const [],
     this.folderSizes,
     this.subtitles,
@@ -405,6 +407,7 @@ class _Files extends ConsumerStatefulWidget {
   final ValueChanged<DriveFile> onContextMenu;
   final ValueChanged<Set<String>> onMarqueeSelection;
   final Future<void> Function(String itemKey) onDragOut;
+  final VoidCallback onBackgroundTap;
 
   /// Each row's meta line before its folder, in place of the default
   /// "size · date". The grid keeps its size-only cards.
@@ -475,6 +478,7 @@ class _FilesState extends ConsumerState<_Files> {
       onSelectionChanged: widget.onMarqueeSelection,
       dragOutEnabled: DragOut.supported,
       onDragOut: widget.onDragOut,
+      onBackgroundTap: widget.onBackgroundTap,
       child: CustomScrollView(
         controller: _scroll,
         slivers: [

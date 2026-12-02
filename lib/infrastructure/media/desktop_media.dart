@@ -8,6 +8,8 @@ import 'package:image/image.dart' as img;
 import 'package:media_kit/media_kit.dart';
 import 'package:pdfrx/pdfrx.dart';
 
+import 'video_initializer.dart';
+
 /// What a photo, video or PDF on a computer says about itself, read by the
 /// app: photos by Flutter's own decoder and their EXIF, videos by mpv, PDFs
 /// by pdfium. It stands in for what Android reads for [MediaProbe] on a
@@ -172,6 +174,7 @@ abstract final class DesktopMedia {
     String? frameOut,
   }) async {
     const nothing = (seconds: null, frame: null);
+    VideoInitializer.ensure();
     final player = Player(configuration: const PlayerConfiguration(muted: true, title: 'Yahya Drive'));
     try {
       return await _probe(player, path, frameOut).timeout(_probeWait, onTimeout: () => nothing);

@@ -11,6 +11,7 @@ import 'package:video_player/video_player.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/format/formatters.dart';
 import '../../../core/widgets/common.dart';
+import '../../../infrastructure/media/video_initializer.dart';
 import '../data/backup_controller.dart';
 import '../data/local_media.dart';
 import '../../viewer/presentation/decoded_by_phone.dart';
@@ -402,6 +403,7 @@ class _VideoPageState extends State<_VideoPage> {
   }
 
   Future<void> _tap() async {
+    VideoInitializer.ensure();
     final controller = _controller;
     if (controller == null) {
       final started = VideoPlayerController.file(File(widget.path));

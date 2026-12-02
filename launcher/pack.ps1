@@ -24,7 +24,7 @@ try {
   if ($LASTEXITCODE) { throw 'rc failed' }
   & cl.exe /nologo /O2 /MT /EHsc /std:c++17 /W4 /DUNICODE /D_UNICODE "/Fo$Work\\" launcher.cpp "$Work\launcher.res" `
     /link /SUBSYSTEM:WINDOWS /MANIFEST:EMBED /MANIFESTINPUT:launcher.manifest `
-    user32.lib gdi32.lib shell32.lib "/OUT:$Work\launcher.exe"
+    user32.lib gdi32.lib shell32.lib ws2_32.lib "/OUT:$Work\launcher.exe"
   if ($LASTEXITCODE) { throw 'cl failed' }
 } finally { Pop-Location }
 

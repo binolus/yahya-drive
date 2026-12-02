@@ -666,6 +666,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
             onSelectionChanged: _applyMarqueeSelection,
             dragOutEnabled: DragOut.supported,
             onDragOut: (key) => _startDragOut(key, data),
+            onBackgroundTap: _clearSelection,
             child: RefreshIndicator(
               onRefresh: () => ref.read(driveSyncProvider.notifier).refresh(),
               child: CustomScrollView(

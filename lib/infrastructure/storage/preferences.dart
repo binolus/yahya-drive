@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/platform/app_platform.dart';
+
 /// Overridden in `bootstrap.dart` with an instance loaded before the first
 /// frame, so every read here is synchronous.
 final sharedPreferencesProvider = Provider<SharedPreferences>(
@@ -19,6 +21,21 @@ class Preferences {
   Preferences(this._prefs);
 
   final SharedPreferences _prefs;
+
+  /// `system`, `en` or `id`. English is the source language.
+  String get language => _prefs.getString('language') ?? 'system';
+  Future<void> setLanguage(String value) => _prefs.setString('language', value);
+
+  /// Index into [AppTheme.accents], kept as a number so the palette can
+  /// grow without breaking saved choices.
+  int get accentColor => _prefs.getInt('accent_color') ?? 0;
+  Future<void> setAccentColor(int index) => _prefs.setInt('accent_color', index);
+
+  bool get trueBlack => _prefs.getBool('true_black') ?? false;
+  Future<void> setTrueBlack(bool on) => _prefs.setBool('true_black', on);
+
+  bool get compactDensity => _prefs.getBool('compact_density') ?? AppPlatform.isDesktop;
+  Future<void> setCompactDensity(bool on) => _prefs.setBool('compact_density', on);
 
   ThemeMode get themeMode => ThemeMode.values.firstWhere(
     (m) => m.name == _prefs.getString('theme_mode'),

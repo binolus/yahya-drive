@@ -7,6 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/config/app_config.dart';
+import '../core/l10n/app_strings.dart';
 import '../core/platform/app_platform.dart';
 import '../core/widgets/adaptive_sheet.dart';
 import '../core/widgets/common.dart';
@@ -212,13 +213,28 @@ class _TelegriveAppState extends ConsumerState<TelegriveApp>
     );
     ref.listen<String?>(driveSetupProvider.select((s) => s.error), (_, _) => _offerProxyLink());
 
+    final language = ref.watch(languageProvider);
+    final systemLocale = WidgetsBinding.instance.platformDispatcher.locale;
+    AppStrings.current = switch (language) {
+      'id' => AppStrings.indonesian,
+      'en' => AppStrings.english,
+      _ => systemLocale.languageCode == 'id' ? AppStrings.indonesian : AppStrings.english,
+    };
+
     final router = ref.watch(routerProvider);
     final popups = ref.watch(popupRoutesProvider);
     return MaterialApp.router(
       title: AppConfig.appName,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
+      theme: AppTheme.light(
+        accentIndex: ref.watch(accentColorProvider),
+        compact: ref.watch(compactDensityProvider),
+      ),
+      darkTheme: AppTheme.dark(
+        accentIndex: ref.watch(accentColorProvider),
+        trueBlack: ref.watch(trueBlackProvider),
+        compact: ref.watch(compactDensityProvider),
+      ),
       themeMode: ref.watch(themeModeProvider),
       routerConfig: router,
       // Menus on a computer open where the pointer last went down, a Mac
@@ -238,8 +254,16 @@ class _TelegriveAppState extends ConsumerState<TelegriveApp>
           ),
         ),
       ),
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      supportedLocales: const [Locale('en')],
+      locale: switch (language) {
+        'en' => AppStrings.english,
+        'id' => AppStrings.indonesian,
+        _ => null,
+      },
+      localizationsDelegates: const [
+        ...GlobalMaterialLocalizations.delegates,
+        AppStringsDelegate(),
+      ],
+      supportedLocales: const [AppStrings.english, AppStrings.indonesian],
     );
   }
 }
