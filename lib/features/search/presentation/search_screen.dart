@@ -15,7 +15,6 @@ import '../../files/presentation/file_actions.dart';
 import '../../files/presentation/file_location.dart';
 import '../../files/presentation/file_tiles.dart';
 import '../../photos/presentation/media_grid.dart';
-import '../../../core/l10n/app_strings.dart';
 
 /// [rest] is what is left of the query once a date is taken off it, and
 /// [literal] the query as typed.

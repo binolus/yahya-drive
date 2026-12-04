@@ -134,7 +134,9 @@ String davProppatch(String href, String body) {
         props.add((local: child.localName, uri: child.namespaceUri));
       }
     }
-  } catch (_) {}
+  } catch (e) {
+    debugPrint('[Dav] PROPPATCH body tidak valid: $e');
+  }
   final namespaces = <String, String>{'DAV:': 'D'};
   for (final prop in props) {
     if (prop.uri case final uri? when !namespaces.containsKey(uri)) namespaces[uri] = 'n${namespaces.length}';

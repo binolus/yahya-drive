@@ -26,8 +26,8 @@ void main() {
   });
 
   test('Home and a file open on its own show the app name, and Private no folder', () {
-    expect(WindowTitle.at('/home', folders), 'Telegrive');
-    expect(WindowTitle.at('/viewer/x', folders), 'Telegrive');
+    expect(WindowTitle.at('/home', folders), 'Yahya Drive');
+    expect(WindowTitle.at('/viewer/x', folders), 'Yahya Drive');
     expect(WindowTitle.at('/private/f1', folders), 'Private');
   });
 }

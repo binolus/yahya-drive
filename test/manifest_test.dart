@@ -621,8 +621,8 @@ void main() {
         extra: const {'xq': 'later'},
       );
       final encoded = ManifestCodec.encodeDrive(drive);
-      expect(encoded.styled(CaptionStyle.bold), 'Telegrive drive');
-      expect(encoded.text.split('\n')[1], startsWith('This channel is your Telegrive drive.'));
+      expect(encoded.styled(CaptionStyle.bold), 'Yahya Drive drive');
+      expect(encoded.text.split('\n')[1], startsWith('This channel is your Yahya Drive drive.'));
       expect(
         encoded.styled(CaptionStyle.spoiler),
         'tgdrive2;xq=later;id=drive-1;added=1700000000000',

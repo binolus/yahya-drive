@@ -14,7 +14,6 @@ import '../data/desktop_upload_intake.dart';
 import '../data/drag_out.dart';
 import 'file_actions.dart';
 import 'phone_folder_upload.dart';
-import '../../../core/l10n/app_strings.dart';
 
 /// On a computer, files and folders dragged in from Finder, File Explorer
 /// or a Linux file manager go up when dropped on the window: into the

@@ -690,7 +690,7 @@ void main() {
         ]),
         uploading,
       );
-      expect(paused, 'Telegrive');
+      expect(paused, 'Yahya Drive');
     },
   );
 

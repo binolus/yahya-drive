@@ -45,7 +45,7 @@ void main() {
       );
       expect(
         describeTransferError(const FileSystemException('x', 'p', OSError('Permission denied', 13))),
-        'Telegrive can no longer read this file.',
+        'Yahya Drive can no longer read this file.',
       );
       expect(
         describeTransferError(const FileSystemException('x', 'p', OSError('I/O error', 5))),

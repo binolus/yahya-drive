@@ -151,7 +151,7 @@ void main() {
     test('a single save to files says where it is, and opens it', () {
       final summary = TransferSummary.of([_save('Simien trek.png')], _since)!;
       expect(summary.title, 'Saved Simien trek.png');
-      expect(summary.body, 'In Download › Telegrive');
+      expect(summary.body, 'In Download › Yahya Drive');
       expect(summary.payload, 'open:id-Simien trek.png');
       expect(summary.actionId, 'open');
       expect(summary.actionLabel, 'Open');
@@ -196,7 +196,7 @@ void main() {
         _save('IMG_1.jpg', target: SaveTarget.gallery),
       ], _since)!;
       expect(summary.title, 'Saved 2 files');
-      expect(summary.body, 'In Download › Telegrive and your photos');
+      expect(summary.body, 'In Download › Yahya Drive and your photos');
     });
 
     test('uploads and saves together are one sentence', () {
@@ -207,7 +207,7 @@ void main() {
         for (var i = 0; i < 12; i++) _save('doc $i.pdf'),
       ], _since)!;
       expect(summary.title, 'Uploaded 3 files and saved 12');
-      expect(summary.body, '3.0 MB in your drive. Saved files are in Download › Telegrive.');
+      expect(summary.body, '3.0 MB in your drive. Saved files are in Download › Yahya Drive.');
       expect(summary.payload, 'transfers');
     });
 
@@ -280,7 +280,7 @@ void main() {
       expect(summary.title, 'Saved 2 files from Telegram and saved 1');
       expect(
         summary.body,
-        'Copied inside Telegram. Saved files are in Download › Telegrive.',
+        'Copied inside Telegram. Saved files are in Download › Yahya Drive.',
       );
     });
 

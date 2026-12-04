@@ -239,7 +239,7 @@ void main() {
     expect(card.indexMessageId, 100);
     final copyId = _m(card.indexMessageId!);
     final caption = (telegram.messages[copyId]!.content as td.MessageDocument).caption.text;
-    expect(caption.split('\n').first, 'Telegrive index');
+    expect(caption.split('\n').first, 'Yahya Drive index');
     final record = ManifestCodec.decodeIndex(caption)!;
     expect((record.driveId, record.throughMessageId, record.files), ('drive-1', 900, 3));
     expect(prefs.indexCopyAt(testChatId), isNotNull);

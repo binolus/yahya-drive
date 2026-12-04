@@ -65,7 +65,7 @@ void main() {
     const progress = TakeoutProgress(total: 10, sent: 8, blocked: 2);
     final status = describeTakeout(const TakeoutState(running: true, progress: progress));
     expect(status.title, 'Waiting for parts');
-    expect(status.detail, 'The 2 photos and videos left are in parts Telegrive can\'t read.');
+    expect(status.detail, 'The 2 photos and videos left are in parts Yahya Drive can\'t read.');
   });
 
   test('done, it says how many went up, and owns up to the ones that didn\'t', () {

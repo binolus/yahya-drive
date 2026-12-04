@@ -275,7 +275,9 @@ abstract final class AppUpdater {
       if (hadTarget && await backup.exists() && !await target.exists()) {
         try {
           await backup.rename(target.path);
-        } catch (_) {}
+        } catch (err) {
+          debugPrint('[Updater] Rollback gagal: $err');
+        }
       }
       throw UpdateException('Could not replace YahyaDrive.exe: $e');
     }

@@ -169,7 +169,7 @@ void main() {
     expect(container.read(driveSessionProvider)?.chatId, testChatId);
 
     final text = (card.content as td.MessageText).text.text;
-    expect(text.split('\n').first, 'Telegrive drive');
+    expect(text.split('\n').first, 'Yahya Drive drive');
     expect(ManifestCodec.decodeDrive(text)!.id, isNotEmpty);
   });
 

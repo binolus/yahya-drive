@@ -135,18 +135,18 @@ void main() {
   Future<void> settled() => Future<void>.delayed(const Duration(milliseconds: 200));
 
   test('the top lists folders and files, two of one name told apart, and Private left out', () async {
-    expect(await list(''), ['Telegrive', 'Trips', 'Report.pdf', 'report (2).pdf']);
+    expect(await list(''), ['YahyaDrive', 'Trips', 'Report.pdf', 'report (2).pdf']);
     expect(await list('Trips/'), ['Trips', 'beach.jpg']);
-    expect(await list('', depth: '0'), ['Telegrive']);
+    expect(await list('', depth: '0'), ['YahyaDrive']);
     final top = await call('PROPFIND', '', headers: {'Depth': '0'});
     expect(top.body, contains('quota-available-bytes'));
   });
 
   test('only the token and the drive under it answer', () async {
     final token = base.pathSegments.first;
-    expect((await call('PROPFIND', '/$token/', headers: {'Depth': '1'})).body, contains('/$token/Telegrive/'));
-    expect((await call('PROPFIND', '/wrong/Telegrive/')).status, 404);
-    expect((await call('GET', '/wrong/Telegrive/Report.pdf')).status, 404);
+    expect((await call('PROPFIND', '/$token/', headers: {'Depth': '1'})).body, contains('/$token/YahyaDrive/'));
+    expect((await call('PROPFIND', '/wrong/YahyaDrive/')).status, 404);
+    expect((await call('GET', '/wrong/YahyaDrive/Report.pdf')).status, 404);
     final options = await call('OPTIONS', '/');
     expect(options.headers.value('dav'), '1, 2');
   });
