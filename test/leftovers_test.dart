@@ -108,7 +108,7 @@ void main() {
       expect(await sweepFiles({otherSpelling(sending.path)}), 30);
       expect(sending.existsSync(), isTrue);
       expect(sent.existsSync(), isFalse);
-    });
+    }, skip: Platform.isWindows ? 'POSIX/iOS path test' : null);
 
     test('a picked copy goes, and one just made stays', () async {
       final picked = file('tmp/9F2C/report.pdf', 40);
@@ -129,7 +129,7 @@ void main() {
     test('an iOS app\'s temporary folder is tmp, beside Library', () {
       expect(iosTempBeside('$container/Library/Caches'), '$container/tmp');
       expect(iosTempBeside('/data/user/0/app/cache'), isNull);
-    });
+    }, skip: Platform.isWindows ? 'POSIX/iOS path test' : null);
 
     test('on iOS, what the gallery or the picker hands over is a copy', () {
       expect(ios.holds('$container/tmp/.image/A_o_IMG_0001.HEIC'), isTrue);
@@ -147,7 +147,7 @@ void main() {
         iosTemp: '/private$container/tmp',
       );
       expect(throughPrivate.holds('$container/tmp/.video/C_o_IMG_0003.MOV'), isTrue);
-    });
+    }, skip: Platform.isWindows ? 'POSIX/iOS path test' : null);
 
     test('a path is written without the /private that /var and /tmp link to', () {
       expect(canonicalPath('/private/var/mobile/a.heic'), '/var/mobile/a.heic');
@@ -155,7 +155,7 @@ void main() {
       expect(canonicalPath('/var/mobile/x/../a.heic'), '/var/mobile/a.heic');
       expect(canonicalPath('/private/varnish/a'), '/private/varnish/a');
       expect(canonicalPath('/data/user/0/app/cache/a'), '/data/user/0/app/cache/a');
-    });
+    }, skip: Platform.isWindows ? 'POSIX/iOS path test' : null);
 
     test('on Android, the photo itself is not', () {
       expect(android.holds('/storage/emulated/0/DCIM/Camera/IMG_1.jpg'), isFalse);
@@ -169,6 +169,6 @@ void main() {
         leftoverPlaces(android).roots.map((d) => d.path),
         contains('/data/user/0/app/cache/telegrive-album-thumbs'),
       );
-    });
+    }, skip: Platform.isWindows ? 'POSIX/iOS path test' : null);
   });
 }

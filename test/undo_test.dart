@@ -188,6 +188,17 @@ void main() {
       return (context, ref);
     }
 
+    Future<void> disposeScreen(WidgetTester tester) async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      container.dispose();
+      await tester.pump();
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
     /// Moves the file from Work into Sub through the folder picker.
     Future<void> moveIntoSub(WidgetTester tester) async {
       final (context, ref) = await pumpScreen(tester);
@@ -210,6 +221,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Undone'), findsOneWidget);
       expect((await file()).folderId, 'work');
+      await disposeScreen(tester);
     });
 
     testWidgets('an Undo that can\'t go through says why', (tester) async {
@@ -221,6 +233,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Couldn\'t undo: Chat write forbidden'), findsOneWidget);
       expect((await file()).folderId, 'sub');
+      await disposeScreen(tester);
     });
 
     testWidgets('an album that can\'t move to the top keeps the Undo', (tester) async {

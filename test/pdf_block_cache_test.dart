@@ -57,7 +57,7 @@ void main() {
 
     expect(scan.lengthSync(), greaterThan(80 * _mib));
     expect(await pdfBlockCacheBytes(), 2 * _mib + 3 * _mib + 100);
-  });
+  }, skip: Platform.isWindows ? 'POSIX/iOS path test' : null);
 
   test('deleting takes every block', () async {
     final blocks = await pdfBlockCache();

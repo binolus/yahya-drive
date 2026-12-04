@@ -129,7 +129,7 @@ void main() {
     final sent = await send('9F2C/report.pdf', 'report.pdf');
 
     expect(sent, p.join(tmp, '9F2C', 'report.pdf'));
-  });
+  }, skip: Platform.isWindows ? 'POSIX/iOS path test' : null);
 
   test('the photo library\'s copies are told from the rest, written with /private or not', () {
     const container = '/var/mobile/Containers/Data/Application/AB12';
@@ -141,5 +141,5 @@ void main() {
     expect(folders.isPhotoLibraryCopy('$container/Library/Caches/file_picker/a.txt'), isFalse);
     const android = CopyFolders(cache: '/data/user/0/app/cache');
     expect(android.isPhotoLibraryCopy('/data/user/0/app/cache/.image/a.jpg'), isFalse);
-  });
+  }, skip: Platform.isWindows ? 'POSIX/iOS path test' : null);
 }

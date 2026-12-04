@@ -144,7 +144,12 @@ void main() {
   /// snack's, and the database's stream clean-up.
   Future<void> close(WidgetTester tester) async {
     await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
     await tester.pump(const Duration(seconds: 10));
+    await tester.pump(const Duration(seconds: 1));
   }
 
   bool shows(String text) => find.text(text).evaluate().isNotEmpty;

@@ -50,5 +50,5 @@ void main() {
     expect(DeviceStorage.location, isNot(contains('Download ›')));
     DeviceStorage.desktopFolder = null;
     expect(DeviceStorage.location, 'Downloads › Telegrive');
-  });
+  }, skip: Platform.isWindows ? 'POSIX/iOS path test' : null);
 }

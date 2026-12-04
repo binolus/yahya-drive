@@ -344,6 +344,17 @@ void main() {
       return (context, ref);
     }
 
+    Future<void> disposeScreen(WidgetTester tester) async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      container.dispose();
+      await tester.pump();
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
     /// Starts moving Work's Budget 2026.xlsx into Home, which has one too,
     /// and waits for the question.
     Future<Future<bool>> moveOntoHome(WidgetTester tester) async {
@@ -374,6 +385,7 @@ void main() {
       expect(find.text('Nothing moved'), findsOneWidget);
       expect((await file('a')).folderId, 'work');
       expect((await file('h')).trashedAt, isNull);
+      await disposeScreen(tester);
     });
 
     testWidgets('Replace on a move trashes the sibling as replaced, and Undo '
@@ -396,6 +408,7 @@ void main() {
       expect((await file('a')).folderId, 'work');
       expect((await file('h')).trashedAt, isNull);
       expect((await file('h')).replacedBy, isNull);
+      await disposeScreen(tester);
     });
 
     testWidgets('Keep both on a move numbers the file, and Undo gives its '
@@ -416,6 +429,7 @@ void main() {
       file = await repository.fileById('a');
       expect(file!.folderId, 'work');
       expect(file.name, 'Budget 2026.xlsx');
+      await disposeScreen(tester);
     });
 
     testWidgets('after Replace, a second file of that name in the batch is '
@@ -445,6 +459,7 @@ void main() {
       final second = await file('c');
       expect(second.folderId, 'home');
       expect(second.name, 'Budget 2026 (2).xlsx');
+      await disposeScreen(tester);
     });
 
     testWidgets('two files of one name moved together are numbered apart, '
@@ -474,6 +489,7 @@ void main() {
       expect((await file('c')).name, 'Budget 2026.xlsx');
       expect((await file('c')).folderId, isNull);
       expect((await file('a')).folderId, 'work');
+      await disposeScreen(tester);
     });
 
     testWidgets('a file already in the destination is no clash', (
@@ -489,6 +505,7 @@ void main() {
       expect(find.textContaining('is already in'), findsNothing);
       expect(await moved, isTrue);
       expect((await file('h')).trashedAt, isNull);
+      await disposeScreen(tester);
     });
 
     /// Resolves uploads of [names] into Work and returns what is left.

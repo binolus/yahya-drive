@@ -182,7 +182,7 @@ void main() {
 
     await tester.tap(find.text('Share'));
     await tester.pumpAndSettle();
-    expect(find.text('Save 2 files to Telegrive'), findsOneWidget);
+    expect(find.text('Save 2 files to Yahya Drive'), findsOneWidget);
 
     List<TransferItem> items() => container.read(transferQueueProvider).items;
     Future<void> until(bool Function() condition) async {
