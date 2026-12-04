@@ -258,7 +258,7 @@ void main() {
     ]);
     await until(tester, () => shows('Uploading Receipt (2).png to Receipts'));
 
-    expect(find.text('Save to Telegrive'), findsNothing);
+    expect(find.text('Save to Yahya Drive'), findsNothing);
     final (request, folderId) = queue.uploads.single;
     expect(folderId, 'receipts');
     expect(request.name, 'Receipt (2).png');
@@ -340,7 +340,7 @@ void main() {
         folderId: 'old',
       ),
     ]);
-    await until(tester, () => shows('Save to Telegrive'));
+    await until(tester, () => shows('Save to Yahya Drive'));
 
     expect(queue.uploads, isEmpty);
     expect(find.text('Old'), findsNothing);
@@ -384,7 +384,7 @@ void main() {
     );
 
     await tester.tap(find.text('Share'));
-    await until(tester, () => shows('Save to Telegrive'));
+    await until(tester, () => shows('Save to Yahya Drive'));
     await tester.pumpAndSettle();
 
     expect(
@@ -408,7 +408,7 @@ void main() {
       [SharedFile(path: copy.path, name: 'Lunch.png', size: 5)],
       recent: ['invoices', 'receipts', ''],
     );
-    await until(tester, () => shows('Save to Telegrive') && shows('Invoices'));
+    await until(tester, () => shows('Save to Yahya Drive') && shows('Invoices'));
     await tester.pumpAndSettle();
 
     expect(find.text('Recent'), findsOneWidget);
@@ -454,7 +454,7 @@ void main() {
     await pumpShare(tester, [
       SharedFile(path: copy.path, name: 'Receipt.png', size: 5),
     ]);
-    await until(tester, () => shows('Save to Telegrive'));
+    await until(tester, () => shows('Save to Yahya Drive'));
     await tester.pumpAndSettle();
 
     expect(
@@ -486,7 +486,7 @@ void main() {
         folderId: 'invoices',
       ),
     ]);
-    await until(tester, () => shows('Save to Telegrive'));
+    await until(tester, () => shows('Save to Yahya Drive'));
     await tester.pumpAndSettle();
 
     expect(
@@ -567,7 +567,7 @@ void main() {
       [SharedFile(path: copy.path, name: 'Receipt.png', size: 5, owned: true)],
       recent: ['receipts'],
     );
-    await until(tester, () => shows('Save to Telegrive') && shows('Receipts'));
+    await until(tester, () => shows('Save to Yahya Drive') && shows('Receipts'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Upload'));
     await until(tester, () => shows('"Receipt.png" is already in Receipts'));
@@ -611,7 +611,7 @@ void main() {
     );
     await until(
       tester,
-      () => shows('Save 3 files to Telegrive') && shows('Receipts'),
+      () => shows('Save 3 files to Yahya Drive') && shows('Receipts'),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Upload'));
@@ -645,7 +645,7 @@ void main() {
       [SharedFile(path: copy.path, name: 'Receipt.png', size: 5, owned: true)],
       recent: ['receipts'],
     );
-    await until(tester, () => shows('Save to Telegrive') && shows('Receipts'));
+    await until(tester, () => shows('Save to Yahya Drive') && shows('Receipts'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Upload'));
     await until(tester, () => shows('"Receipt.png" is already in Receipts'));
@@ -655,7 +655,7 @@ void main() {
     await until(tester, () => shows('Nothing to upload'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Save to Telegrive'), findsNothing);
+    expect(find.text('Save to Yahya Drive'), findsNothing);
     expect(queue.uploads, isEmpty);
     expect(copy.existsSync(), isFalse);
     final container = ProviderScope.containerOf(
@@ -675,7 +675,7 @@ void main() {
       [SharedFile(path: copy.path, name: 'Receipt.png', size: 5)],
       recent: ['invoices'],
     );
-    await until(tester, () => shows('Save to Telegrive') && shows('Invoices'));
+    await until(tester, () => shows('Save to Yahya Drive') && shows('Invoices'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Change'));

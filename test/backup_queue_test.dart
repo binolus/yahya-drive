@@ -606,7 +606,7 @@ void main() {
       expect(find.text('Backed up · 2'), findsOneWidget);
       await tester.tap(find.text('Backed up · 2'));
       await tester.pumpAndSettle();
-      expect(find.text('2 items backed up since Telegrive opened'), findsOneWidget);
+      expect(find.text('2 items backed up since Yahya Drive opened'), findsOneWidget);
     });
   });
 

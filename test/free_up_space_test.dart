@@ -124,20 +124,20 @@ void main() {
       expect(
         describeFreeable(all, old, KeepWindow.days30, now),
         '3 photos and videos from before Aug 27 are backed up to your drive · 20.0 MB, '
-        'oldest from 2021. They\'ll be deleted from this phone and stay in Telegrive, '
+        'oldest from 2021. They\'ll be deleted from this phone and stay in Yahya Drive, '
         'where you can download them again any time.',
       );
       expect(
         describeFreeable(all, all, KeepWindow.nothing, now),
         '6 photos and videos on this phone are backed up to your drive · 32.0 MB, '
-        'oldest from 2021. They\'ll be deleted from this phone and stay in Telegrive, '
+        'oldest from 2021. They\'ll be deleted from this phone and stay in Yahya Drive, '
         'where you can download them again any time.',
       );
       final one = Freeable([_item('beach', takenAt: DateTime(2021, 3, 14))]);
       expect(
         describeFreeable(one, one, KeepWindow.days90, now),
         '1 photo or video from before Jun 28 is backed up to your drive · 4.0 MB, '
-        'from 2021. It\'ll be deleted from this phone and stay in Telegrive, where you '
+        'from 2021. It\'ll be deleted from this phone and stay in Yahya Drive, where you '
         'can download it again any time.',
       );
     });
