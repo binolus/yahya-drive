@@ -5,20 +5,20 @@ All notable changes in **Yahya Drive** are documented here.
 ## v1.4.0
 
 ### Added
-- **4 Design presets** (`lib/app/theme/tokens.dart`, `app_theme.dart`, `settings_screen.dart`): pilih **Default**, **IBM Carbon**, **Linear**, atau **Cal.com** di Settings › Appearance, masing-masing lengkap dengan palet Light, Dark, dan True Black/OLED serta penyesuaian radius sudut.
-- **Shortcut keyboard desktop lanjutan** (`lib/app/desktop_menu_bar.dart`, `files_screen.dart`, `settings_screen.dart`): tambah shortcut global Windows/Linux (`Ctrl+1/2/3`, `Ctrl+,`, `Ctrl+O`, `Ctrl+Shift+O`, `Ctrl+Shift+G`, `Ctrl+F`, `Ctrl+R`, `Alt+Left` / `Ctrl+[`), shortcut `Backspace` & `Ctrl+D` di Files, serta dialog **Pintasan papan ketik** di Settings.
-- **Screenshot desktop asli** di `README.md` (`docs/assets/screenshot-files.png`, `docs/assets/screenshot-settings.png`).
+- **4 Design presets** (`lib/app/theme/tokens.dart`, `app_theme.dart`, `settings_screen.dart`): choose **Default**, **IBM Carbon**, **Linear**, or **Cal.com** in Settings › Appearance, each with tailored Light, Dark, and True Black/OLED palettes plus corner radii.
+- **Extended desktop keyboard shortcuts** (`lib/app/desktop_menu_bar.dart`, `files_screen.dart`, `settings_screen.dart`): added Windows/Linux global shortcuts (`Ctrl+1/2/3`, `Ctrl+,`, `Ctrl+O`, `Ctrl+Shift+O`, `Ctrl+Shift+G`, `Ctrl+F`, `Ctrl+R`, `Alt+Left` / `Ctrl+[`), `Backspace` & `Ctrl+D` in Files, and a **Keyboard shortcuts** dialog in Settings.
+- **Real desktop screenshots** in `README.md` (`docs/assets/screenshot-files.png`, `docs/assets/screenshot-settings.png`).
 
 ### Fixed & Improved
-- **Perbaikan terjemahan dinamis Bahasa Indonesia (cakupan v1.3.2)** (`lib/core/l10n/app_strings.dart`): hapus 66 entri mati dengan literal `\$` yang tidak cocok di runtime, ganti dengan 60+ pencocokan pola dinamis sehingga pesan bervariabel (versi, progres, error, nama berkas/folder) kini ikut diterjemahkan sesuai EYD.
-- **Hilangkan 4 warning `portable_paths.dart`** (`lib/core/platform/portable_paths.dart`): ganti override `@visibleForTesting` `pathProvider` pada `shared_preferences_windows` dengan `PortableSharedPreferencesStore` (`SharedPreferencesStorePlatform` langsung ke `data/shared_preferences.json`).
-- **Perbaikan rangkaian tes Windows** (`test/`): perbarui ekspektasi merek ke Yahya Drive, perbaiki pembersihan timer Drift pada widget test, tambah `portable_paths_test.dart`, dan tandai tes path khusus POSIX/iOS agar dilewati di Windows (`0 gagal`).
+- **Dynamic Indonesian localization fixes (includes v1.3.2)** (`lib/core/l10n/app_strings.dart`): removed 66 dead entries with literal `\$` keys that never matched at runtime and replaced them with 50+ dynamic pattern matchers so interpolated messages (versions, progress, errors, file/folder names) translate cleanly under EYD rules.
+- **Removed 4 `portable_paths.dart` analyzer warnings** (`lib/core/platform/portable_paths.dart`): replaced the `@visibleForTesting` `pathProvider` override on `shared_preferences_windows` with `PortableSharedPreferencesStore` (`SharedPreferencesStorePlatform` backed directly by `data/shared_preferences.json`).
+- **Windows test suite fixes** (`test/`): updated branding expectations to Yahya Drive, fixed Drift stream timer cleanup in widget tests, added `portable_paths_test.dart`, and skipped POSIX/iOS-only path tests on Windows (`0` failures).
 
 ## v1.3.1
 
 ### Improved
-- **Bahasa Indonesia UI yang lebih menyeluruh**: hampir seluruh teks pada layar, sheet, dan dialog kini diterjemahkan memakai bahasa Indonesia baku sesuai panduan EYD.
-- Istilah produk dan teknis (Yahya Drive, Telegram, File Explorer, Send to, WebDAV, SHA-256) sengaja dipertahankan apa adanya.
+- **Comprehensive Bahasa Indonesia UI**: translated screens, sheets, and dialogs using standard Indonesian spelling (EYD).
+- Kept product and technical terms intact (Yahya Drive, Telegram, File Explorer, Send to, WebDAV, SHA-256).
 ## v1.3.0
 
 ### Added
