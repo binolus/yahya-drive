@@ -27,20 +27,124 @@ abstract final class AppTheme {
     Color(0xFFFF9E94),
   ];
 
-  static Color accentAt(int index, {required bool dark}) {
+  static Color accentAt(
+    int index, {
+    required bool dark,
+    DesignPreset preset = DesignPreset.yahya,
+  }) {
+    final i = index % accents.length;
+    if (i == 0) {
+      return switch (preset) {
+        DesignPreset.yahya => dark ? darkAccents[0] : accents[0],
+        DesignPreset.ibm => dark ? const Color(0xFF4589FF) : const Color(0xFF0F62FE),
+        DesignPreset.linear => dark ? const Color(0xFF828FFF) : const Color(0xFF5E6AD2),
+        DesignPreset.cal => dark ? const Color(0xFFFFFFFF) : const Color(0xFF111111),
+      };
+    }
     final list = dark ? darkAccents : accents;
-    return list[index % list.length];
+    return list[i];
   }
 
-  static ThemeData light({int accentIndex = 0, bool compact = false}) {
-    final accent = accentAt(accentIndex, dark: false);
+  static AppColors _palette(DesignPreset preset, {required bool dark}) => switch ((preset, dark)) {
+    (DesignPreset.yahya, false) => AppColors.light,
+    (DesignPreset.yahya, true) => AppColors.dark,
+    (DesignPreset.ibm, false) => const AppColors(
+      bg: Color(0xFFFFFFFF),
+      surface: Color(0xFFF4F4F4),
+      surface2: Color(0xFFE0E0E0),
+      line: Color(0xFFD0D0D0),
+      text: Color(0xFF161616),
+      text2: Color(0xFF525252),
+      text3: Color(0xFF6F6F6F),
+      accent: Color(0xFF0F62FE),
+      accentSoft: Color(0xFFEDF5FF),
+      success: Color(0xFF198038),
+      danger: Color(0xFFDA1E28),
+    ),
+    (DesignPreset.ibm, true) => const AppColors(
+      bg: Color(0xFF161616),
+      surface: Color(0xFF262626),
+      surface2: Color(0xFF393939),
+      line: Color(0xFF4C4C4C),
+      text: Color(0xFFF4F4F4),
+      text2: Color(0xFFC6C6C6),
+      text3: Color(0xFF8D8D8D),
+      accent: Color(0xFF4589FF),
+      accentSoft: Color(0xFF002D9C),
+      success: Color(0xFF42BE65),
+      danger: Color(0xFFFA4D56),
+    ),
+    (DesignPreset.linear, false) => const AppColors(
+      bg: Color(0xFFFFFFFF),
+      surface: Color(0xFFF6F7F7),
+      surface2: Color(0xFFECEEEF),
+      line: Color(0xFFE2E4E8),
+      text: Color(0xFF101114),
+      text2: Color(0xFF5C616B),
+      text3: Color(0xFF7B808A),
+      accent: Color(0xFF5E6AD2),
+      accentSoft: Color(0xFFEEF0FC),
+      success: Color(0xFF27A644),
+      danger: Color(0xFFD9383A),
+    ),
+    (DesignPreset.linear, true) => const AppColors(
+      bg: Color(0xFF010102),
+      surface: Color(0xFF0F1011),
+      surface2: Color(0xFF18191A),
+      line: Color(0xFF23252A),
+      text: Color(0xFFF7F8F8),
+      text2: Color(0xFF9CA2AC),
+      text3: Color(0xFF737882),
+      accent: Color(0xFF828FFF),
+      accentSoft: Color(0xFF1D2142),
+      success: Color(0xFF34B956),
+      danger: Color(0xFFF26D66),
+    ),
+    (DesignPreset.cal, false) => const AppColors(
+      bg: Color(0xFFFFFFFF),
+      surface: Color(0xFFF8F9FA),
+      surface2: Color(0xFFF3F4F6),
+      line: Color(0xFFE5E7EB),
+      text: Color(0xFF111111),
+      text2: Color(0xFF525866),
+      text3: Color(0xFF717784),
+      accent: Color(0xFF111111),
+      accentSoft: Color(0xFFECEEF2),
+      success: Color(0xFF0F8A5F),
+      danger: Color(0xFFDC2626),
+    ),
+    (DesignPreset.cal, true) => const AppColors(
+      bg: Color(0xFF101010),
+      surface: Color(0xFF1A1A1A),
+      surface2: Color(0xFF262626),
+      line: Color(0xFF303030),
+      text: Color(0xFFFFFFFF),
+      text2: Color(0xFFA1A1AA),
+      text3: Color(0xFF7A7A85),
+      accent: Color(0xFFFFFFFF),
+      accentSoft: Color(0xFF28282B),
+      success: Color(0xFF34D399),
+      danger: Color(0xFFF87171),
+    ),
+  };
+
+  static ThemeData light({
+    int accentIndex = 0,
+    bool compact = false,
+    DesignPreset preset = DesignPreset.yahya,
+  }) {
+    final base = _palette(preset, dark: false);
+    final accent = accentAt(accentIndex, dark: false, preset: preset);
     return _build(
-      AppColors.light.copyWith(
+      base.copyWith(
         accent: accent,
-        accentSoft: Color.lerp(accent, AppColors.light.surface, 0.86)!,
+        accentSoft: accentIndex % accents.length == 0
+            ? base.accentSoft
+            : Color.lerp(accent, base.surface, 0.86)!,
       ),
       Brightness.light,
       compact: compact,
+      radii: AppRadii.forPreset(preset),
     );
   }
 
@@ -48,8 +152,9 @@ abstract final class AppTheme {
     int accentIndex = 0,
     bool trueBlack = false,
     bool compact = false,
+    DesignPreset preset = DesignPreset.yahya,
   }) {
-    final base = AppColors.dark;
+    final base = _palette(preset, dark: true);
     final surfaces = trueBlack
         ? base.copyWith(
             bg: Colors.black,
@@ -58,14 +163,17 @@ abstract final class AppTheme {
             line: const Color(0xFF242424),
           )
         : base;
-    final accent = accentAt(accentIndex, dark: true);
+    final accent = accentAt(accentIndex, dark: true, preset: preset);
     return _build(
       surfaces.copyWith(
         accent: accent,
-        accentSoft: Color.lerp(accent, surfaces.surface, 0.82)!,
+        accentSoft: accentIndex % accents.length == 0 && !trueBlack
+            ? base.accentSoft
+            : Color.lerp(accent, surfaces.surface, 0.82)!,
       ),
       Brightness.dark,
       compact: compact,
+      radii: AppRadii.forPreset(preset),
     );
   }
 
@@ -95,16 +203,22 @@ abstract final class AppTheme {
     );
   }
 
-  static ThemeData _build(AppColors c, Brightness brightness, {required bool compact}) {
+  static ThemeData _build(
+    AppColors c,
+    Brightness brightness, {
+    required bool compact,
+    required AppRadii radii,
+  }) {
     final isDark = brightness == Brightness.dark;
     final text = _text(c);
+    final lightAccent = c.accent.computeLuminance() > 0.45;
 
     final scheme = ColorScheme(
       brightness: brightness,
       primary: c.accent,
-      onPrimary: isDark ? const Color(0xFF0B1638) : Colors.white,
+      onPrimary: lightAccent ? const Color(0xFF111111) : Colors.white,
       primaryContainer: c.accentSoft,
-      onPrimaryContainer: isDark ? const Color(0xFFDCE4FF) : const Color(0xFF12307F),
+      onPrimaryContainer: isDark ? const Color(0xFFECEEF2) : const Color(0xFF12307F),
       secondary: c.text2,
       onSecondary: c.surface,
       secondaryContainer: c.surface2,
@@ -134,7 +248,7 @@ abstract final class AppTheme {
     );
 
     final control = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(Radii.control),
+      borderRadius: BorderRadius.circular(radii.control),
     );
 
     return ThemeData(
@@ -148,7 +262,7 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: c.bg,
       canvasColor: c.bg,
       splashFactory: InkRipple.splashFactory,
-      extensions: [c],
+      extensions: [c, radii],
       iconTheme: IconThemeData(color: c.text2, size: 24),
       appBarTheme: AppBarTheme(
         backgroundColor: c.bg,
@@ -174,7 +288,7 @@ abstract final class AppTheme {
         height: 64,
         indicatorColor: c.accentSoft,
         indicatorShape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Radii.control),
+          borderRadius: BorderRadius.circular(radii.control),
         ),
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
@@ -202,7 +316,7 @@ abstract final class AppTheme {
         margin: EdgeInsets.zero,
         color: c.surface,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.card)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radii.card)),
         clipBehavior: Clip.antiAlias,
       ),
       listTileTheme: ListTileThemeData(
@@ -223,23 +337,23 @@ abstract final class AppTheme {
         helperStyle: text.bodySmall,
         contentPadding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: 14),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(Radii.control),
+          borderRadius: BorderRadius.circular(radii.control),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(Radii.control),
+          borderRadius: BorderRadius.circular(radii.control),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(Radii.control),
+          borderRadius: BorderRadius.circular(radii.control),
           borderSide: BorderSide(color: c.accent, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(Radii.control),
+          borderRadius: BorderRadius.circular(radii.control),
           borderSide: BorderSide(color: c.danger, width: 1.5),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(Radii.control),
+          borderRadius: BorderRadius.circular(radii.control),
           borderSide: BorderSide(color: c.danger, width: 1.5),
         ),
       ),
@@ -279,7 +393,7 @@ abstract final class AppTheme {
         hoverElevation: 3,
         highlightElevation: 3,
         extendedTextStyle: text.labelLarge,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.card)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radii.card)),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: c.surface,
@@ -287,8 +401,8 @@ abstract final class AppTheme {
         showDragHandle: true,
         dragHandleColor: c.line,
         dragHandleSize: const Size(36, 4),
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.sheet)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(radii.sheet)),
         ),
       ),
       dialogTheme: DialogThemeData(
@@ -296,7 +410,7 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         titleTextStyle: text.titleMedium,
         contentTextStyle: text.bodyMedium,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.sheet)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radii.sheet)),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
@@ -307,14 +421,14 @@ abstract final class AppTheme {
         contentTextStyle: text.bodyMedium?.copyWith(color: scheme.onInverseSurface),
         actionTextColor: scheme.inversePrimary,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.control)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radii.control)),
       ),
       chipTheme: ChipThemeData(
         backgroundColor: c.bg,
         selectedColor: c.accentSoft,
         side: BorderSide(color: c.line),
         labelStyle: text.bodyMedium?.copyWith(color: c.text),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.control)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radii.control)),
         padding: const EdgeInsets.symmetric(horizontal: Space.s),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
@@ -348,7 +462,7 @@ abstract final class AppTheme {
         elevation: 3,
         textStyle: text.bodyLarge,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Radii.control),
+          borderRadius: BorderRadius.circular(radii.control),
           side: BorderSide(color: c.line),
         ),
       ),

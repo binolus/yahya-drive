@@ -2,6 +2,18 @@
 
 All notable changes in **Yahya Drive** are documented here.
 
+## v1.4.0
+
+### Added
+- **4 Design presets** (`lib/app/theme/tokens.dart`, `app_theme.dart`, `settings_screen.dart`): pilih **Default**, **IBM Carbon**, **Linear**, atau **Cal.com** di Settings › Appearance, masing-masing lengkap dengan palet Light, Dark, dan True Black/OLED serta penyesuaian radius sudut.
+- **Shortcut keyboard desktop lanjutan** (`lib/app/desktop_menu_bar.dart`, `files_screen.dart`, `settings_screen.dart`): tambah shortcut global Windows/Linux (`Ctrl+1/2/3`, `Ctrl+,`, `Ctrl+O`, `Ctrl+Shift+O`, `Ctrl+Shift+G`, `Ctrl+F`, `Ctrl+R`, `Alt+Left` / `Ctrl+[`), shortcut `Backspace` & `Ctrl+D` di Files, serta dialog **Pintasan papan ketik** di Settings.
+- **Screenshot desktop asli** di `README.md` (`docs/assets/screenshot-files.png`, `docs/assets/screenshot-settings.png`).
+
+### Fixed & Improved
+- **Perbaikan terjemahan dinamis Bahasa Indonesia (cakupan v1.3.2)** (`lib/core/l10n/app_strings.dart`): hapus 66 entri mati dengan literal `\$` yang tidak cocok di runtime, ganti dengan 60+ pencocokan pola dinamis sehingga pesan bervariabel (versi, progres, error, nama berkas/folder) kini ikut diterjemahkan sesuai EYD.
+- **Hilangkan 4 warning `portable_paths.dart`** (`lib/core/platform/portable_paths.dart`): ganti override `@visibleForTesting` `pathProvider` pada `shared_preferences_windows` dengan `PortableSharedPreferencesStore` (`SharedPreferencesStorePlatform` langsung ke `data/shared_preferences.json`).
+- **Perbaikan rangkaian tes Windows** (`test/`): perbarui ekspektasi merek ke Yahya Drive, perbaiki pembersihan timer Drift pada widget test, tambah `portable_paths_test.dart`, dan tandai tes path khusus POSIX/iOS agar dilewati di Windows (`0 gagal`).
+
 ## v1.3.1
 
 ### Improved

@@ -30,9 +30,11 @@
 
 ## Screenshots
 
-Ilustrasi tampilan desktop Windows (klik kanan, marquee selection, dan drag-out ke File Explorer tersedia mulai rilis v1.2.0):
+Desktop Windows app (right-click context menus, marquee selection, drag-out to File Explorer, 4 design presets, and Bahasa Indonesia / English):
 
-![Yahya Drive Files on Windows](docs/assets/screenshot-files.svg)
+![Yahya Drive Files on Windows](docs/assets/screenshot-files.png)
+
+![Yahya Drive Settings on Windows](docs/assets/screenshot-settings.png)
 
 ## Key Features
 

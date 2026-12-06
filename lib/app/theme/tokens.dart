@@ -23,6 +23,72 @@ abstract final class Radii {
   static const double sheet = 16;
 }
 
+/// Visual presets selectable in Settings › Appearance.
+enum DesignPreset {
+  yahya('Default'),
+  ibm('IBM Carbon'),
+  linear('Linear'),
+  cal('Cal.com');
+
+  const DesignPreset(this.label);
+
+  final String label;
+}
+
+/// Corner radii carried per [DesignPreset] so cards, tiles and sheets adapt
+/// uniformly across the app without altering spacing rhythm.
+@immutable
+class AppRadii extends ThemeExtension<AppRadii> {
+  const AppRadii({
+    required this.thumb,
+    required this.control,
+    required this.card,
+    required this.sheet,
+  });
+
+  static const yahya = AppRadii(thumb: 6, control: 10, card: 14, sheet: 16);
+  static const ibm = AppRadii(thumb: 0, control: 0, card: 0, sheet: 2);
+  static const linear = AppRadii(thumb: 4, control: 6, card: 8, sheet: 12);
+  static const cal = AppRadii(thumb: 6, control: 8, card: 12, sheet: 16);
+
+  static AppRadii forPreset(DesignPreset preset) => switch (preset) {
+    DesignPreset.yahya => yahya,
+    DesignPreset.ibm => ibm,
+    DesignPreset.linear => linear,
+    DesignPreset.cal => cal,
+  };
+
+  final double thumb;
+  final double control;
+  final double card;
+  final double sheet;
+
+  @override
+  AppRadii copyWith({
+    double? thumb,
+    double? control,
+    double? card,
+    double? sheet,
+  }) => AppRadii(
+    thumb: thumb ?? this.thumb,
+    control: control ?? this.control,
+    card: card ?? this.card,
+    sheet: sheet ?? this.sheet,
+  );
+
+  @override
+  AppRadii lerp(AppRadii? other, double t) {
+    if (other == null) return this;
+    double mix(double a, double b) => a + (b - a) * t;
+    return AppRadii(
+      thumb: mix(thumb, other.thumb),
+      control: mix(control, other.control),
+      card: mix(card, other.card),
+      sheet: mix(sheet, other.sheet),
+    );
+  }
+}
+
 /// Numbers that must line up in columns: sizes, counts, progress.
 const List<FontFeature> tabularFigures = [FontFeature.tabularFigures()];
 
@@ -136,5 +202,6 @@ class AppColors extends ThemeExtension<AppColors> {
 
 extension AppThemeContext on BuildContext {
   AppColors get colors => Theme.of(this).extension<AppColors>()!;
+  AppRadii get radii => Theme.of(this).extension<AppRadii>() ?? AppRadii.yahya;
   TextTheme get text => Theme.of(this).textTheme;
 }

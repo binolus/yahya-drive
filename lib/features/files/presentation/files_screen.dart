@@ -313,11 +313,25 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
       if (folder != null) _openFolder(folder);
     }
 
+    bool typing() =>
+        primaryFocus?.context?.findAncestorStateOfType<EditableTextState>() != null;
     void refresh() => unawaited(ref.read(driveSyncProvider.notifier).refresh());
     return CallbackShortcuts(
       bindings: {
         command(LogicalKeyboardKey.keyA): () {
-          if (data != null) _selectAll(data);
+          if (data != null && !typing()) _selectAll(data);
+        },
+        command(LogicalKeyboardKey.keyD): () {
+          if (!_selecting) return;
+          if (picked.files.isEmpty && picked.folders.isEmpty) return;
+          unawaited(
+            FileActions.saveToDevice(
+              context,
+              ref,
+              files: picked.files,
+              folders: picked.folders,
+            ),
+          );
         },
         const SingleActivator(LogicalKeyboardKey.escape): () {
           if (_selecting || _picking) _clearSelection();
@@ -326,6 +340,9 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
         const SingleActivator(LogicalKeyboardKey.f2): rename,
         const SingleActivator(LogicalKeyboardKey.enter): open,
         DesktopInput.up: () => Navigator.maybePop(context),
+        const SingleActivator(LogicalKeyboardKey.backspace): () {
+          if (!typing()) Navigator.maybePop(context);
+        },
         command(LogicalKeyboardKey.keyF): _search,
         command(LogicalKeyboardKey.keyR): refresh,
         const SingleActivator(LogicalKeyboardKey.f5): refresh,

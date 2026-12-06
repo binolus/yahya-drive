@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/theme/tokens.dart';
 import '../../../core/config/app_config.dart';
 import '../../../infrastructure/notifications/app_notifications.dart';
 import '../../../infrastructure/storage/preferences.dart';
@@ -74,6 +75,20 @@ class CompactDensityNotifier extends Notifier<bool> {
 
 final compactDensityProvider = NotifierProvider<CompactDensityNotifier, bool>(
   CompactDensityNotifier.new,
+);
+
+class DesignPresetNotifier extends Notifier<DesignPreset> {
+  @override
+  DesignPreset build() => ref.watch(preferencesProvider).designPreset;
+
+  void set(DesignPreset preset) {
+    state = preset;
+    ref.read(preferencesProvider).setDesignPreset(preset);
+  }
+}
+
+final designPresetProvider = NotifierProvider<DesignPresetNotifier, DesignPreset>(
+  DesignPresetNotifier.new,
 );
 
 /// Everything Telegrive keeps on this phone, as Space adds it up.

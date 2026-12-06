@@ -71,6 +71,7 @@ class SettingsScreen extends ConsumerWidget {
     final sync = ref.watch(driveSyncProvider);
     final summary = ref.watch(storageSummaryProvider).value;
     final themeMode = ref.watch(themeModeProvider);
+    final preset = ref.watch(designPresetProvider);
     final language = ref.watch(languageProvider);
     final accent = ref.watch(accentColorProvider);
     final trueBlack = ref.watch(trueBlackProvider);
@@ -334,37 +335,69 @@ class SettingsScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Text(context.tr('Design style'), style: context.text.titleSmall),
+                    const SizedBox(height: Space.m),
+                    Wrap(
+                      spacing: Space.s,
+                      runSpacing: Space.s,
+                      children: [
+                        for (final item in DesignPreset.values)
+                          ChoiceChip(
+                            label: Text(context.tr(item.label)),
+                            selected: preset == item,
+                            showCheckmark: false,
+                            onSelected: (selected) {
+                              if (selected) ref.read(designPresetProvider.notifier).set(item);
+                            },
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(Space.gutter, Space.s, Space.gutter, Space.m),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(context.tr('Accent color'), style: context.text.titleSmall),
                     const SizedBox(height: Space.m),
                     Wrap(
                       spacing: Space.m,
                       children: [
                         for (var i = 0; i < AppTheme.accents.length; i++)
-                          Semantics(
-                            label: ['Blue', 'Green', 'Purple', 'Amber', 'Red'][i],
-                            child: GestureDetector(
-                              onTap: () => ref.read(accentColorProvider.notifier).set(i),
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 150),
-                                width: 34,
-                                height: 34,
-                                decoration: BoxDecoration(
-                                  color: themeMode == ThemeMode.light ||
-                                          (themeMode == ThemeMode.system &&
-                                              MediaQuery.platformBrightnessOf(context) == Brightness.light)
-                                      ? AppTheme.accents[i]
-                                      : AppTheme.darkAccents[i],
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: accent == i ? colors.text : Colors.transparent,
-                                    width: 2,
+                          Builder(
+                            builder: (context) {
+                              final isLight = themeMode == ThemeMode.light ||
+                                  (themeMode == ThemeMode.system &&
+                                      MediaQuery.platformBrightnessOf(context) == Brightness.light);
+                              final swatch = AppTheme.accentAt(i, dark: !isLight, preset: preset);
+                              final checkColor = swatch.computeLuminance() > 0.45
+                                  ? const Color(0xFF111111)
+                                  : Colors.white;
+                              return Semantics(
+                                label: ['Blue', 'Green', 'Purple', 'Amber', 'Red'][i],
+                                child: GestureDetector(
+                                  onTap: () => ref.read(accentColorProvider.notifier).set(i),
+                                  child: AnimatedContainer(
+                                    duration: const Duration(milliseconds: 150),
+                                    width: 34,
+                                    height: 34,
+                                    decoration: BoxDecoration(
+                                      color: swatch,
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: accent == i ? colors.text : colors.line,
+                                        width: accent == i ? 2 : 1,
+                                      ),
+                                    ),
+                                    child: accent == i
+                                        ? Icon(Icons.check_rounded, size: 18, color: checkColor)
+                                        : null,
                                   ),
                                 ),
-                                child: accent == i
-                                    ? const Icon(Icons.check_rounded, size: 18, color: Colors.white)
-                                    : null,
-                              ),
-                            ),
+                              );
+                            },
                           ),
                       ],
                     ),
@@ -684,6 +717,13 @@ class SettingsScreen extends ConsumerWidget {
                 UpdateTile(currentVersion: appVersion),
               if (AppPlatform.isDesktop)
                 ListTile(
+                  title: Text(context.tr('Keyboard shortcuts')),
+                  subtitle: Text(context.tr('View shortcuts for navigation and file actions')),
+                  trailing: Icon(Icons.keyboard_outlined, color: colors.text3),
+                  onTap: () => _showShortcutsDialog(context),
+                ),
+              if (AppPlatform.isDesktop)
+                ListTile(
                   title: Text(context.tr('Open app folder')),
                   subtitle: Text(context.tr('Where Yahya Drive keeps its settings and files')),
                   trailing: Icon(Icons.folder_open_outlined, color: colors.text3),
@@ -780,6 +820,92 @@ class SettingsScreen extends ConsumerWidget {
     await ref.read(preferencesProvider).setDownloadFolder(chosen);
     DeviceStorage.desktopFolder = chosen;
     ref.invalidate(preferencesProvider);
+  }
+
+  void _showShortcutsDialog(BuildContext context) {
+    final mod = Platform.isMacOS ? 'Cmd' : 'Ctrl';
+    final back = Platform.isMacOS ? 'Cmd+Up' : 'Alt+Up / Backspace';
+    final trash = Platform.isMacOS ? 'Del / Cmd+Backspace' : 'Del';
+    showDialog<void>(
+      context: context,
+      builder: (context) {
+        final colors = context.colors;
+        Widget section(String title, List<(String, String)> rows) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(context.tr(title), style: context.text.titleSmall),
+            const SizedBox(height: Space.s),
+            for (final (keys, label) in rows)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(context.tr(label), style: context.text.bodyMedium),
+                    ),
+                    const SizedBox(width: Space.m),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: colors.surface2,
+                        borderRadius: BorderRadius.circular(context.radii.thumb),
+                        border: Border.all(color: colors.line),
+                      ),
+                      child: Text(
+                        keys,
+                        style: context.text.labelSmall?.copyWith(
+                          color: colors.text,
+                          fontFeatures: tabularFigures,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        );
+        return AlertDialog(
+          title: Text(context.tr('Keyboard shortcuts')),
+          content: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 440),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  section('Navigation', [
+                    ('$mod+1 / 2 / 3', 'Home / Files / Photos'),
+                    ('$mod+,', 'Open Settings'),
+                    ('$mod+F', 'Search'),
+                    ('$mod+Shift+G', 'Toggle list or grid view'),
+                    ('$mod+R / F5', 'Refresh'),
+                    (back, 'Go up one folder'),
+                  ]),
+                  const SizedBox(height: Space.l),
+                  section('File actions', [
+                    ('$mod+O', 'Upload files (active folder)'),
+                    ('$mod+Shift+O', 'Upload folder (active folder)'),
+                    ('$mod+Shift+N', 'New folder'),
+                    ('$mod+V', 'Paste'),
+                    ('$mod+A', 'Select all'),
+                    ('$mod+D', 'Download selected'),
+                    ('F2', 'Rename'),
+                    (trash, 'Move to Trash'),
+                    ('Esc', 'Clear selection / Close dialog'),
+                  ]),
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(context.tr('Close')),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   void _showHowItWorks(BuildContext context) {

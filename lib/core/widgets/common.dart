@@ -137,7 +137,7 @@ class ListGroup extends StatelessWidget {
       padding: margin ?? const EdgeInsets.symmetric(horizontal: Space.l),
       child: Material(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(Radii.card),
+        borderRadius: BorderRadius.circular(context.radii.card),
         clipBehavior: Clip.antiAlias,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

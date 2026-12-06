@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../app/theme/tokens.dart';
 import '../../core/platform/app_platform.dart';
 
 /// Overridden in `bootstrap.dart` with an instance loaded before the first
@@ -36,6 +37,13 @@ class Preferences {
 
   bool get compactDensity => _prefs.getBool('compact_density') ?? AppPlatform.isDesktop;
   Future<void> setCompactDensity(bool on) => _prefs.setBool('compact_density', on);
+
+  DesignPreset get designPreset => DesignPreset.values.firstWhere(
+    (p) => p.name == _prefs.getString('design_preset'),
+    orElse: () => DesignPreset.yahya,
+  );
+  Future<void> setDesignPreset(DesignPreset preset) =>
+      _prefs.setString('design_preset', preset.name);
 
   ThemeMode get themeMode => ThemeMode.values.firstWhere(
     (m) => m.name == _prefs.getString('theme_mode'),

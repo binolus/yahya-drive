@@ -223,17 +223,20 @@ class _TelegriveAppState extends ConsumerState<TelegriveApp>
 
     final router = ref.watch(routerProvider);
     final popups = ref.watch(popupRoutesProvider);
+    final preset = ref.watch(designPresetProvider);
     return MaterialApp.router(
       title: AppConfig.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(
         accentIndex: ref.watch(accentColorProvider),
         compact: ref.watch(compactDensityProvider),
+        preset: preset,
       ),
       darkTheme: AppTheme.dark(
         accentIndex: ref.watch(accentColorProvider),
         trueBlack: ref.watch(trueBlackProvider),
         compact: ref.watch(compactDensityProvider),
+        preset: preset,
       ),
       themeMode: ref.watch(themeModeProvider),
       routerConfig: router,

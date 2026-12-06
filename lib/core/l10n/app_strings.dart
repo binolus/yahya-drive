@@ -8,19 +8,6 @@ final class AppStrings {
   static const Locale indonesian = Locale('id');
 
   static const Map<String, String> indonesianStrings = {
-    ' · \${Formatters.number(p.index + 1)} of \${Formatters.number(p.count)}': ' · \${Formatters.number(p.index + 1)} dari \${Formatters.number(p.count)}',
-    '"\${item.file.name}" marked as finished': '"\${item.file.name}" ditandai selesai',
-    '"\${notice.name}" changed on another device, so your \${notice.verb} was skipped.': '"\${notice.name}" berubah di perangkat lain, sehingga \${notice.verb} Anda dilewati.',
-    '"\${widget.name}" is already in \${widget.folderName}': '"\${widget.name}" sudah ada di \${widget.folderName}',
-    '"\$name" has no files to upload.': '"\$name" tidak memiliki berkas untuk diunggah.',
-    '\${Formatters.bytes(data.mobileBytes)} of ': '\${Formatters.bytes(data.mobileBytes)} dari ',
-    '\${Formatters.bytes(summary.bytes)} in your drive': '\${Formatters.bytes(summary.bytes)} di drive Anda',
-    '\${Formatters.number(backup.done)} of \${Formatters.number(backup.total)}': '\${Formatters.number(backup.done)} dari \${Formatters.number(backup.total)}',
-    '\${Formatters.number(media)} of these': '\${Formatters.number(media)} di antaranya',
-    '\${Formatters.number(onPhone)} of these ': '\${Formatters.number(onPhone)} di antaranya ',
-    '\${picked.name} is already on the list.': '\${picked.name} sudah ada dalam daftar.',
-    '\$doing uses \${Formatters.bytes(bytes)} of your data. ': '\$doing menggunakan \${Formatters.bytes(bytes)} dari kuota data Anda. ',
-    '\$where downloads a file before opening it, so a big video plays sooner in ': '\$where mengunduh berkas sebelum membukanya, sehingga video besar lebih cepat diputar di ',
     '1-click install works when Yahya Drive is launched from the portable YahyaDrive.exe.': 'Pemasangan sekali klik tersedia saat Yahya Drive diluncurkan dari YahyaDrive.exe portabel.',
     'A new portable Windows build of Yahya Drive is available.': 'Versi portabel baru Yahya Drive untuk Windows tersedia.',
     'About': 'Tentang',
@@ -35,14 +22,10 @@ final class AppStrings {
     'Allow': 'Izinkan',
     'Allow files up to 4 GB': 'Izinkan berkas hingga 4 GB',
     'Allow photo access to choose folders.': 'Izinkan akses foto untuk memilih folder.',
-    'Also delete from \${AppPlatform.thisDevice}': 'Hapus juga dari \${AppPlatform.thisDevice}',
     'Amber': 'Oranye',
-    'and \${Formatters.number(rest)} more': 'dan \${Formatters.number(rest)} lagi',
     'Android asks you to confirm, once per 500 items.': 'Android meminta konfirmasi, satu kali per 500 butir.',
     'App lock': 'Kunci aplikasi',
-    'Ask for \${AppPlatform.unlockMethods} to open Yahya Drive': 'Minta \${AppPlatform.unlockMethods} untuk membuka Yahya Drive',
     'Automatic (first free letter)': 'Otomatis (huruf pertama yang kosong)',
-    'Automatically mount the drive in \$where whenever Yahya Drive opens.': 'Pasang drive di \$where secara otomatis setiap Yahya Drive dibuka.',
     'Available offline': 'Tersedia offline',
     'Back up again': 'Cadangkan lagi',
     'Back up on its own': 'Cadangkan otomatis',
@@ -55,8 +38,6 @@ final class AppStrings {
     'Bring in your library, albums and all, with Google Takeout.': 'Masukkan pustaka, album, dan semuanya dengan Google Takeout.',
     'Bring your Google Photos library into your drive. Google lets you download it as zip ': 'Pindahkan pustaka Google Photos ke drive Anda. Google memungkinkan Anda mengunduhnya sebagai zip ',
     'Cancel': 'Batal',
-    'Cancelled \${item.name}': 'Dibatalkan \${item.name}',
-    'Cancelled \${widget.file.name}': 'Dibatalkan \${widget.file.name}',
     'Change': 'Ubah',
     'Change proxy': 'Ubah proksi',
     'Changelog': 'Catatan perubahan',
@@ -72,26 +53,16 @@ final class AppStrings {
     'Clear from the list': 'Hapus dari daftar',
     'Close': 'Tutup',
     'Compact density': 'Tampilan ringkas',
-    'Confirm in Telegram on \${AppPlatform.thisDevice}': 'Konfirmasi di Telegram pada \${AppPlatform.thisDevice}',
     'Connect through a proxy when Telegram is blocked or very slow here. ': 'Terhubung melalui proksi saat Telegram diblokir atau sangat lambat di sini. ',
     'Connect through this proxy?': 'Terhubung melalui proksi ini?',
     'Contacting GitHub Releases': 'Menghubungi GitHub Releases',
     'Copy address': 'Salin alamat',
     'Copy link': 'Salin tautan',
     'Could not load the changelog.': 'Catatan perubahan tidak dapat dimuat.',
-    'Couldn\'t check: \$error': 'Tidak dapat memeriksa: \$error',
-    'Couldn\'t delete them: \$e': 'Tidak dapat menghapusnya: \$e',
-    'Couldn\'t finish. \${describeTransferError(e)}': 'Tidak dapat menyelesaikan. \${describeTransferError(e)}',
-    'Couldn\'t move "\$name" to the top of Albums: \${FileActions.failureOf(e)}': 'Tidak dapat memindahkan "\$name" ke atas Album: \${FileActions.failureOf(e)}',
     'Couldn\'t open the camera.': 'Kamera tidak dapat dibuka.',
     'Couldn\'t open the file picker.': 'Pemilih berkas tidak dapat dibuka.',
     'Couldn\'t open the folder picker.': 'Pemilih folder tidak dapat dibuka.',
-    'Couldn\'t read "\$name" on \${AppPlatform.thisDevice}.': '"\$name" tidak dapat dibaca di \${AppPlatform.thisDevice}.',
-    'Couldn\'t read "\$name" on this phone.': '"\$name" tidak dapat dibaca di ponsel ini.',
-    'Couldn\'t switch drive letter: \${_reason(e)}': 'Huruf drive tidak dapat diubah: \${_reason(e)}',
-    'Couldn\'t upload "\$name": \${FileActions.failureOf(e)}': '"\$name" tidak dapat diunggah: \${FileActions.failureOf(e)}',
     'Counting files…': 'Menghitung berkas…',
-    'Current version: v\$currentVersion': 'Versi saat ini: v\$currentVersion',
     'Dark': 'Gelap',
     'Delete': 'Hapus',
     'Delete account if away for': 'Hapus akun jika tidak digunakan selama',
@@ -106,25 +77,19 @@ final class AppStrings {
     'Done': 'Selesai',
     'Download': 'Unduh',
     'Download everything': 'Unduh semuanya',
-    'Download failed: \${error is DriveException ? error.message : error}': 'Unduhan gagal: \${error is DriveException ? error.message : error}',
     'Download now': 'Unduh sekarang',
     'Download to': 'Unduh ke',
-    'Downloading v\${release.version}…': 'Mengunduh v\${release.version}…',
-    'Downloading Yahya Drive v\${release.version}…': 'Mengunduh Yahya Drive v\${release.version}…',
     'Drive folder': 'Folder drive',
     'Drive in File Explorer': 'Drive di File Explorer',
     'Drive letter': 'Huruf drive',
     'Empty trash': 'Kosongkan tempat sampah',
     'Enter the number of the Telegram account your drive belongs to, ': 'Masukkan nomor akun Telegram tempat drive Anda berada, ',
     'Error': 'Kesalahan',
-    'Every file, onto \${AppPlatform.thisDevice}': 'Semua berkas, ke \${AppPlatform.thisDevice}',
-    'Fewer transfers at once, a smaller image cache and plain previews.\$memoryReason': 'Lebih sedikit transfer sekaligus, cache gambar lebih kecil, dan pratinjau sederhana.\$memoryReason',
     'Files': 'Berkas',
     'Files you opened, shared or added lately, and what you were playing': 'Berkas yang baru saja dibuka, dibagikan, atau ditambahkan, serta yang sedang diputar',
     'Fix': 'Perbaiki',
     'Folder sync': 'Sinkron folder',
     'Folders': 'Folder',
-    'Folders and files that open only with \${AppPlatform.unlockMethods}': 'Folder dan berkas yang hanya terbuka dengan \${AppPlatform.unlockMethods}',
     'Folders on this phone': 'Folder di ponsel ini',
     'Follow system': 'Ikuti sistem',
     'For an hour, until tomorrow, or until you resume it': 'Selama satu jam, hingga besok, atau hingga Anda melanjutkannya',
@@ -135,7 +100,6 @@ final class AppStrings {
     'Free up space': 'Bebaskan ruang',
     'Free up space on this phone': 'Bebaskan ruang di ponsel ini',
     'From GitHub Releases': 'Dari GitHub Releases',
-    'Getting "\${widget.name}" ready': 'Menyiapkan "\${widget.name}"',
     'Goes up next': 'Akan diunggah berikutnya',
     'Green': 'Hijau',
     'Hide': 'Sembunyikan',
@@ -143,15 +107,12 @@ final class AppStrings {
     'How Yahya Drive works': 'Cara kerja Yahya Drive',
     'Import again': 'Impor lagi',
     'Import from Google Photos': 'Impor dari Google Photos',
-    'In \${scopeFolder.name}': 'Di \${scopeFolder.name}',
     'In Telegram, open Settings › Privacy and Security › Two-Step Verification.': 'Di Telegram, buka Pengaturan › Privasi dan Keamanan › Verifikasi Dua Langkah.',
     'Include subfolders': 'Sertakan subfolder',
     'Independent app, not affiliated with Telegram.': 'Aplikasi mandiri, tidak terafiliasi dengan Telegram.',
     'Independent, not affiliated with Telegram': 'Mandiri, tidak terafiliasi dengan Telegram',
-    'It goes up as a folder in \$where and an album in Photos.': 'Berkas tersebut diunggah sebagai folder di \$where dan album di Foto.',
     'Items are deleted for good 30 days after they were moved ': 'Butir dihapus permanen 30 hari setelah dipindahkan ',
     'Keep': 'Simpan',
-    'Keep "\$folderName" on \${AppPlatform.thisDevice}?': 'Simpan "\$folderName" di \${AppPlatform.thisDevice}?',
     'Keep on this phone': 'Simpan di ponsel ini',
     'Keep running': 'Tetap berjalan',
     'Keep running in the background': 'Tetap berjalan di latar belakang',
@@ -172,7 +133,6 @@ final class AppStrings {
     'Monthly mobile data limit': 'Batas data seluler bulanan',
     'Mount Yahya Drive on startup': 'Pasang Yahya Drive saat startup',
     'Move': 'Pindahkan',
-    'Move \${widget.what} to Trash?': 'Pindahkan \${widget.what} ke Tempat Sampah?',
     'Move to Private': 'Pindahkan ke Pribadi',
     'Move to trash': 'Pindahkan ke tempat sampah',
     'Move to Trash': 'Pindahkan ke Tempat Sampah',
@@ -186,8 +146,6 @@ final class AppStrings {
     'Newest first': 'Terbaru lebih dulu',
     'Newest first. Photos you take out are skipped, and Not backed up ': 'Terbaru lebih dulu. Foto yang Anda keluarkan dilewati, dan Belum dicadangkan ',
     'No': 'Tidak',
-    'No app on \${AppPlatform.thisDevice} can play this. Install a video player, or download it first.': 'Tidak ada aplikasi di \${AppPlatform.thisDevice} yang dapat memutarnya. Pasang pemutar video atau unduh terlebih dahulu.',
-    'No forwarded file has "\$_forwardedQuery" in its name.': 'Tidak ada berkas diteruskan yang namanya mengandung "\$_forwardedQuery".',
     'No photo folders found.': 'Tidak ada folder foto yang ditemukan.',
     'No photos were backed up twice': 'Tidak ada foto yang dicadangkan dua kali',
     'No proxy': 'Tanpa proksi',
@@ -199,8 +157,6 @@ final class AppStrings {
     'Nothing here yet': 'Belum ada apa pun di sini',
     'Nothing moved': 'Tidak ada yang dipindahkan',
     'Nothing to free up': 'Tidak ada yang dibebaskan',
-    'Nothing to paste. Copy files in \${AppPlatform.fileManager}, then paste here to upload.': 'Tidak ada yang ditempel. Salin berkas di \${AppPlatform.fileManager}, lalu tempel di sini untuk mengunggahnya.',
-    'Nothing to paste. Copy files in \$manager, then paste them here to upload them.': 'Tidak ada yang ditempel. Salin berkas di \$manager, lalu tempel di sini untuk mengunggahnya.',
     'Nothing to upload': 'Tidak ada yang diunggah',
     'Notifications are off': 'Notifikasi nonaktif',
     'Off': 'Nonaktif',
@@ -209,12 +165,10 @@ final class AppStrings {
     'On a phone that is signed in to Telegram, open Settings, then ': 'Di ponsel yang telah masuk ke Telegram, buka Pengaturan, lalu ',
     'On GitHub, with this version filled in': 'Di GitHub, dengan versi ini terisi',
     'Only over Wi-Fi': 'Hanya melalui Wi-Fi',
-    'Only the first \${Formatters.number(PhoneFolders.listLimit)} files are checked.': 'Hanya \${Formatters.number(PhoneFolders.listLimit)} berkas pertama yang diperiksa.',
     'Open': 'Buka',
     'Open app folder': 'Buka folder aplikasi',
     'Open at login': 'Buka saat login',
     'Open folder': 'Buka folder',
-    'Open in \$where': 'Buka di \$where',
     'Open in Private': 'Buka di Pribadi',
     'Open Telegram': 'Buka Telegram',
     'Open Trash': 'Buka Tempat Sampah',
@@ -228,9 +182,7 @@ final class AppStrings {
     'Photo backup': 'Pencadangan foto',
     'Photo backup stays inside it and carries on over Wi-Fi. Files you ': 'Pencadangan foto tetap di dalamnya dan berlanjut melalui Wi-Fi. Berkas yang Anda ',
     'Photos': 'Foto',
-    'Photos and videos to \$library': 'Foto dan video ke \$library',
     'Photos are always included': 'Foto selalu disertakan',
-    'Photos go to Files › \$takeoutRootFolder, in a folder for each year, and show in Photos. ': 'Foto masuk ke Berkas › \$takeoutRootFolder, dalam folder per tahun, dan tampil di Foto. ',
     'Photos sent as photos are Telegram\'s compressed copies. ': 'Foto yang dikirim sebagai foto adalah salinan terkompresi dari Telegram. ',
     'Pick a folder inside Files.': 'Pilih folder di dalam Berkas.',
     'Press back again to exit': 'Tekan Kembali lagi untuk keluar',
@@ -239,7 +191,6 @@ final class AppStrings {
     'Pure black background, easier on OLED screens': 'Latar hitam murni, lebih nyaman di layar OLED',
     'Purple': 'Ungu',
     'Quit': 'Keluar',
-    'Reading "\$name"…': 'Membaca "\$name"…',
     'Rebuild index': 'Bangun ulang indeks',
     'Recent': 'Terbaru',
     'Red': 'Merah',
@@ -259,7 +210,6 @@ final class AppStrings {
     'Restore': 'Pulihkan',
     'Restore previous version': 'Pulihkan versi sebelumnya',
     'Resume': 'Lanjutkan',
-    'Resumed from \${Formatters.length(shown)}': 'Dilanjutkan dari \${Formatters.length(shown)}',
     'Retry': 'Coba lagi',
     'Retry all': 'Coba lagi semua',
     'Right-click files or folders in File Explorer › Send to › Yahya Drive to upload.': 'Klik kanan berkas atau folder di File Explorer › Send to › Yahya Drive untuk mengunggah.',
@@ -277,15 +227,10 @@ final class AppStrings {
     'Search inside documents': 'Cari di dalam dokumen',
     'See all': 'Lihat semua',
     'Select': 'Pilih',
-    'Select \$noun': 'Pilih \$noun',
     'Select all': 'Pilih semua',
     'Select photos': 'Pilih foto',
-    'Selected the newest \${Formatters.number(ChatMedia.selectAllCap)}': '\${Formatters.number(ChatMedia.selectAllCap)} terbaru dipilih',
     'Send': 'Kirim',
     'Send album in Telegram': 'Kirim album di Telegram',
-    'Sending \$count to \$to…': 'Mengirim \$count ke \$to…',
-    'Set up \${AppPlatform.unlockMethods} on \${AppPlatform.thisDevice} to use Private.': 'Siapkan \${AppPlatform.unlockMethods} di \${AppPlatform.thisDevice} untuk menggunakan Pribadi.',
-    'Set up a screen lock on \${AppPlatform.thisDevice} first, then try again.': 'Siapkan kunci layar di \${AppPlatform.thisDevice} terlebih dahulu, lalu coba lagi.',
     'Settings': 'Pengaturan',
     'Share': 'Bagikan',
     'Show files as a grid': 'Tampilkan berkas sebagai grid',
@@ -294,7 +239,6 @@ final class AppStrings {
     'Show in Windows "Send to" menu': 'Tampilkan di menu "Send to" Windows',
     'Show in Windows Send to menu': 'Tampilkan di menu Send to Windows',
     'Show Recent on Home': 'Tampilkan Terbaru di Beranda',
-    'Show the drive in \$where': 'Tampilkan drive di \$where',
     'Show the drive in other apps': 'Tampilkan drive di aplikasi lain',
     'Show them': 'Tampilkan',
     'Sign in with a QR code instead': 'Masuk dengan kode QR sebagai gantinya',
@@ -305,7 +249,6 @@ final class AppStrings {
     'Small copies first on mobile data': 'Salinan kecil terlebih dahulu pada data seluler',
     'Source code': 'Kode sumber',
     'Space': 'Ruang',
-    'Space on \${AppPlatform.thisDevice}': 'Ruang di \${AppPlatform.thisDevice}',
     'Star': 'Favorit',
     'Starred': 'Favorit',
     'Start over': 'Mulai lagi',
@@ -319,14 +262,12 @@ final class AppStrings {
     'System': 'Sistem',
     'Telegram deletes an account that hasn\'t been used for this long, ': 'Telegram menghapus akun yang tidak digunakan selama ini, ',
     'Telegram ended your session on ': 'Telegram mengakhiri sesi Anda pada ',
-    'Telegram isn\'t installed on \${AppPlatform.thisDevice}.': 'Telegram tidak terpasang di \${AppPlatform.thisDevice}.',
     'Telegram isn\'t installed on this device.': 'Telegram tidak terpasang di perangkat ini.',
     'The check-up didn\'t finish. Check again in a moment.': 'Pemeriksaan belum selesai. Periksa lagi sebentar.',
     'The code refreshes by itself.': 'Kode diperbarui dengan sendirinya.',
     'The private channel that holds your files': 'Kanal pribadi yang menyimpan berkas Anda',
     'Theme': 'Tema',
     'There are no files in here yet.': 'Belum ada berkas di sini.',
-    'These changes are on \${AppPlatform.thisDevice}. They go to Telegram in the order you ': 'Perubahan ini ada di \${AppPlatform.thisDevice}. Perubahan dikirim ke Telegram sesuai urutan Anda ',
     'These show only here, on every phone signed in. ': 'Ini hanya tampil di sini, di setiap ponsel yang telah masuk. ',
     'This album is empty.': 'Album ini kosong.',
     'This computer doesn\'t go to sleep on its own while files go up or come down. ': 'Komputer ini tidak tidur otomatis saat berkas diunggah atau diunduh. ',
@@ -345,16 +286,14 @@ final class AppStrings {
     'Unlock': 'Buka kunci',
     'Update & restart': 'Perbarui & mulai ulang',
     'Update available': 'Pembaruan tersedia',
-    'Update available: v\${release.version}': 'Pembaruan tersedia: v\${release.version}',
     'Update check failed': 'Pemeriksaan pembaruan gagal',
     'Upload': 'Unggah',
     'Upload an album': 'Unggah album',
     'Upload files': 'Unggah berkas',
     'Upload folder': 'Unggah folder',
-    'Upload from \${widget.name}': 'Unggah dari \${widget.name}',
     'Uploads and downloads of 200 MB or more pause on mobile data and ': 'Unggahan dan unduhan 200 MB atau lebih dijeda pada data seluler dan ',
     'Uploads under way stop where they are and carry on when backup ': 'Unggahan yang berjalan berhenti di tempatnya dan berlanjut saat pencadangan ',
-    'Upstream Telegrive on GitHub': 'Telegrive hulu di GitHub',
+    'Upstream Telegrive on GitHub': 'Telegrive upstream di GitHub',
     'Use a different number': 'Gunakan nomor lain',
     'Use a proxy': 'Gunakan proksi',
     'Use data': 'Gunakan data',
@@ -364,10 +303,8 @@ final class AppStrings {
     'Use your fingerprint, face or screen lock to open it.': 'Gunakan sidik jari, wajah, atau kunci layar untuk membukanya.',
     'Verifying update…': 'Memverifikasi pembaruan…',
     'Version': 'Versi',
-    'Version \$currentVersion is the latest · Tap to check again': 'Versi \$currentVersion adalah yang terbaru · Ketuk untuk memeriksa lagi',
     'Videos': 'Video',
     'Waiting changes': 'Perubahan tertunda',
-    'Waiting for Telegram · \${Formatters.countdown(left)}': 'Menunggu Telegram · \${Formatters.countdown(left)}',
     'What to upload': 'Yang akan diunggah',
     'What Yahya Drive is built with': 'Teknologi yang digunakan Yahya Drive',
     'What\'s new in each release': 'Yang baru di setiap rilis',
@@ -376,8 +313,6 @@ final class AppStrings {
     'Windows lets files of 50 MB at most through a drive letter. Changing that asks for your permission.': 'Windows hanya mengizinkan berkas maksimal 50 MB melalui huruf drive. Mengubahnya memerlukan izin Anda.',
     'Wrong account? Use another': 'Akun salah? Gunakan akun lain',
     'Wrong number? Change it': 'Nomor salah? Ubah',
-    'Yahya Drive can stay in the \${AppPlatform.tray} with its window closed, syncing your ': 'Yahya Drive dapat tetap berada di \${AppPlatform.tray} meski jendelanya ditutup, menyinkronkan ',
-    'Yahya Drive can\'t read \${picked.name}.': 'Yahya Drive tidak dapat membaca \${picked.name}.',
     'Yahya Drive can\'t read this folder.': 'Yahya Drive tidak dapat membaca folder ini.',
     'Yahya Drive copies your photos and videos to your drive in full ': 'Yahya Drive menyalin foto dan video Anda ke drive secara utuh ',
     'Yahya Drive couldn\'t delete it. Delete it in your files app.': 'Yahya Drive tidak dapat menghapusnya. Hapuslah di aplikasi berkas Anda.',
@@ -386,19 +321,303 @@ final class AppStrings {
     'Yahya Drive needs access to your photos to upload an album.': 'Yahya Drive memerlukan akses ke foto Anda untuk mengunggah album.',
     'Yahya Drive stores everything in a private channel on your ': 'Yahya Drive menyimpan semuanya dalam kanal pribadi di ',
     'Yes': 'Ya',
-    'You\'re on mobile data': 'Anda menggunakan data seluler',
-    'You\'re on mobile data. This uses \${Formatters.bytes(bytes)} of it.': 'Anda menggunakan data seluler. Ini memakai \${Formatters.bytes(bytes)}.',
     'Your account has an extra password. Enter it to finish signing in.': 'Akun Anda memiliki kata sandi tambahan. Masukkan untuk menyelesaikan proses masuk.',
     'Your drive goes with it.': 'Drive Anda mengikuti akun tersebut.',
     'Your files, kept in your own Telegram.': 'Berkas Anda, tersimpan di Telegram Anda sendiri.',
+    // v1.4.0 UI strings
+    'Design style': 'Gaya desain',
+    'Default': 'Bawaan',
+    'IBM Carbon': 'IBM Carbon',
+    'Linear': 'Linear',
+    'Cal.com': 'Cal.com',
+    'Keyboard shortcuts': 'Pintasan papan ketik',
+    'View shortcuts for navigation and file actions': 'Lihat pintasan untuk navigasi dan aksi berkas',
+    'Navigation': 'Navigasi',
+    'File actions': 'Aksi berkas',
+    'Toggle list or grid view': 'Ubah tampilan daftar atau kotak',
+    'Open Settings': 'Buka Pengaturan',
+    'Upload files (active folder)': 'Unggah berkas (folder aktif)',
+    'Upload folder (active folder)': 'Unggah folder (folder aktif)',
+    'Download selected': 'Unduh yang dipilih',
+    'Go up one folder': 'Naik satu folder',
+    'Clear selection / Close dialog': 'Batalkan pilihan / Tutup dialog',
   };
+
+  static final List<(RegExp, String Function(RegExpMatch))> _indonesianPatterns = [
+    (
+      RegExp(r'^ · (.+) of (.+)$'),
+      (m) => ' · ${m[1]} dari ${m[2]}',
+    ),
+    (
+      RegExp(r'^"(.+)" marked as finished$'),
+      (m) => '"${m[1]}" ditandai selesai',
+    ),
+    (
+      RegExp(r'^"(.+)" changed on another device, so your (.+) was skipped\.$'),
+      (m) => '"${m[1]}" berubah di perangkat lain, sehingga ${m[2]} Anda dilewati.',
+    ),
+    (
+      RegExp(r'^"(.+)" is already in (.+)$'),
+      (m) => '"${m[1]}" sudah ada di ${m[2]}',
+    ),
+    (
+      RegExp(r'^"(.+)" has no files to upload\.$'),
+      (m) => '"${m[1]}" tidak memiliki berkas untuk diunggah.',
+    ),
+    (
+      RegExp(r'^(.+) in your drive$'),
+      (m) => '${m[1]} di drive Anda',
+    ),
+    (
+      RegExp(r'^(.+) of these $'),
+      (m) => '${m[1]} di antaranya ',
+    ),
+    (
+      RegExp(r'^(.+) of these$'),
+      (m) => '${m[1]} di antaranya',
+    ),
+    (
+      RegExp(r'^(.+) of $'),
+      (m) => '${m[1]} dari ',
+    ),
+    (
+      RegExp(r'^(.+) of (.+)$'),
+      (m) => '${m[1]} dari ${m[2]}',
+    ),
+    (
+      RegExp(r'^(.+) is already on the list\.$'),
+      (m) => '${m[1]} sudah ada dalam daftar.',
+    ),
+    (
+      RegExp(r'^(.+) uses (.+) of your data\. $'),
+      (m) => '${m[1]} menggunakan ${m[2]} dari kuota data Anda. ',
+    ),
+    (
+      RegExp(r'^(.+) downloads a file before opening it, so a big video plays sooner in $'),
+      (m) => '${m[1]} mengunduh berkas sebelum membukanya, sehingga video besar lebih cepat diputar di ',
+    ),
+    (
+      RegExp(r'^Also delete from (.+)$'),
+      (m) => 'Hapus juga dari ${m[1]}',
+    ),
+    (
+      RegExp(r'^and (.+) more$'),
+      (m) => 'dan ${m[1]} lagi',
+    ),
+    (
+      RegExp(r'^Ask for (.+) to open Yahya Drive$'),
+      (m) => 'Minta ${m[1]} untuk membuka Yahya Drive',
+    ),
+    (
+      RegExp(r'^Automatically mount the drive in (.+) whenever Yahya Drive opens\.$'),
+      (m) => 'Pasang drive di ${m[1]} secara otomatis setiap Yahya Drive dibuka.',
+    ),
+    (
+      RegExp(r'^Cancelled (.+)$'),
+      (m) => 'Dibatalkan ${m[1]}',
+    ),
+    (
+      RegExp(r'^Confirm in Telegram on (.+)$'),
+      (m) => 'Konfirmasi di Telegram pada ${m[1]}',
+    ),
+    (
+      RegExp(r"^Couldn't check: (.+)$"),
+      (m) => 'Tidak dapat memeriksa: ${m[1]}',
+    ),
+    (
+      RegExp(r"^Couldn't delete them: (.+)$"),
+      (m) => 'Tidak dapat menghapusnya: ${m[1]}',
+    ),
+    (
+      RegExp(r"^Couldn't finish\. (.+)$"),
+      (m) => 'Tidak dapat menyelesaikan. ${m[1]}',
+    ),
+    (
+      RegExp('^Couldn\'t move "(.+)" to the top of Albums: (.+)\$'),
+      (m) => 'Tidak dapat memindahkan "${m[1]}" ke atas Album: ${m[2]}',
+    ),
+    (
+      RegExp('^Couldn\'t read "(.+)" on (.+)\\.\$'),
+      (m) => '"${m[1]}" tidak dapat dibaca di ${m[2]}.',
+    ),
+    (
+      RegExp(r"^Couldn't switch drive letter: (.+)$"),
+      (m) => 'Huruf drive tidak dapat diubah: ${m[1]}',
+    ),
+    (
+      RegExp('^Couldn\'t upload "(.+)": (.+)\$'),
+      (m) => '"${m[1]}" tidak dapat diunggah: ${m[2]}',
+    ),
+    (
+      RegExp(r'^Current version: v(.+)$'),
+      (m) => 'Versi saat ini: v${m[1]}',
+    ),
+    (
+      RegExp(r'^Download failed: (.+)$'),
+      (m) => 'Unduhan gagal: ${m[1]}',
+    ),
+    (
+      RegExp(r'^Downloading Yahya Drive v(.+)…$'),
+      (m) => 'Mengunduh Yahya Drive v${m[1]}…',
+    ),
+    (
+      RegExp(r'^Downloading v(.+)…$'),
+      (m) => 'Mengunduh v${m[1]}…',
+    ),
+    (
+      RegExp(r'^Every file, onto (.+)$'),
+      (m) => 'Semua berkas, ke ${m[1]}',
+    ),
+    (
+      RegExp(r'^Fewer transfers at once, a smaller image cache and plain previews\.(.*)$'),
+      (m) => 'Lebih sedikit transfer sekaligus, cache gambar lebih kecil, dan pratinjau sederhana.${m[1]}',
+    ),
+    (
+      RegExp(r'^Folders and files that open only with (.+)$'),
+      (m) => 'Folder dan berkas yang hanya terbuka dengan ${m[1]}',
+    ),
+    (
+      RegExp(r'^Getting "(.+)" ready$'),
+      (m) => 'Menyiapkan "${m[1]}"',
+    ),
+    (
+      RegExp(r'^In (.+)$'),
+      (m) => 'Di ${m[1]}',
+    ),
+    (
+      RegExp(r'^It goes up as a folder in (.+) and an album in Photos\.$'),
+      (m) => 'Berkas tersebut diunggah sebagai folder di ${m[1]} dan album di Foto.',
+    ),
+    (
+      RegExp(r'^Keep "(.+)" on (.+)\?$'),
+      (m) => 'Simpan "${m[1]}" di ${m[2]}?',
+    ),
+    (
+      RegExp(r'^Move (.+) to Trash\?$'),
+      (m) => 'Pindahkan ${m[1]} ke Tempat Sampah?',
+    ),
+    (
+      RegExp(r'^No app on (.+) can play this\. Install a video player, or download it first\.$'),
+      (m) => 'Tidak ada aplikasi di ${m[1]} yang dapat memutarnya. Pasang pemutar video atau unduh terlebih dahulu.',
+    ),
+    (
+      RegExp(r'^No forwarded file has "(.+)" in its name\.$'),
+      (m) => 'Tidak ada berkas diteruskan yang namanya mengandung "${m[1]}".',
+    ),
+    (
+      RegExp(r'^Nothing to paste\. Copy files in (.+), then paste here to upload\.$'),
+      (m) => 'Tidak ada yang ditempel. Salin berkas di ${m[1]}, lalu tempel di sini untuk mengunggahnya.',
+    ),
+    (
+      RegExp(r'^Nothing to paste\. Copy files in (.+), then paste them here to upload them\.$'),
+      (m) => 'Tidak ada yang ditempel. Salin berkas di ${m[1]}, lalu tempel di sini untuk mengunggahnya.',
+    ),
+    (
+      RegExp(r'^Only the first (.+) files are checked\.$'),
+      (m) => 'Hanya ${m[1]} berkas pertama yang diperiksa.',
+    ),
+    (
+      RegExp(r'^Open in (.+)$'),
+      (m) => 'Buka di ${m[1]}',
+    ),
+    (
+      RegExp(r'^Photos and videos to (.+)$'),
+      (m) => 'Foto dan video ke ${m[1]}',
+    ),
+    (
+      RegExp(r'^Photos go to Files › (.+), in a folder for each year, and show in Photos\. $'),
+      (m) => 'Foto masuk ke Berkas › ${m[1]}, dalam folder per tahun, dan tampil di Foto. ',
+    ),
+    (
+      RegExp(r'^Reading "(.+)"…$'),
+      (m) => 'Membaca "${m[1]}"…',
+    ),
+    (
+      RegExp(r'^Resumed from (.+)$'),
+      (m) => 'Dilanjutkan dari ${m[1]}',
+    ),
+    (
+      RegExp(r'^Select (.+)$'),
+      (m) => 'Pilih ${m[1]}',
+    ),
+    (
+      RegExp(r'^Selected the newest (.+)$'),
+      (m) => '${m[1]} terbaru dipilih',
+    ),
+    (
+      RegExp(r'^Sending (.+) to (.+)…$'),
+      (m) => 'Mengirim ${m[1]} ke ${m[2]}…',
+    ),
+    (
+      RegExp(r'^Set up (.+) on (.+) to use Private\.$'),
+      (m) => 'Siapkan ${m[1]} di ${m[2]} untuk menggunakan Pribadi.',
+    ),
+    (
+      RegExp(r'^Set up a screen lock on (.+) first, then try again\.$'),
+      (m) => 'Siapkan kunci layar di ${m[1]} terlebih dahulu, lalu coba lagi.',
+    ),
+    (
+      RegExp(r'^Show the drive in (.+)$'),
+      (m) => 'Tampilkan drive di ${m[1]}',
+    ),
+    (
+      RegExp(r'^Space on (.+)$'),
+      (m) => 'Ruang di ${m[1]}',
+    ),
+    (
+      RegExp(r"^Telegram isn't installed on (.+)\.$"),
+      (m) => 'Telegram tidak terpasang di ${m[1]}.',
+    ),
+    (
+      RegExp(r'^These changes are on (.+)\. They go to Telegram in the order you $'),
+      (m) => 'Perubahan ini ada di ${m[1]}. Perubahan dikirim ke Telegram sesuai urutan Anda ',
+    ),
+    (
+      RegExp(r'^Update available: v(.+)$'),
+      (m) => 'Pembaruan tersedia: v${m[1]}',
+    ),
+    (
+      RegExp(r'^Upload from (.+)$'),
+      (m) => 'Unggah dari ${m[1]}',
+    ),
+    (
+      RegExp(r'^Version (.+) is the latest · Tap to check again$'),
+      (m) => 'Versi ${m[1]} adalah yang terbaru · Ketuk untuk memeriksa lagi',
+    ),
+    (
+      RegExp(r'^Waiting for Telegram · (.+)$'),
+      (m) => 'Menunggu Telegram · ${m[1]}',
+    ),
+    (
+      RegExp(r'^Yahya Drive can stay in the (.+) with its window closed, syncing your $'),
+      (m) => 'Yahya Drive dapat tetap berada di ${m[1]} meski jendelanya ditutup, menyinkronkan ',
+    ),
+    (
+      RegExp(r"^Yahya Drive can't read (.+)\.$"),
+      (m) => 'Yahya Drive tidak dapat membaca ${m[1]}.',
+    ),
+    (
+      RegExp(r"^You're on mobile data\. This uses (.+) of it\.$"),
+      (m) => 'Anda menggunakan data seluler. Ini memakai ${m[1]}.',
+    ),
+  ];
+
+  static String _translateId(String source) {
+    final exact = indonesianStrings[source];
+    if (exact != null) return exact;
+    for (final (pattern, format) in _indonesianPatterns) {
+      final match = pattern.firstMatch(source);
+      if (match != null) return format(match);
+    }
+    return source;
+  }
 
   /// The active locale, mirrored here so code outside the widget tree
   /// (window titles, menu bars) can translate too.
   static Locale current = english;
 
   /// Translation without a [BuildContext].
-  static String t(String source) => current.languageCode == 'id' ? (indonesianStrings[source] ?? source) : source;
+  static String t(String source) => current.languageCode == 'id' ? _translateId(source) : source;
 
   static AppStrings of(BuildContext context) =>
       Localizations.of<AppStrings>(context, AppStrings) ?? AppStrings(english);
@@ -408,7 +627,7 @@ final class AppStrings {
   const AppStrings(this.locale);
 
   String translate(String source) =>
-      locale.languageCode == 'id' ? (indonesianStrings[source] ?? source) : source;
+      locale.languageCode == 'id' ? _translateId(source) : source;
 }
 
 class AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

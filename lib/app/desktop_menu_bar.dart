@@ -39,7 +39,7 @@ class DesktopMenuBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!AppPlatform.isDesktop || !Platform.isMacOS) return child;
+    if (!AppPlatform.isDesktop) return child;
     final open = ref.watch(appPhaseProvider) == AppPhase.ready;
     final viewMode = ref.watch(browsePreferencesProvider.select((b) => b.viewMode));
     final version = ref.watch(appVersionProvider).value ?? '';
@@ -56,6 +56,43 @@ class DesktopMenuBar extends ConsumerWidget {
       DesktopNavigation.go(context, ref, place);
     });
     String? folder(BuildContext context) => DesktopNavigation.openFolder(GoRouter.of(context));
+
+    if (!Platform.isMacOS) {
+      if (!open) return child;
+      bool typing() =>
+          primaryFocus?.context?.findAncestorStateOfType<EditableTextState>() != null;
+      return CallbackShortcuts(
+        bindings: {
+          for (final (index, p) in DesktopNavigation.places.indexed)
+            DesktopInput.command(LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + index)):
+                () => place(p)?.call(),
+          DesktopInput.command(LogicalKeyboardKey.comma): () =>
+              place(DesktopNavigation.settings)?.call(),
+          DesktopInput.command(LogicalKeyboardKey.keyO): () => whenOpen(
+            (ctx) => unawaited(FileActions.upload(ctx, ref, folderId: folder(ctx))),
+          )?.call(),
+          DesktopInput.command(LogicalKeyboardKey.keyO, shift: true): () => whenOpen(
+            (ctx) => unawaited(PhoneFolderUpload.start(ctx, ref, folderId: folder(ctx))),
+          )?.call(),
+          DesktopInput.command(LogicalKeyboardKey.keyG, shift: true): () =>
+              ref.read(browsePreferencesProvider.notifier).toggleViewMode(),
+          DesktopInput.command(LogicalKeyboardKey.keyF): () => whenOpen((ctx) {
+            if (!_invoke(const FindIntent())) {
+              DesktopNavigation.go(ctx, ref, DesktopNavigation.search);
+            }
+          })?.call(),
+          DesktopInput.command(LogicalKeyboardKey.keyR): () =>
+              ref.read(driveSyncProvider.notifier).refresh(),
+          const SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true): () {
+            if (!typing()) _back();
+          },
+          DesktopInput.command(LogicalKeyboardKey.bracketLeft): () {
+            if (!typing()) _back();
+          },
+        },
+        child: child,
+      );
+    }
     final localeContext = rootNavigatorKey.currentContext;
     String navLabel(String source) => localeContext?.tr(source) ?? source;
 

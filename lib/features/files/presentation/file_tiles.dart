@@ -432,7 +432,7 @@ class _Selectable extends StatelessWidget {
               height: size,
               decoration: BoxDecoration(
                 color: colors.accent,
-                borderRadius: BorderRadius.circular(Radii.thumb),
+                borderRadius: BorderRadius.circular(context.radii.thumb),
               ),
               child: Icon(
                 Icons.check_rounded,
@@ -503,15 +503,16 @@ class FileGridCard extends ConsumerWidget {
         (copies) => copies.value?.containsKey(file.id) ?? false,
       ),
     );
+    final controlRadius = context.radii.control;
     return _Tint(
       on: highlighted,
-      radius: Radii.control,
+      radius: controlRadius,
       child: InkWell(
         onTap: onTap,
         onLongPress: onLongPress,
         // A right-click opens the item or selection context menu at the pointer.
         onSecondaryTap: onContextMenu ?? (selecting ? null : onMore),
-        borderRadius: BorderRadius.circular(Radii.control),
+        borderRadius: BorderRadius.circular(controlRadius),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -522,12 +523,12 @@ class FileGridCard extends ConsumerWidget {
                   FileThumbnail(
                     file: file,
                     expand: true,
-                    radius: Radii.control,
+                    radius: controlRadius,
                   ),
                   if (selected)
                     DecoratedBox(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Radii.control),
+                        borderRadius: BorderRadius.circular(controlRadius),
                         border: Border.all(color: colors.accent, width: 3),
                       ),
                     ),
@@ -638,10 +639,11 @@ class FolderGridCard extends ConsumerWidget {
         (pins) => pins.value?.contains(folder.id) ?? false,
       ),
     );
+    final controlRadius = context.radii.control;
     return Material(
       color: selected ? colors.accentSoft : colors.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(Radii.control),
+        borderRadius: BorderRadius.circular(controlRadius),
         side: BorderSide(color: selected ? colors.accent : colors.line),
       ),
       child: InkWell(
@@ -650,7 +652,7 @@ class FolderGridCard extends ConsumerWidget {
         // A right-click opens the item or selection context menu at the pointer.
         onSecondaryTap: onContextMenu ?? (selecting ? null : onMore),
         customBorder: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Radii.control),
+          borderRadius: BorderRadius.circular(controlRadius),
         ),
         child: Padding(
           padding: const EdgeInsets.only(left: Space.m),
@@ -740,7 +742,7 @@ class FileColumnsHeader extends StatelessWidget {
       );
       return InkWell(
         onTap: () => onSort(field),
-        borderRadius: BorderRadius.circular(Radii.thumb),
+        borderRadius: BorderRadius.circular(context.radii.thumb),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: Space.s),
           child: Row(
