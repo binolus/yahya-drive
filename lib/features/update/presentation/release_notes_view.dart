@@ -311,7 +311,7 @@ Future<void> showChangelogDialog(
               height: 36,
               decoration: BoxDecoration(
                 color: colors.accentSoft,
-                borderRadius: BorderRadius.circular(Radii.control),
+                borderRadius: BorderRadius.circular(context.radii.control),
               ),
               child: Icon(Icons.history_rounded, size: 20, color: colors.accent),
             ),
@@ -323,7 +323,8 @@ Future<void> showChangelogDialog(
                 children: [
                   Text(context.tr('Changelog'), style: text.titleMedium),
                   SizedBox(height: 2),
-                  Text('Current version: v$currentVersion',
+                  Text(
+                    context.tr('Current version: v$currentVersion'),
                     style: text.bodySmall?.copyWith(color: colors.text2),
                   ),
                 ],
@@ -337,11 +338,11 @@ Future<void> showChangelogDialog(
             width: double.infinity,
             decoration: BoxDecoration(
               color: colors.bg,
-              borderRadius: BorderRadius.circular(Radii.card),
+              borderRadius: BorderRadius.circular(context.radii.card),
               border: Border.all(color: colors.line),
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(Radii.card),
+              borderRadius: BorderRadius.circular(context.radii.card),
               child: FutureBuilder<String>(
                 future: future,
                 builder: (context, snapshot) {

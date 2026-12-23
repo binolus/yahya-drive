@@ -78,6 +78,18 @@ void main() {
     expect(id.translate('Downloading v1.4.0…'), 'Mengunduh v1.4.0…');
     expect(id.translate('Update available: v1.4.0'), 'Pembaruan tersedia: v1.4.0');
     expect(id.translate('Current version: v1.4.0'), 'Versi saat ini: v1.4.0');
+    expect(id.translate('Applying v1.4.1'), 'Menerapkan v1.4.1');
+    expect(id.translate('3 of 10'), '3 dari 10');
+    expect(id.translate('12 MB of 50 MB'), '12 MB dari 50 MB');
+    expect(
+      id.translate("You're on mobile data. This uses 12 MB of it."),
+      'Anda menggunakan data seluler. Ini memakai 12 MB.',
+    );
+    expect(
+      id.translate('Couldn\'t move "Vacation" to the top of Albums: offline'),
+      'Tidak dapat memindahkan "Vacation" ke atas Album: offline',
+    );
+    expect(id.translate('A list of things'), 'A list of things');
     expect(AppStrings(AppStrings.english).translate('Home'), 'Home');
     expect(id.translate('a string never seen'), 'a string never seen');
     for (final entry in AppStrings.indonesianStrings.entries) {
@@ -107,6 +119,12 @@ void main() {
         (d.colorScheme.primary.computeLuminance() - d.colorScheme.onPrimary.computeLuminance()).abs(),
         greaterThan(0.4),
       );
+      // Cal.com monochrome preset must not leak hardcoded blue into container/inverse tokens.
+      if (preset == DesignPreset.cal) {
+        expect(l.colorScheme.onPrimaryContainer, isNot(const Color(0xFF12307F)));
+        expect(l.colorScheme.inversePrimary, isNot(const Color(0xFF8FA9FF)));
+        expect(d.colorScheme.inversePrimary, isNot(const Color(0xFF2356E0)));
+      }
     }
   });
 }

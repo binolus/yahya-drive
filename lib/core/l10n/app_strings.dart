@@ -381,10 +381,6 @@ final class AppStrings {
       (m) => '${m[1]} dari ',
     ),
     (
-      RegExp(r'^(.+) of (.+)$'),
-      (m) => '${m[1]} dari ${m[2]}',
-    ),
-    (
       RegExp(r'^(.+) is already on the list\.$'),
       (m) => '${m[1]} sudah ada dalam daftar.',
     ),
@@ -597,8 +593,18 @@ final class AppStrings {
       (m) => 'Yahya Drive tidak dapat membaca ${m[1]}.',
     ),
     (
+      RegExp(r'^Applying v(.+)$'),
+      (m) => 'Menerapkan v${m[1]}',
+    ),
+    (
       RegExp(r"^You're on mobile data\. This uses (.+) of it\.$"),
       (m) => 'Anda menggunakan data seluler. Ini memakai ${m[1]}.',
+    ),
+    // Kept last and narrowed to numeric/size counters so it never intercepts
+    // full English sentences that happen to contain "of".
+    (
+      RegExp(r'^(\d[\d.,]*(?:\s*[A-Za-z%]+)?)\s+of\s+(\d[\d.,]*(?:\s*[A-Za-z%]+)?)$'),
+      (m) => '${m[1]} dari ${m[2]}',
     ),
   ];
 

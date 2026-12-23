@@ -216,7 +216,7 @@ class _AlbumPicker extends ConsumerWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: context.colors.surface2,
-                    borderRadius: BorderRadius.circular(Radii.thumb),
+                    borderRadius: BorderRadius.circular(context.radii.thumb),
                   ),
                   child: Icon(Icons.add_rounded, color: context.colors.text2),
                 ),
@@ -262,7 +262,9 @@ class AlbumCover extends ConsumerWidget {
     final coverId = album?.coverFileId;
     final file = cover ??
         (coverId == null ? null : ref.watch(fileInfoProvider(coverId)).value);
-    final radius = BorderRadius.circular(size != null && size! < 64 ? Radii.thumb : Radii.card);
+    final radius = BorderRadius.circular(
+      size != null && size! < 64 ? context.radii.thumb : context.radii.card,
+    );
     final child = file == null
         ? DecoratedBox(
             decoration: BoxDecoration(color: context.colors.surface2, borderRadius: radius),

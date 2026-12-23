@@ -299,13 +299,13 @@ class _SliverGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    const radius = Radius.circular(Radii.card);
+    final radius = Radius.circular(context.radii.card);
     return SliverPadding(
       padding: const EdgeInsets.symmetric(horizontal: Space.l),
       sliver: DecoratedSliver(
         decoration: BoxDecoration(
           color: colors.surface,
-          borderRadius: const BorderRadius.all(radius),
+          borderRadius: BorderRadius.all(radius),
         ),
         sliver: SliverList.separated(
           itemCount: count,

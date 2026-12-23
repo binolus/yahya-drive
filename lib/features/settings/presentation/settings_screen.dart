@@ -211,7 +211,7 @@ class SettingsScreen extends ConsumerWidget {
               ),
               ListTile(
                 title: Text(context.tr('Download everything')),
-                subtitle: Text('Every file, onto ${AppPlatform.thisDevice}'),
+                subtitle: Text(context.tr('Every file, onto ${AppPlatform.thisDevice}')),
                 trailing: Icon(Icons.download_rounded, size: 20, color: colors.text3),
                 onTap: summary == null || summary.fileCount == 0
                     ? null
@@ -484,7 +484,7 @@ class SettingsScreen extends ConsumerWidget {
               if (AppPlatform.canLock) ...[
                 SwitchListTile(
                   title: Text(context.tr('App lock')),
-                  subtitle: Text('Ask for ${AppPlatform.unlockMethods} to open Yahya Drive'),
+                  subtitle: Text(context.tr('Ask for ${AppPlatform.unlockMethods} to open Yahya Drive')),
                   value: lock.enabled,
                   onChanged: (on) async {
                     final done = await ref.read(appLockProvider.notifier).setEnabled(on);
@@ -515,7 +515,9 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ListTile(
                   title: Text(context.tr('Private')),
-                  subtitle: Text('Folders and files that open only with ${AppPlatform.unlockMethods}'),
+                  subtitle: Text(
+                    context.tr('Folders and files that open only with ${AppPlatform.unlockMethods}'),
+                  ),
                   trailing: Icon(Icons.chevron_right_rounded, color: colors.text3),
                   onTap: () => context.push('/private'),
                 ),
@@ -667,7 +669,10 @@ class SettingsScreen extends ConsumerWidget {
               if (AppPlatform.isMobile)
                 SwitchListTile(
                   title: Text(context.tr('Save memory')),
-                  subtitle: Text('Fewer transfers at once, a smaller image cache and plain previews.$memoryReason',
+                  subtitle: Text(
+                    context.tr(
+                      'Fewer transfers at once, a smaller image cache and plain previews.$memoryReason',
+                    ),
                     style: context.text.bodySmall?.copyWith(fontFeatures: tabularFigures),
                   ),
                   value: saveMemory,
@@ -684,7 +689,7 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () => context.push('/offline'),
               ),
               ListTile(
-                title: Text('Space on ${AppPlatform.thisDevice}'),
+                title: Text(context.tr('Space on ${AppPlatform.thisDevice}')),
                 subtitle: Text(switch (cache) {
                   AsyncData(:final value) =>
                     '${Formatters.bytes(value)} · What Yahya Drive keeps on ${AppPlatform.thisDevice}',

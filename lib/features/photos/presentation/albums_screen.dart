@@ -113,7 +113,7 @@ class _AlbumCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(Radii.card),
+      borderRadius: BorderRadius.circular(context.radii.card),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

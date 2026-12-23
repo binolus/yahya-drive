@@ -61,34 +61,51 @@ class DesktopMenuBar extends ConsumerWidget {
       if (!open) return child;
       bool typing() =>
           primaryFocus?.context?.findAncestorStateOfType<EditableTextState>() != null;
+      bool hasPopup() {
+        if (ref.read(popupRoutesProvider).top != null) return true;
+        final focusCtx = primaryFocus?.context;
+        return focusCtx != null && focusCtx.mounted && ModalRoute.of(focusCtx) is PopupRoute;
+      }
+      VoidCallback guard(VoidCallback action) => () {
+        if (!hasPopup()) action();
+      };
       return CallbackShortcuts(
         bindings: {
           for (final (index, p) in DesktopNavigation.places.indexed)
             DesktopInput.command(LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + index)):
-                () => place(p)?.call(),
-          DesktopInput.command(LogicalKeyboardKey.comma): () =>
-              place(DesktopNavigation.settings)?.call(),
-          DesktopInput.command(LogicalKeyboardKey.keyO): () => whenOpen(
-            (ctx) => unawaited(FileActions.upload(ctx, ref, folderId: folder(ctx))),
-          )?.call(),
-          DesktopInput.command(LogicalKeyboardKey.keyO, shift: true): () => whenOpen(
-            (ctx) => unawaited(PhoneFolderUpload.start(ctx, ref, folderId: folder(ctx))),
-          )?.call(),
-          DesktopInput.command(LogicalKeyboardKey.keyG, shift: true): () =>
-              ref.read(browsePreferencesProvider.notifier).toggleViewMode(),
-          DesktopInput.command(LogicalKeyboardKey.keyF): () => whenOpen((ctx) {
-            if (!_invoke(const FindIntent())) {
-              DesktopNavigation.go(ctx, ref, DesktopNavigation.search);
-            }
-          })?.call(),
-          DesktopInput.command(LogicalKeyboardKey.keyR): () =>
-              ref.read(driveSyncProvider.notifier).refresh(),
-          const SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true): () {
+                guard(() => place(p)?.call()),
+          DesktopInput.command(LogicalKeyboardKey.comma): guard(
+            () => place(DesktopNavigation.settings)?.call(),
+          ),
+          DesktopInput.command(LogicalKeyboardKey.keyO): guard(
+            () => whenOpen(
+              (ctx) => unawaited(FileActions.upload(ctx, ref, folderId: folder(ctx))),
+            )?.call(),
+          ),
+          DesktopInput.command(LogicalKeyboardKey.keyO, shift: true): guard(
+            () => whenOpen(
+              (ctx) => unawaited(PhoneFolderUpload.start(ctx, ref, folderId: folder(ctx))),
+            )?.call(),
+          ),
+          DesktopInput.command(LogicalKeyboardKey.keyG, shift: true): guard(
+            () => ref.read(browsePreferencesProvider.notifier).toggleViewMode(),
+          ),
+          DesktopInput.command(LogicalKeyboardKey.keyF): guard(
+            () => whenOpen((ctx) {
+              if (!_invoke(const FindIntent())) {
+                DesktopNavigation.go(ctx, ref, DesktopNavigation.search);
+              }
+            })?.call(),
+          ),
+          DesktopInput.command(LogicalKeyboardKey.keyR): guard(
+            () => ref.read(driveSyncProvider.notifier).refresh(),
+          ),
+          const SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true): guard(() {
             if (!typing()) _back();
-          },
-          DesktopInput.command(LogicalKeyboardKey.bracketLeft): () {
+          }),
+          DesktopInput.command(LogicalKeyboardKey.bracketLeft): guard(() {
             if (!typing()) _back();
-          },
+          }),
         },
         child: child,
       );

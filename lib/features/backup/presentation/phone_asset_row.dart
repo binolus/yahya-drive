@@ -51,7 +51,7 @@ class PhoneAssetRow extends ConsumerWidget {
           children: [
             if (thumbnail != null)
               ClipRRect(
-                borderRadius: BorderRadius.circular(Radii.thumb),
+                borderRadius: BorderRadius.circular(context.radii.thumb),
                 child: Image.memory(
                   thumbnail,
                   width: 44,

@@ -358,10 +358,10 @@ class _ShareSheetState extends ConsumerState<_ShareSheet> {
               const SizedBox(height: Space.m),
               Material(
                 color: colors.surface2,
-                borderRadius: BorderRadius.circular(Radii.control),
+                borderRadius: BorderRadius.circular(context.radii.control),
                 child: ListTile(
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(Radii.control),
+                    borderRadius: BorderRadius.circular(context.radii.control),
                   ),
                   leading: Icon(Icons.folder_outlined, color: colors.text2),
                   title: AnimatedSwitcher(

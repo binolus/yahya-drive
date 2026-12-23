@@ -1272,7 +1272,7 @@ class _Breadcrumbs extends StatelessWidget {
           final isLast = index == entries.length - 1;
           return Center(
             child: InkWell(
-              borderRadius: BorderRadius.circular(Radii.thumb),
+              borderRadius: BorderRadius.circular(context.radii.thumb),
               onTap: isLast ? null : () => context.go(location),
               child: Padding(
                 padding: const EdgeInsets.symmetric(

@@ -131,7 +131,7 @@ class _ChangeRow extends ConsumerWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: colors.surface2,
-            borderRadius: BorderRadius.circular(Radii.thumb),
+            borderRadius: BorderRadius.circular(context.radii.thumb),
           ),
           child: Icon(Icons.photo_album_outlined, color: colors.text2),
         ),

@@ -172,38 +172,6 @@ class _TelegriveAppState extends ConsumerState<TelegriveApp>
 
   @override
   Widget build(BuildContext context) {
-    // Created up front so interrupted transfers resume as soon as the drive
-    // opens, not the first time someone visits the Transfers tab.
-    ref.watch(transferQueueProvider.select((s) => s.activeCount));
-    ref.watch(transferKeepAliveProvider);
-    // On an iPhone, iOS's own way of letting them finish off screen.
-    ref.watch(iosBackgroundTransfersProvider);
-    ref.watch(desktopTransferNoticesProvider);
-    // On a computer, the icon in the menu bar or tray, and what closing the
-    // window does.
-    ref.watch(desktopTrayProvider);
-    ref.watch(desktopKeepAwakeProvider);
-    // The Dock icon's count of transfers under way.
-    ref.watch(desktopDockBadgeProvider);
-    // The window's name, for where it is.
-    ref.watch(desktopWindowTitleProvider);
-    // The drive as a disk, shown as soon as it opens when that was asked.
-    ref.watch(driveMountProvider.select((m) => m.mounted));
-    // Opens a drive this phone knows behind Home, as soon as Telegram is
-    // signed in.
-    ref.watch(driveOpenerProvider);
-    // At the root rather than in the shell, so it still sees the drive
-    // close on sign-out and takes the bridge to the stream server away.
-    ref.watch(pickerAccessProvider);
-    // Alive from the start so backup resumes the moment the drive opens,
-    // and the watched folders are checked then too, and a Google Photos
-    // import carries on.
-    ref.watch(backupControllerProvider.select((b) => b.phase));
-    ref.watch(watchedFoldersProvider.select((s) => s.working));
-    ref.watch(takeoutImportProvider.select((s) => s.working));
-    // Alive from the start too: it is what tells TDLib about every network
-    // change, the call that makes it drop dead sockets and reconnect.
-    ref.watch(networkStatusProvider);
     // A tapped proxy link waits for a screen to be offered over.
     ref.listen<ProxyLink?>(proxyLinkIntakeProvider, (_, _) => _offerProxyLink());
     ref.listen<AppPhase>(appPhaseProvider, (_, _) => _offerProxyLink());
@@ -245,13 +213,15 @@ class _TelegriveAppState extends ConsumerState<TelegriveApp>
       // back what a snack offers to undo.
       builder: (context, child) => Actions(
         actions: {UndoTextIntent: PendingUndo.action},
-        child: DesktopMenuBar(
-          child: PointerPlaceRecorder(
-            child: LockGate(
-              child: BulkStripOverShell(
-                router: router,
-                popups: popups,
-                child: child ?? const SizedBox.shrink(),
+        child: _BackgroundKeepAlive(
+          child: DesktopMenuBar(
+            child: PointerPlaceRecorder(
+              child: LockGate(
+                child: BulkStripOverShell(
+                  router: router,
+                  popups: popups,
+                  child: child ?? const SizedBox.shrink(),
+                ),
               ),
             ),
           ),
@@ -268,5 +238,34 @@ class _TelegriveAppState extends ConsumerState<TelegriveApp>
       ],
       supportedLocales: const [AppStrings.english, AppStrings.indonesian],
     );
+  }
+}
+
+/// Keeps background controllers and platform integrations alive without
+/// rebuilding [MaterialApp.router] and [ThemeData] on every transfer,
+/// backup, mount, or network tick.
+class _BackgroundKeepAlive extends ConsumerWidget {
+  const _BackgroundKeepAlive({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(transferQueueProvider.select((s) => s.activeCount));
+    ref.watch(transferKeepAliveProvider);
+    ref.watch(iosBackgroundTransfersProvider);
+    ref.watch(desktopTransferNoticesProvider);
+    ref.watch(desktopTrayProvider);
+    ref.watch(desktopKeepAwakeProvider);
+    ref.watch(desktopDockBadgeProvider);
+    ref.watch(desktopWindowTitleProvider);
+    ref.watch(driveMountProvider.select((m) => m.mounted));
+    ref.watch(driveOpenerProvider);
+    ref.watch(pickerAccessProvider);
+    ref.watch(backupControllerProvider.select((b) => b.phase));
+    ref.watch(watchedFoldersProvider.select((s) => s.working));
+    ref.watch(takeoutImportProvider.select((s) => s.working));
+    ref.watch(networkStatusProvider);
+    return child;
   }
 }

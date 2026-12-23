@@ -38,7 +38,7 @@ class FileIconTile extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         color: colors.surface2,
-        borderRadius: BorderRadius.circular(radius ?? Radii.thumb),
+        borderRadius: BorderRadius.circular(radius ?? context.radii.thumb),
       ),
       child: Icon(
         style.icon,
@@ -142,7 +142,7 @@ class _ThumbnailBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.colors;
     final style = FileStyle.forFile(file.name, file.kind);
-    final corner = BorderRadius.circular(radius ?? Radii.thumb);
+    final corner = BorderRadius.circular(radius ?? context.radii.thumb);
     final isMedia = file.kind == FileKind.image || file.kind == FileKind.video;
 
     Widget framed(Widget child) =>

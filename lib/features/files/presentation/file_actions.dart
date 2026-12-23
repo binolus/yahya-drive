@@ -2751,7 +2751,8 @@ class _DownloadDialogState extends ConsumerState<_DownloadDialog> {
           if (waitingUntil != null)
             Countdown(
               until: waitingUntil,
-              builder: (context, left) => Text('Waiting for Telegram · ${Formatters.countdown(left)}',
+              builder: (context, left) => Text(
+                context.tr('Waiting for Telegram · ${Formatters.countdown(left)}'),
                 style: detailStyle,
               ),
             )
@@ -2896,10 +2897,11 @@ class _SaveSheetState extends State<_SaveSheet> {
             if (media > 0 && AppPlatform.isMobile)
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text('Photos and videos to $library'),
+                title: Text(context.tr('Photos and videos to $library')),
                 subtitle: media == items.length
                     ? null
-                    : Text('${Formatters.number(media)} of these',
+                    : Text(
+                        context.tr('${Formatters.number(media)} of these'),
                         style: context.text.bodySmall?.copyWith(
                           fontFeatures: tabularFigures,
                         ),
@@ -2925,7 +2927,8 @@ class _SaveSheetState extends State<_SaveSheet> {
             if (onData)
               Padding(
                 padding: EdgeInsets.only(top: Space.xs),
-                child: Text('You\'re on mobile data. This uses ${Formatters.bytes(bytes)} of it.',
+                child: Text(
+                  context.tr('You\'re on mobile data. This uses ${Formatters.bytes(bytes)} of it.'),
                   style: context.text.bodySmall?.copyWith(
                     color: colors.text2,
                     fontFeatures: tabularFigures,
@@ -3174,7 +3177,8 @@ class _ClashSheetState extends State<_ClashSheet> {
                 Space.gutter,
                 Space.m,
               ),
-              child: Text('"${widget.name}" is already in ${widget.folderName}',
+              child: Text(
+                context.tr('"${widget.name}" is already in ${widget.folderName}'),
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: context.text.titleMedium,
@@ -3372,7 +3376,7 @@ class _DetailRow extends StatelessWidget {
     if (onTap == null) return row;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(Radii.thumb),
+      borderRadius: BorderRadius.circular(context.radii.thumb),
       child: row,
     );
   }

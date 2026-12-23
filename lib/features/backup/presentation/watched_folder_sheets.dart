@@ -340,10 +340,10 @@ class _WatchedFolderSheetState extends ConsumerState<_WatchedFolderSheet> {
             const SizedBox(height: Space.s),
             Material(
               color: colors.surface2,
-              borderRadius: BorderRadius.circular(Radii.control),
+              borderRadius: BorderRadius.circular(context.radii.control),
               child: ListTile(
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(Radii.control),
+                  borderRadius: BorderRadius.circular(context.radii.control),
                 ),
                 leading: Icon(Icons.folder_outlined, color: colors.text2),
                 title: Text(_destination, maxLines: 1, overflow: TextOverflow.ellipsis),

@@ -286,9 +286,9 @@ class _Header extends ConsumerWidget {
             padding: const EdgeInsets.only(right: Space.s),
             child: Material(
               color: colors.surface2,
-              borderRadius: BorderRadius.circular(Radii.control),
+              borderRadius: BorderRadius.circular(context.radii.control),
               child: InkWell(
-                borderRadius: BorderRadius.circular(Radii.control),
+                borderRadius: BorderRadius.circular(context.radii.control),
                 onTap: () => context.push('/search'),
                 child: SizedBox(
                   height: 44,

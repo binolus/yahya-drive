@@ -94,13 +94,18 @@ class PortableSharedPreferencesStore extends SharedPreferencesStorePlatform {
   }
 
   bool _writeSync(Map<String, Object> data) {
+    final file = _file();
+    final tmp = File('${file.path}.tmp');
     try {
-      final file = _file();
       file.parent.createSync(recursive: true);
-      file.writeAsStringSync(json.encode(data));
+      tmp.writeAsStringSync(json.encode(data), flush: true);
+      tmp.renameSync(file.path);
       return true;
     } catch (e) {
       debugPrint('[PortablePaths] Failed to write preferences: $e');
+      try {
+        if (tmp.existsSync()) tmp.deleteSync();
+      } catch (_) {}
       return false;
     }
   }

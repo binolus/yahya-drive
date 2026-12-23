@@ -46,7 +46,7 @@ class UpdateTile extends ConsumerWidget {
       case UpdateStatus.upToDate:
         return ListTile(
           title: Text(context.tr('Yahya Drive is up to date')),
-          subtitle: Text('Version $currentVersion is the latest · Tap to check again'),
+          subtitle: Text(context.tr('Version $currentVersion is the latest · Tap to check again')),
           trailing: Icon(Icons.check_circle_outline_rounded, size: 20, color: colors.text3),
           onTap: () => unawaited(controller.check()),
         );
@@ -55,7 +55,7 @@ class UpdateTile extends ConsumerWidget {
         final release = update.release!;
         final sizeText = release.size == null ? '' : ' · ${Formatters.bytes(release.size!)}';
         return ListTile(
-          title: Text('Update available: v${release.version}'),
+          title: Text(context.tr('Update available: v${release.version}')),
           subtitle: Text(
             AppUpdater.canSelfUpdate
                 ? 'Tap to review and install$sizeText'
@@ -74,7 +74,7 @@ class UpdateTile extends ConsumerWidget {
             ? Formatters.bytes(update.receivedBytes)
             : '${Formatters.bytes(update.receivedBytes)} / ${Formatters.bytes(update.totalBytes!)}';
         return ListTile(
-          title: Text('Downloading v${release.version}…'),
+          title: Text(context.tr('Downloading v${release.version}…')),
           subtitle: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -100,7 +100,9 @@ class UpdateTile extends ConsumerWidget {
         final release = update.release;
         return ListTile(
           title: Text(context.tr('Restarting Yahya Drive…')),
-          subtitle: Text(release == null ? 'Applying update' : 'Applying v${release.version}'),
+          subtitle: Text(
+            context.tr(release == null ? 'Applying update' : 'Applying v${release.version}'),
+          ),
           trailing: const SizedBox(
             width: 18,
             height: 18,
@@ -169,7 +171,7 @@ class UpdateTile extends ConsumerWidget {
                 height: 36,
                 decoration: BoxDecoration(
                   color: colors.accentSoft,
-                  borderRadius: BorderRadius.circular(Radii.control),
+                  borderRadius: BorderRadius.circular(dialogContext.radii.control),
                 ),
                 child: Icon(Icons.system_update_alt_rounded, size: 20, color: colors.accent),
               ),
@@ -211,11 +213,11 @@ class UpdateTile extends ConsumerWidget {
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: colors.bg,
-                      borderRadius: BorderRadius.circular(Radii.card),
+                      borderRadius: BorderRadius.circular(dialogContext.radii.card),
                       border: Border.all(color: colors.line),
                     ),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(Radii.card),
+                      borderRadius: BorderRadius.circular(dialogContext.radii.card),
                       child: SelectionArea(
                         child: SingleChildScrollView(
                           padding: const EdgeInsets.all(Space.l),

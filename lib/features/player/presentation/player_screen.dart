@@ -557,7 +557,7 @@ class _HeldSpeedLabel extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: Colors.black.withValues(alpha: 0.54),
-                  borderRadius: BorderRadius.circular(Radii.control),
+                  borderRadius: BorderRadius.circular(context.radii.control),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(

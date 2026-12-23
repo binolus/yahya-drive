@@ -100,7 +100,7 @@ class _QrScreenState extends ConsumerState<QrScreen> {
             padding: const EdgeInsets.all(Space.l),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(Radii.card),
+              borderRadius: BorderRadius.circular(context.radii.card),
               border: Border.all(color: scheme.outlineVariant),
             ),
             child: AnimatedSwitcher(

@@ -2,6 +2,18 @@
 
 All notable changes in **Yahya Drive** are documented here.
 
+## v1.4.1
+
+### Fixed & Improved
+- **Dynamic Indonesian localization accuracy** (`lib/core/l10n/app_strings.dart`, `settings_screen.dart`, `drive_mount_section.dart`, `update_tile.dart`, `release_notes_view.dart`, `file_actions.dart`): narrowed and moved the generic `X of Y` counter pattern to the end of `_indonesianPatterns` so sentences containing `of` are never partially translated, and wrapped remaining dynamic strings with `context.tr(...)`.
+- **Full design-preset consistency** (`lib/app/theme/app_theme.dart` and 20+ widgets): replaced remaining hardcoded `Radii.*` usages with `context.radii.*` so **IBM Carbon** (`0px`) and all presets stay consistent across sidebar, sheets, thumbnails, drop overlays, update/changelog dialogs, and album/photo views; derived `onPrimaryContainer` and `inversePrimary` from the active preset/accent instead of hardcoded blue.
+- **Root app rebuild isolation** (`lib/app/app.dart`): moved 15 background controller watchers (`transferQueueProvider`, `driveMountProvider`, `backupControllerProvider`, `networkStatusProvider`, etc.) into a child `_BackgroundKeepAlive` widget so background ticks no longer rebuild `MaterialApp.router` or reconstruct `ThemeData`.
+- **Global shortcut modal guard** (`lib/app/desktop_menu_bar.dart`): prevented Windows/Linux global shortcuts (`Ctrl+1/2/3`, `Ctrl+,`, `Ctrl+O`, `Ctrl+Shift+O`, `Ctrl+Shift+G`, `Ctrl+F`, `Ctrl+R`, `Alt+Left` / `Ctrl+[`) from firing while a modal dialog, sheet, or popup menu is open.
+- **Atomic portable preferences writes** (`lib/core/platform/portable_paths.dart`): `PortableSharedPreferencesStore` now writes to `shared_preferences.json.tmp` with `flush: true` before renaming atomically, preventing preference corruption on sudden shutdown.
+- **WebDAV lock TTL eviction** (`lib/features/mount/data/dav_server.dart`): expired in-memory WebDAV locks are now pruned against `lockTimeout` (1 hour) so stale entries do not accumulate.
+- **Launcher IPC partial-send loop** (`launcher/launcher.cpp`): `TryWakeHolder` now loops `send()` until all bytes are transmitted, preventing truncated *Send to* file lists.
+- **Test stability** (`test/stream_server_test.dart`): raised stalled reader timeout from `200ms` to `1s` (from upstream `2113c8e`) and added regression tests for dynamic l10n, preset colors, and atomic preferences writes.
+
 ## v1.4.0
 
 ### Added

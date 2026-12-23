@@ -855,7 +855,7 @@ class _DateScrubberState extends State<_DateScrubber> {
                     decoration: BoxDecoration(
                       color: colors.surface,
                       border: Border.all(color: colors.line),
-                      borderRadius: BorderRadius.circular(Radii.control),
+                      borderRadius: BorderRadius.circular(context.radii.control),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: Space.s, horizontal: Space.m),
@@ -912,7 +912,7 @@ class _MediaTile extends StatelessWidget {
               curve: Curves.easeOut,
               padding: EdgeInsets.all(selected ? 10 : 0),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(selected ? Radii.thumb : 0),
+                borderRadius: BorderRadius.circular(selected ? context.radii.thumb : 0),
                 child: FileThumbnail(file: file, expand: true, radius: 0, size: side),
               ),
             ),

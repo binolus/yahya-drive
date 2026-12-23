@@ -121,7 +121,7 @@ class _DropToUploadState extends ConsumerState<DropToUpload> {
                   decoration: BoxDecoration(
                     color: colors.accentSoft.withValues(alpha: 0.6),
                     border: Border.all(color: colors.accent, width: 2),
-                    borderRadius: BorderRadius.circular(Radii.card),
+                    borderRadius: BorderRadius.circular(context.radii.card),
                   ),
                   alignment: Alignment.center,
                   child: Column(

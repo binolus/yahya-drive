@@ -115,7 +115,7 @@ class _Glimpse extends StatelessWidget {
       color: colors.surface,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(Radii.card),
+        borderRadius: BorderRadius.circular(context.radii.card),
         side: BorderSide(color: colors.line),
       ),
       child: Column(

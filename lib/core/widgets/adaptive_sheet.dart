@@ -136,7 +136,7 @@ class _MenuRoute<T> extends PopupRoute<T> {
             elevation: 8,
             color: context.colors.surface,
             clipBehavior: Clip.antiAlias,
-            borderRadius: BorderRadius.circular(Radii.card),
+            borderRadius: BorderRadius.circular(context.radii.card),
             child: MediaQuery.removePadding(
               context: context,
               removeTop: true,

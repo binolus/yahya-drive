@@ -45,7 +45,11 @@ import 'dav_xml.dart';
 ///   Finder and Explorer won't write without them. Copying within the
 ///   drive isn't offered.
 class DavServer {
-  DavServer(this._ref, {this.settleFor = const Duration(seconds: 3)});
+  DavServer(
+    this._ref, {
+    this.settleFor = const Duration(seconds: 3),
+    this.lockTimeout = _lockTimeout,
+  });
 
   final Ref _ref;
 
@@ -56,6 +60,9 @@ class DavServer {
   /// an empty file first and the bytes a moment later, and both systems
   /// set times and drop their lock after.
   final Duration settleFor;
+
+  /// How long a WebDAV lock entry stays alive before eviction.
+  final Duration lockTimeout;
 
   static const String _allow = 'OPTIONS, GET, HEAD, PUT, DELETE, MKCOL, MOVE, PROPFIND, PROPPATCH, LOCK, UNLOCK';
   static const Duration _lockTimeout = Duration(hours: 1);
@@ -70,7 +77,18 @@ class DavServer {
   /// What the system and apps left behind, by [_pathKey].
   final Map<String, _Junk> _junk = {};
 
-  final Map<String, String> _locks = {};
+  final Map<String, ({String token, DateTime expiresAt})> _locks = {};
+
+  @visibleForTesting
+  int get activeLockCount {
+    _pruneExpiredLocks();
+    return _locks.length;
+  }
+
+  void _pruneExpiredLocks() {
+    final now = DateTime.now();
+    _locks.removeWhere((_, entry) => !entry.expiresAt.isAfter(now));
+  }
 
   DriveRepository get _repository => _ref.read(driveRepositoryProvider);
   TransferQueue get _queue => _ref.read(transferQueueProvider.notifier);
@@ -437,16 +455,19 @@ class DavServer {
       node = await _resolve(path);
     }
     if (node is _StagedNode) node.staged.timer?.cancel();
-    final token = body.trim().isEmpty && _locks[key] != null ? _locks[key]! : 'opaquelocktoken:${_repository.newId()}';
-    _locks[key] = token;
+    _pruneExpiredLocks();
+    final existing = _locks[key];
+    final token = body.trim().isEmpty && existing != null ? existing.token : 'opaquelocktoken:${_repository.newId()}';
+    _locks[key] = (token: token, expiresAt: DateTime.now().add(lockTimeout));
     response
       ..statusCode = created ? HttpStatus.created : HttpStatus.ok
       ..headers.set('Lock-Token', '<$token>')
       ..headers.contentType = ContentType('application', 'xml', charset: 'utf-8')
-      ..write(davLock(href: _href(path, folder: _isFolder(node)), token: token, timeout: _lockTimeout, owner: davLockOwner(body)));
+      ..write(davLock(href: _href(path, folder: _isFolder(node)), token: token, timeout: lockTimeout, owner: davLockOwner(body)));
   }
 
   Future<void> _unlock(HttpRequest request, List<String> path) async {
+    _pruneExpiredLocks();
     _locks.remove(_pathKey(path));
     final node = await _resolve(path);
     if (node is _StagedNode) _settle(node.staged);

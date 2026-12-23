@@ -455,13 +455,13 @@ class _Cover extends ConsumerWidget {
       dimension: 44,
       child: bytes != null
           ? ClipRRect(
-              borderRadius: BorderRadius.circular(Radii.thumb),
+              borderRadius: BorderRadius.circular(context.radii.thumb),
               child: Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true),
             )
           : DecoratedBox(
               decoration: BoxDecoration(
                 color: context.colors.surface2,
-                borderRadius: BorderRadius.circular(Radii.thumb),
+                borderRadius: BorderRadius.circular(context.radii.thumb),
               ),
               child: Icon(Icons.photo_library_outlined, color: context.colors.text3),
             ),

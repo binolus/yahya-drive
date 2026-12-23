@@ -23,6 +23,7 @@ void main() {
     final raw = json.decode(File(prefsPath).readAsStringSync()) as Map<String, dynamic>;
     expect(raw['flutter.language'], 'id');
     expect(raw['flutter.accent_color'], 2);
+    expect(File('$prefsPath.tmp').existsSync(), isFalse);
 
     // Reload via a fresh store instance backed by the same file.
     final reopened = PortableSharedPreferencesStore(() => prefsPath);

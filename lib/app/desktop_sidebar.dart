@@ -212,9 +212,9 @@ class _SidebarRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: Space.s, vertical: 1),
       child: Material(
         color: selected ? colors.accentSoft : Colors.transparent,
-        borderRadius: BorderRadius.circular(Radii.control),
+        borderRadius: BorderRadius.circular(context.radii.control),
         child: InkWell(
-          borderRadius: BorderRadius.circular(Radii.control),
+          borderRadius: BorderRadius.circular(context.radii.control),
           onTap: onTap,
           child: SizedBox(
             height: 36,

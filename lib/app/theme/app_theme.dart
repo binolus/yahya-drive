@@ -213,12 +213,19 @@ abstract final class AppTheme {
     final text = _text(c);
     final lightAccent = c.accent.computeLuminance() > 0.45;
 
+    final onPrimaryContainer = isDark
+        ? (c.accentSoft.computeLuminance() > 0.45 ? const Color(0xFF111111) : c.text)
+        : Color.lerp(c.accent, c.text, 0.45)!;
+    final inversePrimary = isDark
+        ? Color.lerp(c.accent, const Color(0xFF111111), lightAccent ? 0.85 : 0.55)!
+        : Color.lerp(c.accent, Colors.white, 0.68)!;
+
     final scheme = ColorScheme(
       brightness: brightness,
       primary: c.accent,
       onPrimary: lightAccent ? const Color(0xFF111111) : Colors.white,
       primaryContainer: c.accentSoft,
-      onPrimaryContainer: isDark ? const Color(0xFFECEEF2) : const Color(0xFF12307F),
+      onPrimaryContainer: onPrimaryContainer,
       secondary: c.text2,
       onSecondary: c.surface,
       secondaryContainer: c.surface2,
@@ -241,7 +248,7 @@ abstract final class AppTheme {
       outlineVariant: c.line,
       inverseSurface: isDark ? const Color(0xFFECEEF2) : const Color(0xFF22252B),
       onInverseSurface: isDark ? const Color(0xFF15171B) : const Color(0xFFF1F2F4),
-      inversePrimary: isDark ? const Color(0xFF2356E0) : const Color(0xFF8FA9FF),
+      inversePrimary: inversePrimary,
       shadow: Colors.black,
       scrim: Colors.black,
       surfaceTint: Colors.transparent,

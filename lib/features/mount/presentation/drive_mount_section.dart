@@ -60,7 +60,7 @@ class DriveMountSection extends ConsumerWidget {
         ListGroup(
           children: [
             SwitchListTile(
-              title: Text('Show the drive in $where'),
+              title: Text(context.tr('Show the drive in $where')),
               subtitle: Text(switch (mount) {
                 MountState(busy: true) => 'One moment…',
                 MountState(:final place?) => '${_describe(place)}, while Yahya Drive runs.',
@@ -71,7 +71,7 @@ class DriveMountSection extends ConsumerWidget {
             ),
             if (mount.place case final place?)
               ListTile(
-                title: Text('Open in $where'),
+                title: Text(context.tr('Open in $where')),
                 trailing: Icon(Icons.folder_open_outlined, color: colors.text3),
                 onTap: () => FileManager.open(Platform.isWindows ? '$place\\' : place),
               ),
@@ -99,7 +99,9 @@ class DriveMountSection extends ConsumerWidget {
               ),
             SwitchListTile(
               title: Text(context.tr('Mount Yahya Drive on startup')),
-              subtitle: Text('Automatically mount the drive in $where whenever Yahya Drive opens.'),
+              subtitle: Text(
+                context.tr('Automatically mount the drive in $where whenever Yahya Drive opens.'),
+              ),
               value: prefs.mountAtStart,
               onChanged: (on) async {
                 await prefs.setMountAtStart(on);
